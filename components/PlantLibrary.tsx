@@ -83,12 +83,16 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
                 </div>
                 {/* Kalender tanam mini: 12 kotak bulan */}
                 <div className="mt-5" aria-label={`Bulan tanam: ${p.plantingMonths.join(", ")}`}>
-                  <div className="grid grid-cols-12 gap-1">
+                  <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                    <span className="font-semibold text-ink">Bulan tanam</span>
+                    <span className="text-meadow-dark">{monthRanges(p.plantingMonths)}</span>
+                  </p>
+                  <div className="grid grid-cols-12 gap-1" aria-hidden="true">
                     {MONTHS.map((m) => (
                       <div key={m} title={m} className={`h-2.5 rounded-full ${p.plantingMonths.includes(m) ? "bg-meadow" : "bg-meadow/10"}`} />
                     ))}
                   </div>
-                  <div className="mt-1 grid grid-cols-12 text-center text-[0.65rem] font-semibold text-ink-soft">
+                  <div className="mt-1 grid grid-cols-12 text-center text-[0.65rem] font-semibold text-ink-soft" aria-hidden="true">
                     {MONTHS.map((m) => <span key={m}>{m[0]}</span>)}
                   </div>
                 </div>
@@ -99,4 +103,20 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
       </div>
     </>
   );
+}
+
+/** ["Oktober","November","Desember"] → "Oktober – Desember"; menggabungkan bulan berurutan, termasuk yang melewati akhir tahun. */
+function monthRanges(months: string[]): string {
+  const idx = MONTHS.map((m, i) => (months.includes(m) ? i : -1)).filter((i) => i >= 0);
+  if (!idx.length) return "Belum ada data";
+  if (idx.length === 12) return "Sepanjang tahun";
+  // Mulai dari bulan terpilih yang bulan sebelumnya tidak terpilih, agar rentang Nov–Jan tidak terpotong
+  const start = idx.find((i) => !idx.includes((i + 11) % 12)) ?? idx[0];
+  const order = Array.from({ length: 12 }, (_, k) => (start + k) % 12).filter((i) => idx.includes(i));
+  const groups: number[][] = [];
+  for (const i of order) {
+    const g = groups[groups.length - 1];
+    if (g && (g[g.length - 1] + 1) % 12 === i) g.push(i); else groups.push([i]);
+  }
+  return groups.map((g) => (g.length === 1 ? MONTHS[g[0]] : `${MONTHS[g[0]]} – ${MONTHS[g[g.length - 1]]}`)).join(", ");
 }
