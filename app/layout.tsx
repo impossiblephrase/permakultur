@@ -6,6 +6,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 import { getContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/utils";
 
@@ -29,6 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="grain min-h-screen">
         <a href="#isi" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-meadow focus:px-4 focus:py-2 focus:text-paper">Langsung ke isi</a>
+        <ScrollToTop />
         <Header siteName={settings.siteName} />
         <main id="isi">
           {/* Saat pindah halaman: isi lama memudar keluar, isi baru masuk sambil naik perlahan */}
