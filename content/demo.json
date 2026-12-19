@@ -1,0 +1,142 @@
+{
+  "settings": {
+    "siteName": "Permakultur",
+    "tagline": "Merawat bumi, merawat sesama, berbagi secukupnya.",
+    "heroTitle": "Menanam kebun yang menghidupi dirinya sendiri",
+    "heroSubtitle": "Catatan, panduan, dan kegiatan seputar permakultur: cara merancang kebun, pekarangan, dan komunitas yang bekerja sama dengan alam, bukan melawannya.",
+    "aboutTitle": "Belajar dari hutan, menerapkannya di pekarangan",
+    "aboutBody": "Permakultur adalah cara merancang tempat hidup, mulai dari pot di balkon sampai lahan berhektare, dengan meniru pola ekosistem alami. Hasilnya kebun yang makin subur dari tahun ke tahun, hemat air, dan butuh tenaga makin sedikit.\n\nSitus ini adalah ruang belajar bersama. Kami menulis dari pengalaman mengolah lahan di iklim tropis Indonesia: musim hujan yang deras, kemarau yang panjang, dan tanah yang sering kali sudah lelah. Semua yang kami bagikan boleh dicoba, diubah, dan disebarkan lagi.",
+    "email": "halo@permakultur.example",
+    "whatsapp": "6281234567890",
+    "instagram": "permakultur.example",
+    "address": "Kebun Belajar, Lembang, Bandung Barat"
+  },
+  "principles": [
+    { "number": 1, "title": "Amati dan berinteraksi", "summary": "Luangkan waktu mengenali lahan: arah matahari, aliran air, angin, dan apa yang sudah tumbuh sendiri." },
+    { "number": 2, "title": "Tangkap dan simpan energi", "summary": "Panen air hujan, simpan kesuburan dalam kompos, dan manfaatkan sinar matahari selagi berlimpah." },
+    { "number": 3, "title": "Dapatkan hasil", "summary": "Rancangan yang baik memberi panen nyata, dari sayur, buah, kayu bakar, sampai rasa senang." },
+    { "number": 4, "title": "Atur diri dan terima umpan balik", "summary": "Perhatikan tanda dari kebun. Hama yang meledak atau tanaman yang merana adalah pesan, bukan musuh." },
+    { "number": 5, "title": "Pakai sumber daya terbarukan", "summary": "Utamakan bahan yang bisa tumbuh lagi: bambu, mulsa jerami, pupuk hijau, tenaga hewan." },
+    { "number": 6, "title": "Jangan hasilkan sampah", "summary": "Setiap keluaran adalah masukan bagi yang lain. Sisa dapur jadi kompos, kompos jadi tanah." },
+    { "number": 7, "title": "Rancang dari pola ke detail", "summary": "Lihat gambaran besar lanskap dulu, baru tentukan letak bedengan dan jenis tanaman." },
+    { "number": 8, "title": "Gabungkan, jangan pisahkan", "summary": "Letakkan elemen yang saling membantu berdekatan: kandang ayam di samping kebun, kolam di dekat bedengan." },
+    { "number": 9, "title": "Solusi kecil dan lambat", "summary": "Mulai dari yang bisa dirawat. Satu bedengan yang subur lebih berharga daripada sepuluh yang terbengkalai." },
+    { "number": 10, "title": "Hargai keragaman", "summary": "Banyak jenis tanaman berarti kebun lebih tahan terhadap hama, penyakit, dan cuaca yang tidak menentu." },
+    { "number": 11, "title": "Manfaatkan tepian", "summary": "Pertemuan dua ekosistem, seperti tepi kolam atau batas hutan, adalah tempat paling produktif." },
+    { "number": 12, "title": "Tanggapi perubahan dengan kreatif", "summary": "Musim bergeser dan rencana meleset. Kebun yang lentur bisa beradaptasi tanpa harus dimulai dari nol." }
+  ],
+  "articles": [
+    {
+      "title": "Memulai kebun pangan di pekarangan sempit",
+      "slug": "memulai-kebun-pangan-di-pekarangan-sempit",
+      "category": "Desain",
+      "author": "Tim Kebun Belajar",
+      "publishDate": "2026-12-12",
+      "featured": true,
+      "excerpt": "Tidak perlu lahan luas untuk mulai. Dengan pengamatan sederhana dan tiga bedengan, pekarangan 20 meter persegi sudah bisa menyumbang sayur harian.",
+      "body": "Banyak orang menunda berkebun karena merasa lahannya terlalu kecil. Padahal pekarangan sempit justru punya kelebihan: mudah dirawat, mudah diamati, dan cepat memberi hasil.\n\n## Mulai dari pengamatan\n\nSebelum mencangkul, catat selama satu atau dua minggu:\n\n- **Matahari.** Bagian mana yang terkena sinar pagi, mana yang teduh sepanjang hari?\n- **Air.** Ke mana air hujan mengalir? Adakah bagian yang selalu becek?\n- **Lalu lintas.** Jalur mana yang paling sering kamu lewati setiap hari?\n\nCatatan sederhana ini akan menentukan letak segalanya.\n\n## Zona 1: dekat pintu dapur\n\nDalam permakultur, area yang paling sering dikunjungi disebut **zona 1**. Letakkan di sini tanaman yang dipanen hampir setiap hari: cabai, daun bawang, kemangi, seledri, dan sereh. Kalau jaraknya hanya lima langkah dari dapur, kebun akan terawat dengan sendirinya.\n\n## Tiga bedengan cukup\n\nUntuk permulaan, buat tiga bedengan selebar 1 meter. Lebar ini membuat semua bagian bisa dijangkau tanpa menginjak tanah, sehingga tanah tetap gembur.\n\n1. **Bedengan daun:** kangkung, bayam, sawi, selada.\n2. **Bedengan bumbu:** cabai, tomat, bawang daun, kemangi.\n3. **Bedengan pemulih tanah:** kacang panjang dan kacang tanah yang mengikat nitrogen.\n\nGilir isinya setiap musim agar tanah tidak lelah.\n\n## Tutup tanah, selalu\n\nTanah telanjang cepat kering dan kehilangan kesuburan. Tutup dengan mulsa jerami, daun kering, atau potongan rumput. Mulsa menahan air, menekan gulma, dan perlahan berubah menjadi humus.\n\n> Kebun terbaik bukan yang paling luas, melainkan yang paling sering dikunjungi pemiliknya.\n\nMulailah kecil. Setelah tiga bedengan pertama berjalan lancar, kamu akan tahu sendiri ke mana kebun ini ingin tumbuh."
+    },
+    {
+      "title": "Kompos tanpa bau dalam 30 hari",
+      "slug": "kompos-tanpa-bau-dalam-30-hari",
+      "category": "Tanah",
+      "author": "Rani Pertiwi",
+      "publishDate": "2026-11-28",
+      "featured": false,
+      "excerpt": "Kompos berbau busuk adalah tanda keseimbangan yang salah. Kenali rasio bahan hijau dan cokelat agar sisa dapur berubah jadi tanah subur.",
+      "body": "Kompos adalah jantung kebun permakultur. Sayangnya banyak orang berhenti membuat kompos karena tumpukannya bau dan dikerubungi lalat. Kabar baiknya, masalah itu hampir selalu bisa diperbaiki.\n\n## Hijau dan cokelat\n\nBahan kompos dibagi dua kelompok:\n\n| Bahan hijau (kaya nitrogen) | Bahan cokelat (kaya karbon) |\n|---|---|\n| Sisa sayur dan buah | Daun kering |\n| Ampas kopi dan teh | Jerami, sekam |\n| Potongan rumput segar | Kardus tanpa tinta, serbuk gergaji |\n| Kotoran ayam atau kambing | Ranting kecil yang dicacah |\n\nPatokan mudahnya: **satu ember hijau untuk dua sampai tiga ember cokelat.** Kompos yang bau dan basah hampir selalu kekurangan bahan cokelat.\n\n## Langkah-langkah\n\n1. Siapkan lapisan ranting di dasar agar udara bisa masuk dari bawah.\n2. Tumpuk berlapis: cokelat, hijau, cokelat, hijau.\n3. Jaga kelembapan seperti spons yang diperas, basah tapi tidak menetes.\n4. Balik tumpukan setiap 5 sampai 7 hari.\n5. Dalam 3 sampai 4 minggu, tumpukan akan berwarna gelap dan berbau seperti tanah hutan.\n\n## Tanda-tanda yang perlu diperhatikan\n\n- **Bau busuk:** tambah bahan cokelat, lalu balik.\n- **Tidak panas sama sekali:** tambah bahan hijau dan sedikit air.\n- **Banyak semut:** tumpukan terlalu kering.\n\nKompos yang matang tidak perlu ditimbang dan diukur. Cukup perhatikan, cium, dan sesuaikan. Itulah prinsip *amati dan berinteraksi* dalam praktik."
+    },
+    {
+      "title": "Biopori dan rorak: menabung air hujan di dalam tanah",
+      "slug": "biopori-dan-rorak-menabung-air-hujan",
+      "category": "Air",
+      "author": "Tim Kebun Belajar",
+      "publishDate": "2026-11-14",
+      "featured": true,
+      "excerpt": "Saat musim hujan air melimpah, saat kemarau kebun kehausan. Dua teknik murah ini membantu tanah menyimpan air untuk bulan-bulan kering.",
+      "body": "Di sebagian besar Indonesia, masalah air bukan soal jumlah melainkan waktu. Hujan turun deras dalam beberapa bulan, lalu hilang begitu saja ke selokan. Tugas kita adalah memperlambat air, menyebarkannya, dan membiarkannya meresap.\n\n## Lubang biopori\n\nLubang biopori adalah lubang tegak berdiameter 10 cm sedalam sekitar 1 meter, diisi sampah organik.\n\n- Cacing dan mikroba yang memakan sampah itu membuat terowongan kecil di sekitarnya.\n- Terowongan inilah yang membuat air meresap jauh lebih cepat.\n- Setiap 2 sampai 3 bulan, isinya bisa dipanen sebagai kompos.\n\nBuat lubang di titik air biasa menggenang, berjarak sekitar 50 sampai 100 cm satu sama lain.\n\n## Rorak di lahan miring\n\nRorak adalah parit pendek yang digali memotong lereng, mengikuti garis kontur. Ukurannya kira-kira 1 m panjang, 30 cm lebar, dan 30 cm dalam.\n\nAir yang mengalir menuruni lereng akan tertahan di rorak dan meresap perlahan. Tanah yang ikut terbawa juga tertangkap, sehingga lapisan subur tidak hilang.\n\n## Tanam di tepinya\n\nTepi rorak dan sekitar lubang biopori adalah tempat paling lembap di kebun. Manfaatkan untuk pisang, talas, atau serai yang suka air.\n\n> Air terbaik untuk kebun adalah air yang sudah tersimpan di dalam tanah sebelum kemarau tiba.\n\nMulailah membuatnya di akhir kemarau, sehingga lubang dan parit siap menampung hujan pertama."
+    },
+    {
+      "title": "Hutan pangan tujuh lapis untuk iklim tropis",
+      "slug": "hutan-pangan-tujuh-lapis",
+      "category": "Tanaman",
+      "author": "Dimas Arya",
+      "publishDate": "2026-10-30",
+      "featured": true,
+      "excerpt": "Hutan pangan meniru susunan hutan alami: dari pohon tinggi sampai umbi di dalam tanah. Begini cara memilih tanaman untuk tiap lapis.",
+      "body": "Kebun hutan atau *food forest* adalah kebun yang disusun seperti hutan. Setiap ruang, dari pucuk pohon sampai bawah tanah, diisi tanaman yang berguna. Di Indonesia, pola ini sebenarnya sudah lama dikenal sebagai **pekarangan** atau **talun**.\n\n## Tujuh lapis\n\n1. **Kanopi:** pohon tinggi seperti durian, nangka, atau petai.\n2. **Sub-kanopi:** pohon sedang seperti jambu, jeruk, dan pisang.\n3. **Semak:** cabai rawit, katuk, kopi, dan kelor.\n4. **Herba:** kemangi, sereh, kunyit, jahe.\n5. **Penutup tanah:** ubi jalar, kacang tanah, pegagan.\n6. **Umbi dan akar:** singkong, talas, ganyong.\n7. **Rambat:** markisa, labu siam, kacang panjang.\n\n## Mulai dari mana?\n\nJangan menanam semuanya sekaligus. Hutan pangan tumbuh bertahap:\n\n- **Tahun pertama:** tanaman cepat panen seperti pisang, pepaya, singkong, dan kacang-kacangan. Mereka memberi naungan dan hasil sementara.\n- **Tahun kedua dan ketiga:** pohon buah jangka panjang mulai tumbuh di antara tanaman perintis.\n- **Tahun kelima dan seterusnya:** kanopi mulai menutup, dan kebun makin mandiri.\n\n## Tanaman pendukung\n\nSelipkan tanaman yang bekerja untuk kebun, bukan untuk dipanen:\n\n- **Gamal dan lamtoro** mengikat nitrogen dan daunnya bisa dipangkas sebagai mulsa.\n- **Bunga kenikir dan bunga matahari** mengundang serangga penyerbuk dan predator hama.\n\nHutan pangan butuh kesabaran, tapi setelah terbentuk ia nyaris merawat dirinya sendiri."
+    },
+    {
+      "title": "Bank benih komunitas: menjaga varietas lokal tetap hidup",
+      "slug": "bank-benih-komunitas",
+      "category": "Komunitas",
+      "author": "Rani Pertiwi",
+      "publishDate": "2026-10-11",
+      "featured": false,
+      "excerpt": "Benih lokal sudah beradaptasi dengan tanah dan cuaca kita selama ratusan tahun. Bank benih membantu warisan itu berpindah dari tangan ke tangan.",
+      "body": "Setiap kali kita membeli benih hibrida, ada satu varietas lokal yang makin jarang ditanam. Padahal benih lokal punya kelebihan besar: ia sudah terbiasa dengan tanah, hama, dan cuaca setempat.\n\n## Apa itu bank benih?\n\nBank benih komunitas adalah tempat warga menyimpan, menukar, dan meminjam benih. Aturannya sederhana: **pinjam satu genggam, kembalikan dua genggam** setelah panen.\n\n## Cara memulai\n\n1. Kumpulkan lima sampai sepuluh orang yang sudah berkebun.\n2. Pilih benih yang mudah disimpan dulu: cabai, tomat, kacang panjang, labu, dan jagung lokal.\n3. Siapkan wadah kedap udara, misalnya toples kaca dengan sebungkus silika gel.\n4. Beri label: nama varietas, asal, tanggal panen, dan nama penyimpan.\n5. Adakan pertemuan tukar benih setiap awal musim tanam.\n\n## Menyimpan benih dengan benar\n\n- Ambil benih dari buah yang paling sehat dan matang sempurna.\n- Keringkan di tempat teduh, bukan di bawah terik matahari.\n- Simpan di tempat gelap dan sejuk.\n\nBank benih bukan sekadar soal tanaman. Ia menghubungkan tetangga, menyimpan cerita, dan menjaga agar pangan kita tetap di tangan kita sendiri."
+    },
+    {
+      "title": "Mengenali hama sebagai pesan, bukan musuh",
+      "slug": "mengenali-hama-sebagai-pesan",
+      "category": "Tanaman",
+      "author": "Dimas Arya",
+      "publishDate": "2026-09-22",
+      "featured": false,
+      "excerpt": "Ledakan kutu daun jarang terjadi tanpa sebab. Sebelum menyemprot, periksa dulu apa yang sedang diceritakan kebunmu.",
+      "body": "Dalam kebun yang seimbang, hama tetap ada tetapi jumlahnya terkendali oleh pemangsanya. Ledakan hama biasanya tanda ada sesuatu yang tidak seimbang.\n\n## Baca tandanya\n\n- **Kutu daun menyerang pucuk:** tanaman sering kelebihan pupuk nitrogen sehingga jaringan mudanya lunak.\n- **Siput merajalela:** kebun terlalu lembap dan kurang predator seperti katak dan burung.\n- **Ulat menghabisi sawi:** kebun terlalu seragam; kupu-kupu mudah menemukan satu jenis tanaman dalam jumlah banyak.\n\n## Undang sekutu\n\nPredator alami adalah petugas pengendali hama yang tidak minta digaji:\n\n- Tanam bunga **kenikir, bunga matahari, dan adas** untuk mengundang kepik dan tawon parasit.\n- Sediakan **kolam kecil** untuk katak dan capung.\n- Biarkan sudut kebun sedikit liar sebagai tempat berlindung.\n\n## Kalau terpaksa\n\nGunakan cara paling ringan lebih dulu: ambil dengan tangan, semprot air, lalu larutan sabun cair encer. Pestisida nabati dari daun mimba atau bawang putih bisa dipakai sesekali.\n\nIngat, setiap semprotan juga mengenai serangga baik. Kebun yang sehat adalah kebun yang ramai, bukan yang steril."
+    }
+  ],
+  "events": [
+    {
+      "title": "Lokakarya Desain Permakultur Dasar",
+      "slug": "lokakarya-desain-dasar-jan-2027",
+      "date": "2027-01-17T08:00:00+07:00",
+      "location": "Kebun Belajar, Lembang",
+      "summary": "Satu hari penuh belajar membaca lahan, membuat peta zona, dan merancang pekarangan sendiri. Bawa denah rumahmu.",
+      "registrationUrl": "https://forms.example/desain-dasar"
+    },
+    {
+      "title": "Kerja Bakti Membuat Rorak dan Biopori",
+      "slug": "kerja-bakti-rorak-biopori",
+      "date": "2027-02-07T07:00:00+07:00",
+      "location": "Lahan komunitas, Cisarua",
+      "summary": "Praktik langsung menggali rorak mengikuti kontur dan membuat lubang biopori menjelang puncak musim hujan. Sarapan disediakan.",
+      "registrationUrl": "https://forms.example/rorak"
+    },
+    {
+      "title": "Pasar Tukar Benih Lokal",
+      "slug": "pasar-tukar-benih-maret-2027",
+      "date": "2027-03-14T09:00:00+07:00",
+      "location": "Taman Kota, Bandung",
+      "summary": "Bawa benih hasil kebunmu, pulang dengan varietas baru. Terbuka untuk umum, termasuk yang belum pernah berkebun.",
+      "registrationUrl": ""
+    },
+    {
+      "title": "Kelas Kompos untuk Rumah Tangga",
+      "slug": "kelas-kompos-november-2026",
+      "date": "2026-11-22T09:00:00+07:00",
+      "location": "Kebun Belajar, Lembang",
+      "summary": "Belajar membuat kompos tumpuk, takakura, dan lubang biopori dari sisa dapur sehari-hari.",
+      "registrationUrl": ""
+    }
+  ],
+  "plants": [
+    { "name": "Petai", "latinName": "Parkia speciosa", "layer": "Kanopi", "functions": ["Pangan", "Pengikat nitrogen", "Naungan"], "plantingMonths": ["November", "Desember", "Januari"], "description": "Pohon tinggi pengikat nitrogen yang buahnya bernilai jual tinggi. Mulai berbuah setelah 5 sampai 7 tahun." },
+    { "name": "Nangka", "latinName": "Artocarpus heterophyllus", "layer": "Kanopi", "functions": ["Pangan", "Naungan", "Kayu"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Buahnya bisa dimakan muda sebagai sayur dan matang sebagai buah. Kayunya kuat dan daunnya bagus untuk pakan ternak." },
+    { "name": "Pisang", "latinName": "Musa spp.", "layer": "Sub-kanopi", "functions": ["Pangan", "Biomassa", "Perintis"], "plantingMonths": ["Oktober", "November", "Desember", "Januari", "Februari"], "description": "Tanaman perintis terbaik: cepat tumbuh, memberi naungan, dan batangnya yang ditebang menjadi spons air bagi tanah." },
+    { "name": "Pepaya", "latinName": "Carica papaya", "layer": "Sub-kanopi", "functions": ["Pangan", "Perintis"], "plantingMonths": ["Oktober", "November", "Maret", "April"], "description": "Berbuah dalam waktu kurang dari setahun. Cocok mengisi celah sambil menunggu pohon buah jangka panjang tumbuh." },
+    { "name": "Kelor", "latinName": "Moringa oleifera", "layer": "Semak", "functions": ["Pangan", "Obat", "Tahan kering"], "plantingMonths": ["Oktober", "November", "Desember", "Januari"], "description": "Daunnya sangat bergizi dan tahan pangkas. Tetap hijau di musim kemarau ketika sayur lain merana." },
+    { "name": "Katuk", "latinName": "Sauropus androgynus", "layer": "Semak", "functions": ["Pangan", "Pagar hidup"], "plantingMonths": ["November", "Desember", "Januari", "Februari"], "description": "Semak sayur yang terus bertunas setelah dipetik. Bisa ditanam rapat sebagai pagar hidup yang bisa dimakan." },
+    { "name": "Cabai rawit", "latinName": "Capsicum frutescens", "layer": "Semak", "functions": ["Pangan", "Bumbu"], "plantingMonths": ["Maret", "April", "Mei", "September"], "description": "Lebih tahan penyakit daripada cabai besar dan bisa berbuah bertahun-tahun bila dirawat. Cocok di zona 1 dekat dapur." },
+    { "name": "Sereh", "latinName": "Cymbopogon citratus", "layer": "Herba", "functions": ["Bumbu", "Penahan erosi", "Pengusir serangga"], "plantingMonths": ["Oktober", "November", "Desember", "Januari", "Februari", "Maret"], "description": "Rumpunnya menahan tanah di tepi bedengan dan rorak. Aromanya membantu mengurangi gangguan nyamuk." },
+    { "name": "Kunyit", "latinName": "Curcuma longa", "layer": "Herba", "functions": ["Bumbu", "Obat", "Toleran teduh"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Tumbuh baik di bawah naungan pohon. Rimpangnya dipanen setelah daun menguning, sekitar 8 sampai 10 bulan." },
+    { "name": "Kemangi", "latinName": "Ocimum basilicum var. citriodorum", "layer": "Herba", "functions": ["Bumbu", "Penarik penyerbuk"], "plantingMonths": ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"], "description": "Mudah tumbuh dari biji sepanjang tahun. Bunganya disukai lebah dan serangga baik." },
+    { "name": "Ubi jalar", "latinName": "Ipomoea batatas", "layer": "Penutup tanah", "functions": ["Pangan", "Penutup tanah", "Penekan gulma"], "plantingMonths": ["Maret", "April", "Mei"], "description": "Daunnya menutup tanah rapat sehingga gulma sulit tumbuh. Pucuk dan umbinya sama-sama bisa dimakan." },
+    { "name": "Kacang tanah", "latinName": "Arachis hypogaea", "layer": "Penutup tanah", "functions": ["Pangan", "Pengikat nitrogen"], "plantingMonths": ["Februari", "Maret", "April"], "description": "Pemulih tanah yang juga memberi panen. Tanam di bedengan bekas sayur daun untuk menggilir kesuburan." },
+    { "name": "Talas", "latinName": "Colocasia esculenta", "layer": "Umbi", "functions": ["Pangan", "Suka lembap"], "plantingMonths": ["November", "Desember", "Januari"], "description": "Cocok ditanam di tepi kolam, rorak, atau bagian kebun yang sering becek." },
+    { "name": "Singkong", "latinName": "Manihot esculenta", "layer": "Umbi", "functions": ["Pangan", "Perintis", "Tahan kering"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Mudah diperbanyak dari stek batang. Pucuknya bisa disayur dan umbinya dipanen setelah 8 sampai 12 bulan." },
+    { "name": "Labu siam", "latinName": "Sechium edule", "layer": "Rambat", "functions": ["Pangan", "Naungan"], "plantingMonths": ["November", "Desember", "Januari"], "description": "Merambat cepat di para-para atau pagar. Buah dan pucuknya bisa dipanen terus-menerus di dataran tinggi." },
+    { "name": "Markisa", "latinName": "Passiflora edulis", "layer": "Rambat", "functions": ["Pangan", "Penarik penyerbuk"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Merambat di pagar atau pohon mati. Bunganya yang cantik menjadi magnet bagi lebah kayu." }
+  ]
+}

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ─── Palet 05 · Wild Meadow ───────────────────────────────────────────────
+   Wild Green #476B50 · Goldenrod #D6A83F · Bloom #B86F83 · Lavender #8B83A8 · Cloud #F2EEDF
+   Ditambah dua turunan untuk keterbacaan: ink (hijau sangat tua) & paper (Cloud lebih terang). */
+@theme {
+  --color-meadow: #476b50;
+  --color-meadow-dark: #34513c;
+  --color-meadow-soft: #dfe5d6;
+  --color-goldenrod: #d6a83f;
+  --color-goldenrod-soft: #f1e2b8;
+  --color-bloom: #b86f83;
+  --color-bloom-dark: #8f4f62;
+  --color-bloom-soft: #efd9dc;
+  --color-lavender: #8b83a8;
+  --color-lavender-dark: #655d84;
+  --color-lavender-soft: #e1dee9;
+  --color-cloud: #f2eedf;
+  --color-paper: #faf8f1;
+  --color-ink: #22332a;
+  --color-ink-soft: #4b5a50;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+::selection { background: var(--color-goldenrod-soft); }
+:focus-visible { outline: 2px solid var(--color-bloom); outline-offset: 3px; border-radius: 4px; }
+
+/* Grain tipis agar latar terasa seperti kertas */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Garis bawah bergaya stabilo goldenrod */
+.mark {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-goldenrod) 55%, transparent) 62%, color-mix(in srgb, var(--color-goldenrod) 55%, transparent) 92%, transparent 92%);
+  padding: 0 .08em;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .8rem 1.4rem; border-radius: 999px;
+  font-weight: 600; font-size: .95rem; line-height: 1;
+  transition: transform .2s, background-color .2s, color .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--color-meadow); color: var(--color-paper); }
+.btn-primary:hover { background: var(--color-meadow-dark); }
+.btn-gold { background: var(--color-goldenrod); color: var(--color-ink); }
+.btn-gold:hover { background: #c99a31; }
+.btn-ghost { border: 1.5px solid currentColor; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  padding: .28rem .7rem; border-radius: 999px;
+}
+
+/* Prose artikel */
+.prose-meadow {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-meadow);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-bloom);
+  --tw-prose-counters: var(--color-bloom-dark);
+  --tw-prose-quotes: var(--color-meadow-dark);
+  --tw-prose-quote-borders: var(--color-goldenrod);
+  --tw-prose-th-borders: var(--color-meadow-soft);
+  --tw-prose-td-borders: var(--color-meadow-soft);
+  font-size: 1.125rem; line-height: 1.8;
+}
+.prose-meadow h2 { font-weight: 600; margin-top: 2.2em; }
+.prose-meadow blockquote { font-family: var(--font-display); font-size: 1.35em; font-style: italic; font-weight: 400; line-height: 1.45; }
+.prose-meadow blockquote p::before, .prose-meadow blockquote p::after { content: none; }
+.prose-meadow table { font-size: .95em; }
+.prose-meadow thead th { background: var(--color-meadow-soft); padding: .6em .8em; }
+
+/* Animasi muncul saat discroll */
+/* Hanya disembunyikan bila JavaScript aktif (kelas .js dipasang di <html>), jadi konten tidak pernah hilang */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+@keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.sway { transform-origin: bottom center; animation: sway 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sway { animation: none; } }

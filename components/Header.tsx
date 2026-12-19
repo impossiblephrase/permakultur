@@ -1,0 +1,64 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { LogoMark } from "./Logo";
+
+const NAV = [
+  { href: "/artikel", label: "Artikel" },
+  { href: "/tanaman", label: "Pustaka Tanaman" },
+  { href: "/kegiatan", label: "Kegiatan" },
+  { href: "/tentang", label: "Tentang" },
+];
+
+export default function Header({ siteName }: { siteName: string }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  // Tutup menu saat pindah halaman: kita reset di handler klik tautan.
+
+  const active = (href: string) => path === href || path.startsWith(href + "/");
+
+  return (
+    <header className={`sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <LogoMark />
+          <span className="font-display text-xl font-semibold text-meadow-dark">{siteName}</span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href}
+              className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+
+        <button className="rounded-full p-2 text-meadow-dark md:hidden" onClick={() => setOpen((o) => !o)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}>
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+
+      {open && (
+        <nav className="border-t border-meadow/15 bg-cloud px-5 pb-5 pt-2 md:hidden" aria-label="Navigasi seluler">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}
+              className={`block rounded-xl px-4 py-3 text-lg font-medium ${active(n.href) ? "bg-meadow text-paper" : "text-ink"}`}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
