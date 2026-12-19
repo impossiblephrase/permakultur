@@ -27,17 +27,28 @@ export default function Header({ siteName }: { siteName: string }) {
 
   const active = (href: string) => path === href || path.startsWith(href + "/");
 
+  // Klik tautan ke halaman yang sedang dibuka (mis. logo saat di beranda):
+  // jangan "pindah" ke halaman yang sama, cukup gulir halus ke paling atas.
+  const samePage = (href: string) => (e: React.MouseEvent) => {
+    setOpen(false);
+    const here = path.replace(/\/$/, "") || "/";
+    if (here === href) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-center gap-2.5" onClick={samePage("/")}>
           <LogoMark />
           <span className="font-display text-xl font-semibold text-meadow-dark">{siteName}</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href}
+            <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
               {n.label}
             </Link>
@@ -52,7 +63,7 @@ export default function Header({ siteName }: { siteName: string }) {
       {open && (
         <nav className="border-t border-meadow/15 bg-cloud px-5 pb-5 pt-2 md:hidden" aria-label="Navigasi seluler">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}
+            <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`block rounded-xl px-4 py-3 text-lg font-medium ${active(n.href) ? "bg-meadow text-paper" : "text-ink"}`}>
               {n.label}
             </Link>
