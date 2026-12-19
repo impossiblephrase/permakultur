@@ -30,7 +30,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="grain min-h-screen">
         <a href="#isi" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-meadow focus:px-4 focus:py-2 focus:text-paper">Langsung ke isi</a>
-        <ScrollToTop />
         <Header siteName={settings.siteName} />
         <main id="isi">
           {/* Saat pindah halaman: isi lama memudar keluar, isi baru masuk sambil naik perlahan */}
@@ -38,6 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div>{children}</div>
           </ViewTransition>
         </main>
+        <ScrollToTop />
         <Footer s={settings} />
         {source === "demo" && (
           <div className="fixed bottom-4 left-4 z-50 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-cloud shadow-lg" title="Isi CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN untuk memakai konten asli">
