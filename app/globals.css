@@ -109,3 +109,34 @@ h1, h2, h3, .font-display {
 @keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 .sway { transform-origin: bottom center; animation: sway 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .sway { animation: none; } }
+
+/* ─── Transisi antarhalaman (View Transitions) ─────────────────────────────
+   Isi lama keluar cepat agar tidak bersaing, isi baru masuk lebih pelan.
+   Header tetap diam sebagai patokan. Browser tanpa dukungan tetap jalan normal. */
+::view-transition-old(.page) {
+  animation: 180ms cubic-bezier(.4, 0, 1, 1) both page-out;
+}
+::view-transition-new(.page) {
+  animation: 420ms cubic-bezier(.16, 1, .3, 1) 140ms both page-in;
+}
+::view-transition-group(.page) { animation-duration: 0s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
+
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-8px); filter: blur(2px); }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(18px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
