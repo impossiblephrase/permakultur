@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint",
-    "seed": "node scripts/seed-contentful.mjs"
+    "seed": "node scripts/seed-contentful.mjs",
+    "mark-demo": "node scripts/mark-demo.mjs"
   },
-  "engines": { "node": ">=20.9" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5",
     "@fontsource-variable/plus-jakarta-sans": "^5",

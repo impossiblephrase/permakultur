@@ -238,7 +238,7 @@ async function ensureAsset(url, alt, locale) {
   const upload = await client.upload.create({}, { file });
   const asset = await client.asset.createWithId({ assetId }, {
     fields: {
-      title: { [locale]: alt },
+      title: { [locale]: `${alt} (demo)` },
       description: { [locale]: alt },
       file: { [locale]: { contentType: fileName.endsWith(".svg") ? "image/svg+xml" : "image/jpeg", fileName, uploadFrom: link("Upload", upload.sys.id) } },
     },
@@ -280,7 +280,7 @@ async function main() {
   for (const p of demo.principles) await createEntry("principle", `principle-${p.number}`, p, locale);
   for (const a of demo.articles) await createEntry("article", safeId(`article-${a.slug}`), a, locale);
   for (const e of demo.events) await createEntry("event", safeId(`event-${e.slug}`), e, locale);
-  for (const p of demo.plants) await createEntry("plant", safeId(`plant-${p.name}`), p, locale);
+  for (const p of demo.plants) await createEntry("plant", safeId(`plant-${p.name.replace(/ \(demo\)$/, "")}`), p, locale);
   for (const pg of demo.pages ?? []) await createPage(pg, locale);
 
   console.log("\n✓ Selesai. Buka Contentful → Content untuk melihat dan mengedit semuanya.");

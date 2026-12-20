@@ -46,6 +46,14 @@ CONTENTFUL_SPACE_ID=isi_space_id CONTENTFUL_MANAGEMENT_TOKEN=isi_cma_token npm r
 
 Skrip ini membuat 10 content type, mengunggah gambar demo ke Media, dan mempublikasikan semua konten demo. Aman dijalankan ulang: entri yang sudah ada tidak ditimpa.
 
+Semua konten demo bertanda **(demo)** di judulnya. Untuk space yang sudah di-seed sebelum penanda ini ada, jalankan sekali:
+
+```bash
+CONTENTFUL_SPACE_ID=isi_space_id CONTENTFUL_MANAGEMENT_TOKEN=isi_cma_token npm run mark-demo
+```
+
+Skrip ini menonaktifkan webhook sementara (supaya tidak memicu puluhan build), memberi tanda, lalu memicu satu build di akhir.
+
 4. Coba di lokal: salin `.env.example` menjadi `.env.local`, isi `CONTENTFUL_SPACE_ID` dan `CONTENTFUL_ACCESS_TOKEN`, lalu `npm run dev`. Label "Mode demo" akan hilang.
 
 ### Content type yang dibuat
