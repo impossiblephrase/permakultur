@@ -197,3 +197,47 @@ a.raised:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 #24382b;
 }
+
+/* ─── Hero: lanskap permakultur yang hidup ─────────────────────────────── */
+.hs-anim { transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes hs-spin { to { transform: rotate(360deg); } }
+@keyframes hs-drift { from { transform: translateX(-180px); } to { transform: translateX(780px); } }
+@keyframes hs-flow { to { stroke-dashoffset: -11; } }
+@keyframes hs-fall { from { transform: translate(0, -30px); } to { transform: translate(-30px, 520px); } }
+@keyframes hs-ripple { 0% { transform: scale(.25); opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes hs-twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes hs-blink { 0%, 100% { opacity: .1; } 50% { opacity: 1; } }
+@keyframes hs-firefly {
+  0%, 100% { transform: translate(0, 0); } 25% { transform: translate(14px, -10px); }
+  50% { transform: translate(-6px, -22px); } 75% { transform: translate(-16px, -6px); }
+}
+@keyframes hs-grow { 0% { transform: scale(0); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes hs-ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(9); opacity: 0; } }
+@keyframes hs-smoke {
+  0% { transform: translate(0, 0) scale(.6); opacity: 0; } 20% { opacity: .6; }
+  100% { transform: translate(12px, -36px) scale(1.7); opacity: 0; }
+}
+@keyframes hs-flap { from { transform: scaleY(1); } to { transform: scaleY(.3); } }
+@media (prefers-reduced-motion: reduce) { .hs-anim { animation: none !important; } }
+
+.hs-chip {
+  display: inline-flex; align-items: center; gap: .4rem; height: 2.5rem; padding: 0 .95rem;
+  border-radius: 9999px; background: rgb(250 248 241 / .92); color: var(--color-meadow-dark);
+  font-size: .85rem; font-weight: 600; backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px rgb(71 107 80 / .15), 0 3px 0 #cfc4a6;
+  transition: transform .15s, box-shadow .15s, background-color .2s, color .2s;
+}
+.hs-chip:hover { transform: translateY(-1px); }
+.hs-chip[aria-pressed="true"] { background: var(--color-meadow); color: var(--color-paper); transform: translateY(2px); box-shadow: 0 1px 0 #24382b; }
+.hs-chip:focus-visible { outline: 2px solid var(--color-meadow); outline-offset: 2px; }
+
+/* Palang waktu: lintasannya menggambarkan warna langit sepanjang hari (00.00 → 24.00) */
+.hs-range {
+  -webkit-appearance: none; appearance: none; height: 8px; border-radius: 9999px; cursor: pointer; outline: none;
+  background: linear-gradient(90deg, #1d2342 0%, #4a4670 19%, #8B83A8 23%, #F3E2BE 28%, #F7F3E6 40%, #F7F3E6 62%, #F5DFB4 70%, #E49A86 74%, #3d4068 79%, #1d2342 83%, #1d2342 100%);
+  box-shadow: inset 0 0 0 1px rgb(71 107 80 / .25);
+}
+.hs-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #FAF8F1; border: 3px solid var(--color-meadow); box-shadow: 0 2px 5px rgb(0 0 0 / .25); }
+.hs-range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #FAF8F1; border: 3px solid var(--color-meadow); box-shadow: 0 2px 5px rgb(0 0 0 / .25); }
+.hs-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-meadow); outline-offset: 2px; }
+.hs-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-meadow); outline-offset: 2px; }
