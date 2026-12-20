@@ -14,7 +14,7 @@ export const CATEGORY_STYLE: Record<Category, string> = {
 
 export function ArticleCard({ a, large = false }: { a: Article; large?: boolean }) {
   return (
-    <Link href={`/artikel/${a.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-paper shadow-[0_1px_0_#476B501a] ring-1 ring-meadow/10 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-meadow/10">
+    <Link href={`/artikel/${a.slug}`} className="raised group flex h-full flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-meadow/10">
       <div className={`overflow-hidden ${large ? "min-h-[260px] flex-1" : "aspect-[16/9]"}`}>
         <Cover image={a.coverImage} seed={a.slug} variant={a.category} width={large ? 1200 : 800} className="transition duration-700 group-hover:scale-[1.04]" />
       </div>
@@ -39,7 +39,7 @@ export function DateBadge({ iso }: { iso: string }) {
   const day = new Intl.DateTimeFormat("id-ID", { day: "numeric", timeZone: "Asia/Jakarta" }).format(d);
   const mon = new Intl.DateTimeFormat("id-ID", { month: "short", timeZone: "Asia/Jakarta" }).format(d);
   return (
-    <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-goldenrod text-ink">
+    <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-goldenrod text-ink shadow-[0_4px_0_#a67c22]">
       <span className="font-display text-3xl font-semibold leading-none">{day}</span>
       <span className="mt-1 text-xs font-bold uppercase tracking-widest">{mon}</span>
     </div>
@@ -48,7 +48,7 @@ export function DateBadge({ iso }: { iso: string }) {
 
 export function EventCard({ e, past = false }: { e: Event; past?: boolean }) {
   return (
-    <article className={`flex gap-5 rounded-3xl bg-paper p-5 ring-1 ring-meadow/10 sm:p-6 ${past ? "opacity-70" : ""}`}>
+    <article className={`raised flex gap-5 rounded-3xl bg-paper p-5 ring-1 ring-meadow/10 sm:p-6 ${past ? "opacity-70" : ""}`}>
       <DateBadge iso={e.date} />
       <div className="min-w-0 flex-1">
         <h3 className="text-xl font-semibold">{e.title}</h3>

@@ -11,9 +11,9 @@ import EventList from "@/components/EventList";
 import Reveal from "@/components/Reveal";
 
 const ETHICS = [
-  { icon: Sprout, title: "Peduli bumi", text: "Merawat tanah, air, dan semua makhluk hidup yang menopang kita.", tone: "bg-meadow text-paper" },
-  { icon: HandHeart, title: "Peduli sesama", text: "Memastikan setiap orang punya akses pada pangan, ruang, dan pengetahuan.", tone: "bg-bloom text-paper" },
-  { icon: Scale, title: "Berbagi secukupnya", text: "Mengambil sesuai kebutuhan dan mengembalikan kelebihannya ke kebun dan komunitas.", tone: "bg-goldenrod text-ink" },
+  { icon: Sprout, title: "Peduli bumi", text: "Merawat tanah, air, dan semua makhluk hidup yang menopang kita.", tone: "bg-meadow text-paper [--edge:#2a4232]" },
+  { icon: HandHeart, title: "Peduli sesama", text: "Memastikan setiap orang punya akses pada pangan, ruang, dan pengetahuan.", tone: "bg-bloom text-paper [--edge:#8f4f62]" },
+  { icon: Scale, title: "Berbagi secukupnya", text: "Mengambil sesuai kebutuhan dan mengembalikan kelebihannya ke kebun dan komunitas.", tone: "bg-goldenrod text-ink [--edge:#a67c22]" },
 ];
 
 function SectionHead({ eyebrow, title, link }: { eyebrow: string; title: string; link?: { href: string; label: string } }) {
@@ -74,7 +74,7 @@ export default async function Home() {
         <div className="grid gap-5 md:grid-cols-3">
           {ETHICS.map((e, i) => (
             <Reveal key={e.title} delay={i * 120}>
-              <div className={`h-full rounded-[2rem] p-8 ${e.tone}`}>
+              <div className={`raised h-full rounded-[2rem] p-8 ${e.tone}`}>
                 <e.icon className="h-9 w-9" strokeWidth={1.6} />
                 <h3 className="mt-5 text-2xl font-semibold">{e.title}</h3>
                 <p className="mt-2 opacity-90">{e.text}</p>

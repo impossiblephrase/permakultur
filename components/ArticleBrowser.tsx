@@ -21,7 +21,7 @@ export default function ArticleBrowser({ articles }: { articles: Article[] }) {
         <div className="flex flex-wrap gap-2">
           {["Semua", ...CATEGORIES].map((c) => (
             <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-              className={`chip !px-4 !py-2 !text-sm transition ${cat === c ? "bg-meadow text-paper" : "bg-paper text-ink ring-1 ring-meadow/15 hover:bg-meadow-soft"}`}>
+              className={`raised-sm chip !px-4 !py-2 !text-sm ${cat === c ? "bg-meadow text-paper" : "bg-paper text-ink ring-1 ring-meadow/15 hover:bg-meadow-soft"}`}>
               {c}
             </button>
           ))}

@@ -21,7 +21,7 @@ export default function ThisMonth({ plants }: { plants: Plant[] }) {
   const list = plants.filter((p) => p.plantingMonths.includes(month));
 
   return (
-    <div className={`rounded-[2rem] p-8 sm:p-10 ${rainy ? "bg-lavender text-paper" : "bg-goldenrod text-ink"}`}>
+    <div className={`raised rounded-[2rem] p-8 sm:p-10 ${rainy ? "bg-lavender text-paper [--edge:#5f5880]" : "bg-goldenrod text-ink [--edge:#a67c22]"}`}>
       <div className="flex items-center gap-3">
         {rainy ? <CloudRain className="h-8 w-8" /> : <Sun className="h-8 w-8" />}
         <p className="font-semibold uppercase tracking-widest">{month} · musim {rainy ? "hujan" : "kemarau"}</p>

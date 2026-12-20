@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Tentang" };
 
-const TONES = ["bg-meadow text-paper", "bg-paper text-ink ring-1 ring-meadow/10", "bg-goldenrod-soft text-ink", "bg-paper text-ink ring-1 ring-meadow/10", "bg-bloom-soft text-ink", "bg-lavender-soft text-ink"];
+const TONES = ["bg-meadow text-paper [--edge:#2a4232]", "bg-paper text-ink ring-1 ring-meadow/10", "bg-goldenrod-soft text-ink [--edge:#d9c48c]", "bg-paper text-ink ring-1 ring-meadow/10", "bg-bloom-soft text-ink [--edge:#d8b6bd]", "bg-lavender-soft text-ink [--edge:#c3bed3]"];
 
 export default async function AboutPage() {
   const { settings: s, principles } = await getContent();
@@ -30,7 +30,7 @@ export default async function AboutPage() {
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((p, i) => (
             <Reveal key={p.number} delay={(i % 3) * 100}>
-              <li className={`flex h-full flex-col rounded-3xl p-7 ${TONES[i % TONES.length]}`}>
+              <li className={`raised flex h-full flex-col rounded-3xl p-7 ${TONES[i % TONES.length]}`}>
                 <span className="font-display text-5xl font-semibold italic opacity-40">{String(p.number).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-xl font-semibold">{p.title}</h3>
                 <p className="mt-2 opacity-85">{p.summary}</p>

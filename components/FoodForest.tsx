@@ -35,7 +35,7 @@ export default function FoodForest({ plants }: { plants: Plant[] }) {
 
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr]">
-      <div className="overflow-hidden rounded-[2rem] bg-paper ring-1 ring-meadow/10">
+      <div className="raised overflow-hidden rounded-[2rem] bg-paper ring-1 ring-meadow/10">
         <svg viewBox="0 0 800 520" className="block h-auto w-full" aria-label="Ilustrasi hutan pangan tujuh lapis">
           <rect width="800" height="430" fill={G.cloud} />
           <circle cx="690" cy="80" r="38" fill={G.gold} opacity=".9" />
@@ -121,13 +121,13 @@ export default function FoodForest({ plants }: { plants: Plant[] }) {
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilih lapis">
           {LAYERS.map((l, i) => (
             <button key={l} role="tab" aria-selected={active === l} onClick={() => setActive(l)}
-              className={`chip !px-3.5 !py-1.5 !text-[0.85rem] transition ${active === l ? "bg-meadow text-paper" : "bg-paper text-ink ring-1 ring-meadow/15 hover:bg-meadow-soft"}`}>
+              className={`raised-sm chip !px-3.5 !py-1.5 !text-[0.85rem] ${active === l ? "bg-meadow text-paper" : "bg-paper text-ink ring-1 ring-meadow/15 hover:bg-meadow-soft"}`}>
               <span className="opacity-60">{i + 1}</span> {l}
             </button>
           ))}
         </div>
 
-        <div key={active} className="mt-6 rounded-3xl bg-paper p-6 ring-1 ring-meadow/10" aria-live="polite">
+        <div key={active} className="raised mt-6 rounded-3xl bg-paper p-6 ring-1 ring-meadow/10" aria-live="polite">
           <p className="text-sm font-semibold uppercase tracking-widest text-bloom-dark">Lapis {LAYERS.indexOf(active) + 1} · {INFO[active].tinggi}</p>
           <h3 className="mt-1 text-3xl font-semibold">{active}</h3>
           <p className="mt-2 text-ink-soft">{INFO[active].text}</p>

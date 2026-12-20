@@ -70,7 +70,7 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
         {list.map((p) => {
           const src = imgSrc(p.image, 700);
           return (
-            <article key={p.name} className="flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-meadow/10">
+            <article key={p.name} className="raised flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-meadow/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {src && <img src={src} alt={p.image?.alt || p.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />}
               <div className="flex flex-1 flex-col p-6">
