@@ -94,6 +94,14 @@ Foto bersifat opsional. Artikel dan kegiatan tanpa foto otomatis mendapat ilustr
    - Triggers: pilih *Select specific triggering events*, centang **Publish** dan **Unpublish** untuk **Entry** dan **Asset**.
 3. Simpan. Coba ubah satu artikel lalu Publish; dalam 1–2 menit perubahannya tayang.
 
+## Multibahasa (Indonesia & Inggris)
+
+- Bahasa Indonesia di `/`, Inggris di `/en/`. Tombol **ID | EN** ada di header. Teks antarmuka ada di `lib/i18n.ts`.
+- Isi konten diterjemahkan di Contentful lewat locale **English** (`en`). Kolom yang belum diterjemahkan otomatis memakai teks Indonesia, jadi tidak pernah kosong. Slug, tanggal, kategori, dan gambar sama untuk kedua bahasa.
+- Menyiapkan Contentful yang sudah terisi: `git pull`, lalu `CONTENTFUL_SPACE_ID=xxx CONTENTFUL_MANAGEMENT_TOKEN=CFPAT-xxx npm run add-english`. Skrip ini membuat locale English, menandai kolom teks dapat diterjemahkan, dan mengisi terjemahan demo hanya di kolom Inggris yang masih kosong. Space baru cukup `npm run seed` (sudah termasuk langkah ini).
+- Menerjemahkan konten sendiri: buka entri di Contentful, pilih **English** di panel Locales (kanan), isi teksnya, lalu Publish.
+- Tanpa locale English di Contentful, versi `/en/` tetap jalan: antarmuka Inggris dengan isi Indonesia.
+
 ## Hal yang perlu diketahui
 
 - **Ini situs statis.** Konten baru tayang setelah build selesai, bukan seketika. "Tanam bulan ini" dan status kegiatan dihitung di browser pengunjung, jadi tetap akurat walau tidak ada build baru.

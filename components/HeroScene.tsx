@@ -2,6 +2,7 @@
 import { memo, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { CloudRain, Compass, Pause, Play } from "lucide-react";
 import { hash, rng } from "@/lib/utils";
+import { dict, type Lang } from "@/lib/i18n";
 
 /**
  * Lanskap permakultur yang hidup (pengganti ilustrasi statis di beranda).
@@ -98,8 +99,8 @@ const subReduced = (cb: () => void) => {
   return () => m.removeEventListener("change", cb);
 };
 
-const phase = (h: number) =>
-  h < 4.5 ? "Dini hari" : h < 5.75 ? "Subuh" : h < 10 ? "Pagi" : h < 15 ? "Siang" : h < 17.5 ? "Sore" : h < 18.9 ? "Magrib" : "Malam";
+const phaseKey = (h: number) =>
+  h < 4.5 ? "night" : h < 5.75 ? "fajr" : h < 10 ? "morning" : h < 15 ? "noon" : h < 17.5 ? "afternoon" : h < 18.9 ? "maghrib" : "evening";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 // ── Bentuk-bentuk tetap ──────────────────────────────────────────────────────
@@ -184,7 +185,8 @@ const Windbreak = ({ x, y, ry, d }: { x: number; y: number; ry: number; d: numbe
 );
 
 // Isi SVG yang tidak berubah setiap frame (dibungkus memo agar tidak dirender ulang)
-const Scene = memo(function Scene({ gid, motion, rain, zones }: { gid: string; motion: boolean; rain: boolean; zones: boolean }) {
+const Scene = memo(function Scene({ gid, motion, rain, zones, lang }: { gid: string; motion: boolean; rain: boolean; zones: boolean; lang: Lang }) {
+  const hs = dict(lang).hero;
   return (
     <>
       <defs>
@@ -349,7 +351,7 @@ const Scene = memo(function Scene({ gid, motion, rain, zones }: { gid: string; m
       {/* Lapisan rancangan */}
       <g style={{ opacity: zones ? 1 : 0, transition: "opacity .6s", pointerEvents: "none" }}>
         <path d={SUN_ARC} fill="none" stroke="#D6A83F" strokeWidth="2.2" strokeDasharray="6 7" strokeLinecap="round" />
-        <Label x={128} y={146} text="Lintasan matahari" />
+        <Label x={128} y={146} text={hs.sunPath} />
         {[{ rx: 42, ry: 11 }, { rx: 100, ry: 27 }, { rx: 178, ry: 50 }].map((z, i) => (
           <ellipse key={i} cx={455} cy={326} rx={z.rx} ry={z.ry} fill="none" stroke="#FAF8F1" strokeWidth="2.4" strokeDasharray="7 6" />
         ))}
@@ -359,8 +361,8 @@ const Scene = memo(function Scene({ gid, motion, rain, zones }: { gid: string; m
         <Badge x={413} y={329} n={0} />
         <Badge x={355} y={332} n={1} />
         <Badge x={277} y={338} n={2} />
-        <Label x={176} y={338} text="Air mengalir ke kolam" />
-        <Label x={532} y={252} text="Penahan angin" />
+        <Label x={176} y={338} text={hs.water} />
+        <Label x={532} y={252} text={hs.windbreak} />
       </g>
     </>
   );
@@ -368,7 +370,8 @@ const Scene = memo(function Scene({ gid, motion, rain, zones }: { gid: string; m
 
 type Sprout = { id: number; x: number; y: number; c: string; k: number };
 
-export default function HeroScene({ className = "" }: { className?: string }) {
+export default function HeroScene({ lang, className = "" }: { lang: Lang; className?: string }) {
+  const hs = dict(lang).hero;
   const gid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -436,8 +439,8 @@ export default function HeroScene({ className = "" }: { className?: string }) {
   return (
     <div ref={rootRef} className={`relative h-full w-full select-none overflow-hidden ${className}`}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full touch-manipulation"
-        role="img" aria-label="Ilustrasi lanskap permakultur: rumah, kolam, pohon, dan kebun yang berganti dari pagi ke malam. Ketuk tanah untuk menanam." onPointerDown={plant}>
-        <Scene gid={gid} motion={!reduced} rain={rain} zones={zones} />
+        role="img" aria-label={hs.aria} onPointerDown={plant}>
+        <Scene gid={gid} motion={!reduced} rain={rain} zones={zones} lang={lang} />
         {sprouts.map((s) => (
           <g key={s.id} transform={`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})`} style={{ pointerEvents: "none" }}>
             <circle r={2} fill="none" stroke="#FAF8F1" strokeWidth="2" className="hs-anim" style={{ animation: "hs-ping .7s ease-out both" }} />
@@ -463,31 +466,31 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       {/* Tombol kanan atas */}
       <div className="absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4">
         <button type="button" aria-pressed={rain} onClick={() => setRain((x) => !x)} className="hs-chip">
-          <CloudRain className="h-4 w-4" aria-hidden /> Hujan
+          <CloudRain className="h-4 w-4" aria-hidden /> {hs.rain}
         </button>
         <button type="button" aria-pressed={zones} onClick={() => setZones((x) => !x)} className="hs-chip">
-          <Compass className="h-4 w-4" aria-hidden /> Lihat rancangan
+          <Compass className="h-4 w-4" aria-hidden /> {hs.design}
         </button>
       </div>
 
       {/* Petunjuk / legenda */}
       <p className="pointer-events-none absolute inset-x-0 bottom-[4.4rem] mx-auto w-fit max-w-[92%] rounded-full bg-paper/90 px-3.5 py-1.5 text-center text-xs font-medium text-ink-soft shadow-sm backdrop-blur transition-opacity duration-500 sm:bottom-[4.9rem]"
         style={{ opacity: zones || hint ? 1 : 0 }} aria-hidden={!(zones || hint)}>
-        {zones ? "0 rumah · 1 kebun dapur · 2 pohon buah dan semak" : "Ketuk tanah untuk menanam. Geser waktu untuk mengamati."}
+        {zones ? hs.hintZones : hs.hintPlay}
       </p>
 
       {/* Kendali waktu */}
       <div className="absolute inset-x-3 bottom-3 flex items-center gap-2.5 rounded-full bg-paper/92 py-1.5 pl-1.5 pr-4 shadow-lg ring-1 ring-meadow/15 backdrop-blur sm:inset-x-4 sm:bottom-4 sm:left-[11.5rem]">
         <button type="button" onClick={() => setPlaying((p) => !p)}
-          aria-label={auto ? "Jeda pergantian waktu" : "Putar pergantian waktu"}
+          aria-label={auto ? hs.pause : hs.play}
           className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-meadow text-paper transition hover:bg-meadow-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meadow">
           {auto ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-px" aria-hidden />}
         </button>
-        <input type="range" min={0} max={1439} step={1} value={min} aria-label="Waktu dalam sehari"
-          aria-valuetext={`${phase(h)}, pukul ${label}`} className="hs-range min-w-0 flex-1"
+        <input type="range" min={0} max={1439} step={1} value={min} aria-label={hs.timeLabel}
+          aria-valuetext={hs.time(hs.phases[phaseKey(h)], label)} className="hs-range min-w-0 flex-1"
           onChange={(e) => { const n = Number(e.target.value); tRef.current = n; setMin(n); setPlaying(false); }} />
         <span className="w-[4.9rem] shrink-0 text-right text-xs leading-tight text-ink-soft" aria-hidden>
-          <strong className="block text-[0.8rem] font-bold text-ink">{phase(h)}</strong>
+          <strong className="block text-[0.8rem] font-bold text-ink">{hs.phases[phaseKey(h)]}</strong>
           <span className="tabular-nums">{label}</span>
         </span>
       </div>

@@ -3,6 +3,7 @@ import remarkGfm from "remark-gfm";
 import { ArrowUpRight } from "lucide-react";
 import type { Block } from "@/lib/types";
 import { imgSrc } from "@/lib/utils";
+import { dict, type Lang } from "@/lib/i18n";
 
 /** Teks Markdown dengan gaya bacaan situs. */
 export function Prose({ children, className = "" }: { children: string; className?: string }) {
@@ -15,7 +16,7 @@ export function Prose({ children, className = "" }: { children: string; classNam
 
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 
-function BlockView({ b }: { b: Block }) {
+function BlockView({ b, lang }: { b: Block; lang: Lang }) {
   switch (b.type) {
     case "text":
       return (
@@ -44,7 +45,7 @@ function BlockView({ b }: { b: Block }) {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
             {b.images.map((img, i) => (
               <a key={i} href={imgSrc(img, 2000) ?? "#"} target="_blank" rel="noopener noreferrer"
-                className="raised group block overflow-hidden rounded-2xl ring-1 ring-meadow/10" title={img.alt || "Buka gambar"}>
+                className="raised group block overflow-hidden rounded-2xl ring-1 ring-meadow/10" title={img.alt || dict(lang).blocks.openImage}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imgSrc(img, 800) ?? ""} alt={img.alt} loading="lazy"
                   className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
@@ -72,6 +73,6 @@ function BlockView({ b }: { b: Block }) {
   }
 }
 
-export default function Blocks({ blocks }: { blocks: Block[] }) {
-  return <div className="space-y-16">{blocks.map((b, i) => <BlockView key={i} b={b} />)}</div>;
+export default function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }) {
+  return <div className="space-y-16">{blocks.map((b, i) => <BlockView key={i} b={b} lang={lang} />)}</div>;
 }

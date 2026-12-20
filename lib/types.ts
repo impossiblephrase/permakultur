@@ -31,21 +31,6 @@ export type HomeSettings = {
   showAbout: boolean;
 };
 
-export const HOME_DEFAULTS: HomeSettings = {
-  showEthics: true,
-  showFeatured: true,
-  featuredEyebrow: "Bacaan pilihan",
-  featuredTitle: "Belajar dari kebun, satu catatan setiap kali",
-  showFoodForest: true,
-  foodForestEyebrow: "Jelajahi",
-  foodForestTitle: "Hutan pangan tujuh lapis",
-  showThisMonth: true,
-  showEvents: true,
-  eventsEyebrow: "Kegiatan",
-  eventsTitle: "Belajar dengan tangan kotor",
-  showAbout: true,
-};
-
 /** Blok penyusun halaman bebas (page builder). */
 export type Block =
   | { type: "text"; heading?: string; body: string }
@@ -65,7 +50,7 @@ export type Page = {
 };
 
 /** Slug yang sudah dipakai halaman bawaan; halaman bebas tidak boleh memakainya. */
-export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo"];
+export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo", "en", "global-not-found"];
 
 export const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"] as const;
 export type Category = (typeof CATEGORIES)[number];

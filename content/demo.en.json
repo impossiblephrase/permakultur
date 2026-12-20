@@ -1,0 +1,517 @@
+{
+  "settings": {
+    "siteName": "Permakultur",
+    "tagline": "Caring for the earth, caring for people, sharing fairly.",
+    "heroTitle": "Designing life in tune with nature",
+    "heroSubtitle": "Permaculture is the art of designing living environments (gardens, homes, water, and community) to work with the laws of nature, or sunnatullah, instead of against them. Here we write our notes, guides, and events.",
+    "aboutTitle": "Learning from the forest, applying it in the yard",
+    "aboutBody": "Permaculture is a way of designing the places we live, from a balcony pot to hectares of land, by imitating natural ecosystems. The result is a garden that gets more fertile every year, saves water, and needs less and less labour.\n\nThis site is a shared learning space. We write from experience working the land in Indonesia's tropical climate: heavy rainy seasons, long dry spells, and soil that is often already tired. Everything we share can be tried, adapted, and passed on.",
+    "email": "halo@permakultur.example",
+    "whatsapp": "6281234567890",
+    "instagram": "permakultur.example",
+    "address": "Learning Garden, Lembang, West Bandung (demo)"
+  },
+  "principles": [
+    {
+      "number": 1,
+      "title": "Observe and interact",
+      "summary": "Take time to get to know the land: the sun's direction, water flow, wind, and what already grows by itself."
+    },
+    {
+      "number": 2,
+      "title": "Catch and store energy",
+      "summary": "Harvest rainwater, store fertility in compost, and use sunlight while it is abundant."
+    },
+    {
+      "number": 3,
+      "title": "Obtain a yield",
+      "summary": "A good design gives real harvests, from vegetables, fruit, and firewood to plain joy."
+    },
+    {
+      "number": 4,
+      "title": "Apply self-regulation and accept feedback",
+      "summary": "Watch the signs from the garden. A pest outbreak or a struggling plant is a message, not an enemy."
+    },
+    {
+      "number": 5,
+      "title": "Use and value renewable resources",
+      "summary": "Favour materials that can grow back: bamboo, straw mulch, green manure, animal power."
+    },
+    {
+      "number": 6,
+      "title": "Produce no waste",
+      "summary": "Every output is an input for something else. Kitchen scraps become compost, and compost becomes soil."
+    },
+    {
+      "number": 7,
+      "title": "Design from patterns to details",
+      "summary": "Look at the big picture of the landscape first, then decide where beds and plants go."
+    },
+    {
+      "number": 8,
+      "title": "Integrate rather than segregate",
+      "summary": "Put elements that help each other side by side: the chicken coop next to the garden, the pond near the beds."
+    },
+    {
+      "number": 9,
+      "title": "Use small and slow solutions",
+      "summary": "Start with what you can look after. One thriving bed is worth more than ten neglected ones."
+    },
+    {
+      "number": 10,
+      "title": "Use and value diversity",
+      "summary": "Many kinds of plants make a garden more resilient to pests, disease, and unpredictable weather."
+    },
+    {
+      "number": 11,
+      "title": "Use edges and value the marginal",
+      "summary": "Where two ecosystems meet, like a pond's edge or a forest boundary, is the most productive place."
+    },
+    {
+      "number": 12,
+      "title": "Creatively use and respond to change",
+      "summary": "Seasons shift and plans go astray. A flexible garden adapts without starting over."
+    }
+  ],
+  "articles": [
+    {
+      "title": "Starting a food garden in a small yard (demo)",
+      "slug": "memulai-kebun-pangan-di-pekarangan-sempit",
+      "category": "Desain",
+      "author": "Learning Garden Team",
+      "publishDate": "2026-12-12",
+      "featured": true,
+      "excerpt": "You don't need much land to start. With simple observation and three beds, a 20-square-metre yard can already supply daily vegetables.",
+      "body": "Many people put off gardening because they feel their land is too small. Yet a small yard has its own advantages: it is easy to look after, easy to observe, and quick to give results.\n\n## Start with observation\n\nBefore digging, take notes for a week or two:\n\n- **Sun.** Which parts get the morning light, and which stay shaded all day?\n- **Water.** Where does rainwater flow? Is there a spot that is always soggy?\n- **Traffic.** Which paths do you walk most often every day?\n\nThese simple notes will decide where everything goes.\n\n## Zone 1: near the kitchen door\n\nIn permaculture, the area you visit most often is called **zone 1**. Put the plants you harvest almost daily here: chilli, spring onion, basil, celery, and lemongrass. If it is only five steps from the kitchen, the garden will practically look after itself.\n\n## Three beds are enough\n\nTo begin, make three beds, each 1 metre wide. This width lets you reach every part without stepping on the soil, so it stays loose.\n\n1. **Leaf bed:** water spinach, spinach, mustard greens, lettuce.\n2. **Herb bed:** chilli, tomato, spring onion, basil.\n3. **Soil-recovery bed:** long beans and peanuts, which fix nitrogen.\n\nRotate what grows in them every season so the soil does not get tired.\n\n## Always cover the soil\n\nBare soil dries out quickly and loses fertility. Cover it with straw mulch, dry leaves, or grass clippings. Mulch holds water, suppresses weeds, and slowly turns into humus.\n\n> The best garden is not the biggest one, but the one its owner visits most often.\n\nStart small. Once your first three beds are running smoothly, you will know for yourself where this garden wants to grow."
+    },
+    {
+      "title": "Odour-free compost in 30 days (demo)",
+      "slug": "kompos-tanpa-bau-dalam-30-hari",
+      "category": "Tanah",
+      "author": "Rani Pertiwi",
+      "publishDate": "2026-11-28",
+      "featured": false,
+      "excerpt": "A smelly compost heap is a sign of the wrong balance. Learn the green-to-brown ratio so kitchen scraps turn into fertile soil.",
+      "body": "Compost is the heart of a permaculture garden. Sadly, many people give up on it because the heap smells and attracts flies. The good news is that this problem can almost always be fixed.\n\n## Green and brown\n\nCompost materials fall into two groups:\n\n| Green materials (rich in nitrogen) | Brown materials (rich in carbon) |\n|---|---|\n| Vegetable and fruit scraps | Dry leaves |\n| Coffee grounds and tea leaves | Straw, rice husks |\n| Fresh grass clippings | Cardboard without ink, sawdust |\n| Chicken or goat manure | Chopped small twigs |\n\nAn easy rule of thumb: **one bucket of green to two or three buckets of brown.** A smelly, wet compost heap almost always lacks brown material.\n\n## Steps\n\n1. Lay twigs at the bottom so air can enter from below.\n2. Pile in layers: brown, green, brown, green.\n3. Keep it as moist as a wrung-out sponge: wet, but not dripping.\n4. Turn the heap every 5 to 7 days.\n5. Within 3 to 4 weeks, the heap will turn dark and smell like forest soil.\n\n## Signs to watch for\n\n- **Rotten smell:** add brown material, then turn it.\n- **No heat at all:** add green material and a little water.\n- **Lots of ants:** the heap is too dry.\n\nFinished compost doesn't need to be weighed and measured. Just observe, smell, and adjust. That is the principle of *observe and interact* in practice."
+    },
+    {
+      "title": "Biopore holes and swales: saving rain in the soil (demo)",
+      "slug": "biopori-dan-rorak-menabung-air-hujan",
+      "category": "Air",
+      "author": "Learning Garden Team",
+      "publishDate": "2026-11-14",
+      "featured": true,
+      "excerpt": "Water is plentiful in the rainy season and scarce in the dry one. These two cheap techniques help the soil store water for the dry months.",
+      "body": "In most of Indonesia, the water problem is not about quantity but timing. Rain falls heavily for a few months, then disappears into the drains. Our job is to slow the water down, spread it out, and let it soak in.\n\n## Biopore holes\n\nA biopore hole is a vertical hole 10 cm wide and about 1 metre deep, filled with organic waste.\n\n- Worms and microbes eating that waste dig small tunnels around it.\n- These tunnels let water soak in far faster.\n- Every 2 to 3 months, the contents can be harvested as compost.\n\nMake the holes where water usually pools, about 50 to 100 cm apart.\n\n## Swales on sloping land\n\nA *rorak* is a short trench dug across a slope, following the contour line. A typical size is about 1 m long, 30 cm wide, and 30 cm deep.\n\nWater running down the slope is held in the trench and soaks in slowly. Soil carried along is caught too, so the fertile layer is not lost.\n\n## Plant along the edges\n\nThe edges of swales and the area around biopore holes are the dampest places in the garden. Use them for bananas, taro, or lemongrass, which love water.\n\n> The best water for a garden is the water already stored in the soil before the dry season arrives.\n\nStart making them at the end of the dry season, so the holes and trenches are ready to catch the first rains."
+    },
+    {
+      "title": "The seven-layer food forest for tropical climates (demo)",
+      "slug": "hutan-pangan-tujuh-lapis",
+      "category": "Tanaman",
+      "author": "Dimas Arya",
+      "publishDate": "2026-10-30",
+      "featured": true,
+      "excerpt": "A food forest imitates the structure of a natural forest, from tall trees to roots underground. Here is how to choose plants for each layer.",
+      "body": "A forest garden, or *food forest*, is a garden arranged like a forest. Every space, from the treetops to underground, is filled with useful plants. In Indonesia, this pattern has long been known as the **pekarangan** or **talun**.\n\n## Seven layers\n\n1. **Canopy:** tall trees such as durian, jackfruit, or petai.\n2. **Sub-canopy:** medium trees such as guava, citrus, and banana.\n3. **Shrubs:** bird's-eye chilli, katuk, coffee, and moringa.\n4. **Herbs:** basil, lemongrass, turmeric, ginger.\n5. **Ground cover:** sweet potato, peanut, pennywort.\n6. **Roots and tubers:** cassava, taro, canna.\n7. **Climbers:** passion fruit, chayote, long beans.\n\n## Where to start?\n\nDon't plant everything at once. A food forest grows in stages:\n\n- **Year one:** fast-yielding plants like banana, papaya, cassava, and legumes. They give shade and early harvests.\n- **Years two and three:** long-term fruit trees begin to grow among the pioneer plants.\n- **Year five onward:** the canopy begins to close, and the garden becomes more self-sufficient.\n\n## Support plants\n\nTuck in plants that work for the garden rather than for harvest:\n\n- **Gliricidia and leucaena** fix nitrogen, and their leaves can be cut as mulch.\n- **Cosmos and sunflowers** invite pollinators and pest predators.\n\nA food forest takes patience, but once established it nearly takes care of itself."
+    },
+    {
+      "title": "Community seed banks: keeping local varieties alive (demo)",
+      "slug": "bank-benih-komunitas",
+      "category": "Komunitas",
+      "author": "Rani Pertiwi",
+      "publishDate": "2026-10-11",
+      "featured": false,
+      "excerpt": "Local seeds have adapted to our soil and weather over hundreds of years. Seed banks help that heritage pass from hand to hand.",
+      "body": "Every time we buy hybrid seed, one local variety is planted a little less. Yet local seed has a great advantage: it is already used to the soil, pests, and weather of the place.\n\n## What is a seed bank?\n\nA community seed bank is a place where residents store, swap, and borrow seed. The rule is simple: **borrow one handful, return two handfuls** after harvest.\n\n## How to start\n\n1. Gather five to ten people who already garden.\n2. Begin with seeds that are easy to store: chilli, tomato, long beans, squash, and local corn.\n3. Prepare airtight containers, such as glass jars with a sachet of silica gel.\n4. Label them: variety name, origin, harvest date, and the keeper's name.\n5. Hold a seed swap at the start of every planting season.\n\n## Storing seed properly\n\n- Take seed from the healthiest, fully ripe fruit.\n- Dry it in the shade, not under the hot sun.\n- Keep it somewhere dark and cool.\n\nA seed bank is about more than plants. It connects neighbours, preserves stories, and keeps our food in our own hands."
+    },
+    {
+      "title": "Reading pests as messages, not enemies (demo)",
+      "slug": "mengenali-hama-sebagai-pesan",
+      "category": "Tanaman",
+      "author": "Dimas Arya",
+      "publishDate": "2026-09-22",
+      "featured": false,
+      "excerpt": "An aphid outbreak rarely happens without a reason. Before you spray, check what your garden is trying to tell you.",
+      "body": "In a balanced garden, pests are still present, but their numbers are kept in check by their predators. A pest outbreak is usually a sign that something is out of balance.\n\n## Read the signs\n\n- **Aphids attacking shoots:** plants often have too much nitrogen fertiliser, making their young tissue soft.\n- **Slugs everywhere:** the garden is too damp and lacks predators like frogs and birds.\n- **Caterpillars devouring mustard greens:** the garden is too uniform; butterflies easily find a lot of one plant.\n\n## Invite allies\n\nNatural predators are pest controllers who never ask for a salary:\n\n- Plant **cosmos, sunflowers, and dill** to invite ladybirds and parasitic wasps.\n- Provide a **small pond** for frogs and dragonflies.\n- Leave a corner of the garden slightly wild as shelter.\n\n## If you have to\n\nUse the gentlest method first: pick them off by hand, spray with water, then a diluted liquid soap solution. Botanical pesticides from neem leaves or garlic can be used occasionally.\n\nRemember, every spray also hits beneficial insects. A healthy garden is a busy one, not a sterile one."
+    }
+  ],
+  "events": [
+    {
+      "title": "Basic Permaculture Design Workshop (demo)",
+      "slug": "lokakarya-desain-dasar-jan-2027",
+      "date": "2027-01-17T08:00:00+07:00",
+      "location": "Learning Garden, Lembang",
+      "summary": "A full day of learning to read the land, make a zone map, and design your own yard. Bring your house plan.",
+      "registrationUrl": "https://forms.example/desain-dasar"
+    },
+    {
+      "title": "Work Day: Making Swales and Biopores (demo)",
+      "slug": "kerja-bakti-rorak-biopori",
+      "date": "2027-02-07T07:00:00+07:00",
+      "location": "Community land, Cisarua",
+      "summary": "Hands-on practice digging swales along the contour and making biopore holes ahead of the peak rainy season. Breakfast provided.",
+      "registrationUrl": "https://forms.example/rorak"
+    },
+    {
+      "title": "Local Seed Swap Market (demo)",
+      "slug": "pasar-tukar-benih-maret-2027",
+      "date": "2027-03-14T09:00:00+07:00",
+      "location": "City Park, Bandung",
+      "summary": "Bring seed from your garden and go home with new varieties. Open to everyone, including those who have never gardened.",
+      "registrationUrl": ""
+    },
+    {
+      "title": "Composting Class for Households (demo)",
+      "slug": "kelas-kompos-november-2026",
+      "date": "2026-11-22T09:00:00+07:00",
+      "location": "Learning Garden, Lembang",
+      "summary": "Learn to make pile compost, takakura, and biopore holes from everyday kitchen scraps.",
+      "registrationUrl": ""
+    }
+  ],
+  "plants": [
+    {
+      "name": "Petai / stink bean (demo)",
+      "latinName": "Parkia speciosa",
+      "layer": "Kanopi",
+      "functions": [
+        "Food",
+        "Nitrogen fixer",
+        "Shade"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Tall nitrogen-fixing tree whose pods fetch a high price. Starts fruiting after 5 to 7 years."
+    },
+    {
+      "name": "Jackfruit (demo)",
+      "latinName": "Artocarpus heterophyllus",
+      "layer": "Kanopi",
+      "functions": [
+        "Food",
+        "Shade",
+        "Timber"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "The fruit can be eaten young as a vegetable and ripe as a fruit. The timber is strong and the leaves make good fodder."
+    },
+    {
+      "name": "Banana (demo)",
+      "latinName": "Musa spp.",
+      "layer": "Sub-kanopi",
+      "functions": [
+        "Food",
+        "Biomass",
+        "Pioneer"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember",
+        "Januari",
+        "Februari"
+      ],
+      "description": "The best pioneer plant: fast-growing, shady, and its felled trunks act as a water sponge for the soil."
+    },
+    {
+      "name": "Papaya (demo)",
+      "latinName": "Carica papaya",
+      "layer": "Sub-kanopi",
+      "functions": [
+        "Food",
+        "Pioneer"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Maret",
+        "April"
+      ],
+      "description": "Fruits in under a year. Good for filling gaps while long-term fruit trees grow."
+    },
+    {
+      "name": "Moringa (demo)",
+      "latinName": "Moringa oleifera",
+      "layer": "Semak",
+      "functions": [
+        "Food",
+        "Medicinal",
+        "Drought tolerant"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Highly nutritious leaves that tolerate heavy pruning. Stays green in the dry season when other vegetables struggle."
+    },
+    {
+      "name": "Katuk / sweet leaf (demo)",
+      "latinName": "Sauropus androgynus",
+      "layer": "Semak",
+      "functions": [
+        "Food",
+        "Living fence"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari",
+        "Februari"
+      ],
+      "description": "A leafy shrub that keeps sprouting after picking. Can be planted densely as an edible hedge."
+    },
+    {
+      "name": "Bird's-eye chilli (demo)",
+      "latinName": "Capsicum frutescens",
+      "layer": "Semak",
+      "functions": [
+        "Food",
+        "Herb / spice"
+      ],
+      "plantingMonths": [
+        "Maret",
+        "April",
+        "Mei",
+        "September"
+      ],
+      "description": "More disease-resistant than large chillies and can fruit for years with care. Ideal in zone 1 near the kitchen."
+    },
+    {
+      "name": "Lemongrass (demo)",
+      "latinName": "Cymbopogon citratus",
+      "layer": "Herba",
+      "functions": [
+        "Herb / spice",
+        "Erosion control",
+        "Insect repellent"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember",
+        "Januari",
+        "Februari",
+        "Maret"
+      ],
+      "description": "Its clumps hold the soil at bed and swale edges. The scent helps reduce mosquito nuisance."
+    },
+    {
+      "name": "Turmeric (demo)",
+      "latinName": "Curcuma longa",
+      "layer": "Herba",
+      "functions": [
+        "Herb / spice",
+        "Medicinal",
+        "Shade tolerant"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Grows well under tree shade. The rhizomes are harvested once the leaves yellow, after about 8 to 10 months."
+    },
+    {
+      "name": "Lemon basil (demo)",
+      "latinName": "Ocimum basilicum var. citriodorum",
+      "layer": "Herba",
+      "functions": [
+        "Herb / spice",
+        "Pollinator attractor"
+      ],
+      "plantingMonths": [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Easy to grow from seed all year round. Its flowers are loved by bees and beneficial insects."
+    },
+    {
+      "name": "Sweet potato (demo)",
+      "latinName": "Ipomoea batatas",
+      "layer": "Penutup tanah",
+      "functions": [
+        "Food",
+        "Ground cover",
+        "Weed suppressor"
+      ],
+      "plantingMonths": [
+        "Maret",
+        "April",
+        "Mei"
+      ],
+      "description": "Its leaves cover the soil densely so weeds struggle to grow. Both the shoots and tubers are edible."
+    },
+    {
+      "name": "Peanut (demo)",
+      "latinName": "Arachis hypogaea",
+      "layer": "Penutup tanah",
+      "functions": [
+        "Food",
+        "Nitrogen fixer"
+      ],
+      "plantingMonths": [
+        "Februari",
+        "Maret",
+        "April"
+      ],
+      "description": "A soil restorer that also gives a harvest. Plant in beds that held leafy vegetables to rotate fertility."
+    },
+    {
+      "name": "Taro (demo)",
+      "latinName": "Colocasia esculenta",
+      "layer": "Umbi",
+      "functions": [
+        "Food",
+        "Likes moisture"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Suits pond edges, swales, or any part of the garden that is often soggy."
+    },
+    {
+      "name": "Cassava (demo)",
+      "latinName": "Manihot esculenta",
+      "layer": "Umbi",
+      "functions": [
+        "Food",
+        "Pioneer",
+        "Drought tolerant"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Easily propagated from stem cuttings. The shoots can be cooked as greens and the tubers harvested after 8 to 12 months."
+    },
+    {
+      "name": "Chayote (demo)",
+      "latinName": "Sechium edule",
+      "layer": "Rambat",
+      "functions": [
+        "Food",
+        "Shade"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Climbs quickly over trellises or fences. Fruit and shoots can be harvested continuously in the highlands."
+    },
+    {
+      "name": "Passion fruit (demo)",
+      "latinName": "Passiflora edulis",
+      "layer": "Rambat",
+      "functions": [
+        "Food",
+        "Pollinator attractor"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Climbs over fences or dead trees. Its beautiful flowers are a magnet for carpenter bees."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Gallery (demo)",
+      "slug": "galeri",
+      "menuOrder": 10,
+      "showInMenu": true,
+      "intro": "Snapshots of our events and the learning garden, season by season.",
+      "body": "",
+      "blocks": [
+        {
+          "type": "gallery",
+          "heading": "The learning garden, rainy season 2026 (demo)",
+          "images": [
+            {
+              "url": "/demo/kebun-1.svg",
+              "alt": "Leafy vegetable bed at the learning garden"
+            },
+            {
+              "url": "/demo/kebun-2.svg",
+              "alt": "A swale starting to fill with rainwater"
+            },
+            {
+              "url": "/demo/kebun-3.svg",
+              "alt": "Workshop participants planting together"
+            },
+            {
+              "url": "/demo/kebun-4.svg",
+              "alt": "A layer of fully matured compost"
+            },
+            {
+              "url": "/demo/kebun-5.svg",
+              "alt": "Garden zone map seen from above"
+            },
+            {
+              "url": "/demo/kebun-6.svg",
+              "alt": "Moringa shoots after pruning"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Want your photo here? (demo)",
+          "body": "Send your garden photos via WhatsApp with a short caption: what you planted, where, and since when. We pick a few photos every month."
+        }
+      ]
+    },
+    {
+      "title": "Become a Volunteer (demo)",
+      "slug": "relawan",
+      "menuOrder": 20,
+      "showInMenu": true,
+      "intro": "Help look after the learning garden, assist at workshops, or run the seed bank.",
+      "body": "The learning garden is looked after together by volunteers from many backgrounds. No gardening experience is needed, just a willingness to learn and show up regularly.",
+      "blocks": [
+        {
+          "type": "image",
+          "image": {
+            "url": "/demo/relawan.svg",
+            "alt": "Volunteers tending the beds together"
+          },
+          "caption": "Monthly work day at the learning garden, Lembang. (demo)"
+        },
+        {
+          "type": "text",
+          "heading": "What you can do (demo)",
+          "body": "- **Garden care:** watering, mulching, and harvesting, twice a month.\n- **Workshop assistant:** helping participants during hands-on practice.\n- **Seed bank:** drying, labelling, and recording seed.\n- **Documentation:** photographing events and writing garden notes."
+        },
+        {
+          "type": "callout",
+          "heading": "Ready to join? (demo)",
+          "body": "Send a message with your name, where you live, and the area you're interested in. We'll reply within a few days.",
+          "buttonLabel": "Contact us on WhatsApp",
+          "buttonUrl": "https://wa.me/6281234567890"
+        }
+      ]
+    }
+  ]
+}

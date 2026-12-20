@@ -10,11 +10,13 @@
  * Jalankan `npm run seed` untuk memindahkan konten demo itu ke Contentful.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import demo from "@/content/demo.json";
+import demoId from "@/content/demo.json";
+import demoEn from "@/content/demo.en.json";
+import { type Lang, homeDefaults } from "./i18n";
 import type {
   Article, Block, Category, Event, HomeSettings, Image, Layer, Month, Page, Plant, Principle, SiteContent, SiteSettings,
 } from "./types";
-import { HOME_DEFAULTS, RESERVED_SLUGS } from "./types";
+import { RESERVED_SLUGS } from "./types";
 
 const SPACE = process.env.CONTENTFUL_SPACE_ID ?? "";
 const TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN ?? "";
@@ -25,11 +27,33 @@ type Entry = { sys: { id: string }; fields: Record<string, any> };
 type Collection = { items: Entry[]; includes?: { Asset?: any[]; Entry?: Entry[] } };
 type LinkedEntry = Entry & { sys: { id: string; contentType?: { sys: { id: string } } } };
 
-async function fetchType(contentType: string, query = ""): Promise<Collection | null> {
+/** Kode locale Contentful untuk tiap bahasa situs. Bahasa Indonesia = locale utama (tanpa parameter). */
+const localeCache = new Map<Lang, Promise<string | null>>();
+function contentfulLocale(lang: Lang): Promise<string | null> {
+  if (lang === "id") return Promise.resolve(null);
+  if (!localeCache.has(lang)) localeCache.set(lang, discoverLocale());
+  return localeCache.get(lang)!;
+}
+
+/** Mencari locale Inggris (bukan locale utama) di space. Tidak ada = null → konten utama dipakai apa adanya. */
+async function discoverLocale(): Promise<string | null> {
+  if (!SPACE || !TOKEN) return null;
+  const res = await fetch(`https://cdn.contentful.com/spaces/${SPACE}/environments/${ENV}/locales`, {
+    headers: { Authorization: `Bearer ${TOKEN}` },
+    cache: "force-cache",
+  });
+  if (!res.ok) throw new Error(`Contentful locales: ${res.status} ${await res.text()}`);
+  const items: { code: string; default: boolean }[] = (await res.json()).items ?? [];
+  const en = items.find((l) => !l.default && (l.code === "en" || l.code.startsWith("en-")));
+  return en?.code ?? null;
+}
+
+async function fetchType(contentType: string, query = "", locale: string | null = null): Promise<Collection | null> {
   if (!SPACE || !TOKEN) return null;
   const url =
     `https://cdn.contentful.com/spaces/${SPACE}/environments/${ENV}/entries` +
-    `?content_type=${contentType}&include=2${query.includes("limit=") ? "" : "&limit=1000"}${query}`;
+    `?content_type=${contentType}&include=2${query.includes("limit=") ? "" : "&limit=1000"}${query}` +
+    (locale ? `&locale=${encodeURIComponent(locale)}` : "");
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${TOKEN}` },
     cache: "force-cache",
@@ -95,8 +119,8 @@ const mapPrinciple = (e: Entry): Principle => ({
 
 const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb);
 
-function mapHome(f: Record<string, any>): HomeSettings {
-  const d = HOME_DEFAULTS;
+function mapHome(f: Record<string, any>, lang: Lang): HomeSettings {
+  const d = homeDefaults(lang);
   const on = (v: unknown) => v !== false; // kosong = tampil
   return {
     showEthics: on(f.homeShowEthics),
@@ -116,8 +140,8 @@ function mapHome(f: Record<string, any>): HomeSettings {
 
 // Teks utama yang kosong memakai teks demo agar tata letak tidak rusak;
 // kontak yang dikosongkan benar-benar disembunyikan (tidak diganti kontak demo).
-const mapSettings = (e: Entry, col: Collection): SiteSettings => {
-  const f = e.fields, d = demo.settings as SiteSettings;
+const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
+  const f = e.fields, d = demoFor(lang).settings as SiteSettings;
   return {
     siteName: str(f.siteName, d.siteName),
     tagline: str(f.tagline, d.tagline),
@@ -130,7 +154,7 @@ const mapSettings = (e: Entry, col: Collection): SiteSettings => {
     whatsapp: str(f.whatsapp),
     instagram: str(f.instagram),
     address: str(f.address),
-    home: mapHome(f),
+    home: mapHome(f, lang),
   };
 };
 
@@ -168,15 +192,18 @@ const mapPage = (e: Entry, col: Collection): Page => ({
 });
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-let cache: Promise<SiteContent> | null = null;
+const demoFor = (lang: Lang) => (lang === "en" ? demoEn : demoId);
 
-/** Ambil seluruh konten situs (di-cache sekali per build). */
-export function getContent(): Promise<SiteContent> {
-  cache ??= load();
-  return cache;
+const cache = new Map<Lang, Promise<SiteContent>>();
+
+/** Ambil seluruh konten situs dalam satu bahasa (di-cache sekali per build). */
+export function getContent(lang: Lang = "id"): Promise<SiteContent> {
+  if (!cache.has(lang)) cache.set(lang, load(lang));
+  return cache.get(lang)!;
 }
 
-async function load(): Promise<SiteContent> {
+async function load(lang: Lang): Promise<SiteContent> {
+  const demo = demoFor(lang);
   const fallback: SiteContent = {
     settings: demo.settings as SiteSettings,
     articles: demo.articles as Article[],
@@ -187,22 +214,24 @@ async function load(): Promise<SiteContent> {
     source: "demo",
     builtAt: Date.now(),
   };
-  if (!SPACE || !TOKEN) return sortAll(fallback);
+  if (!SPACE || !TOKEN) return sortAll(fallback, lang);
 
+  // Inggris: ambil locale Inggris; kolom yang belum diterjemahkan otomatis memakai teks Indonesia (fallback Contentful).
+  const locale = await contentfulLocale(lang);
   const [s, a, ev, p, pr, pg] = await Promise.all([
-    fetchType("siteSettings", "&limit=1"),
-    fetchType("article", "&order=-fields.publishDate"),
-    fetchType("event", "&order=fields.date"),
-    fetchType("plant", "&order=fields.name"),
-    fetchType("principle", "&order=fields.number"),
-    fetchType("page", "&order=fields.menuOrder"),
+    fetchType("siteSettings", "&limit=1", locale),
+    fetchType("article", "&order=-fields.publishDate", locale),
+    fetchType("event", "&order=fields.date", locale),
+    fetchType("plant", "&order=fields.name", locale),
+    fetchType("principle", "&order=fields.number", locale),
+    fetchType("page", "&order=fields.menuOrder", locale),
   ]);
 
   const all = <T,>(col: Collection | null, map: (e: Entry, c: Collection) => T) =>
     col ? col.items.map((e) => map(e, col)) : [];
 
   return sortAll({
-    settings: s?.items[0] ? mapSettings(s.items[0], s) : fallback.settings,
+    settings: s?.items[0] ? mapSettings(s.items[0], s, lang) : fallback.settings,
     // Begitu Contentful tersambung, kosong berarti kosong (tidak diisi demo).
     articles: all(a, mapArticle),
     events: all(ev, mapEvent),
@@ -212,20 +241,20 @@ async function load(): Promise<SiteContent> {
     pages: all(pg, mapPage),
     source: "contentful",
     builtAt: Date.now(),
-  });
+  }, lang);
 }
 
-function sortAll(c: SiteContent): SiteContent {
+function sortAll(c: SiteContent, lang: Lang): SiteContent {
   return {
     ...c,
     articles: [...c.articles].sort((x, y) => y.publishDate.localeCompare(x.publishDate)),
     events: [...c.events].sort((x, y) => x.date.localeCompare(y.date)),
-    plants: [...c.plants].sort((x, y) => x.name.localeCompare(y.name, "id")),
+    plants: [...c.plants].sort((x, y) => x.name.localeCompare(y.name, lang)),
     principles: [...c.principles].sort((x, y) => x.number - y.number),
     // Halaman dengan slug bawaan (mis. "artikel") atau slug ganda diabaikan supaya build tidak gagal.
     pages: c.pages
       .filter((pg, i, arr) => pg.slug && !RESERVED_SLUGS.includes(pg.slug) && arr.findIndex((x) => x.slug === pg.slug) === i)
-      .sort((x, y) => x.menuOrder - y.menuOrder || x.title.localeCompare(y.title, "id")),
+      .sort((x, y) => x.menuOrder - y.menuOrder || x.title.localeCompare(y.title, lang)),
   };
 }
 

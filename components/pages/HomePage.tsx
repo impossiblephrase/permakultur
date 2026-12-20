@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, HandHeart, Scale, Sprout } from "lucide-react";
 import { getContent } from "@/lib/content";
-import { HOME_DEFAULTS } from "@/lib/types";
+import { dict, homeDefaults, localePath, type Lang } from "@/lib/i18n";
 import Cover from "@/components/Cover";
 import HeroScene from "@/components/HeroScene";
 import { ArticleCard } from "@/components/Cards";
@@ -10,10 +10,10 @@ import ThisMonth from "@/components/ThisMonth";
 import EventList from "@/components/EventList";
 import Reveal from "@/components/Reveal";
 
-const ETHICS = [
-  { icon: Sprout, title: "Peduli bumi", text: "Merawat tanah, air, dan semua makhluk hidup yang menopang kita.", tone: "bg-meadow text-paper [--edge:#2a4232]" },
-  { icon: HandHeart, title: "Peduli sesama", text: "Memastikan setiap orang punya akses pada pangan, ruang, dan pengetahuan.", tone: "bg-bloom text-paper [--edge:#8f4f62]" },
-  { icon: Scale, title: "Berbagi secukupnya", text: "Mengambil sesuai kebutuhan dan mengembalikan kelebihannya ke kebun dan komunitas.", tone: "bg-goldenrod text-ink [--edge:#a67c22]" },
+const ETHIC_STYLE = [
+  { icon: Sprout, tone: "bg-meadow text-paper [--edge:#2a4232]" },
+  { icon: HandHeart, tone: "bg-bloom text-paper [--edge:#8f4f62]" },
+  { icon: Scale, tone: "bg-goldenrod text-ink [--edge:#a67c22]" },
 ];
 
 function SectionHead({ eyebrow, title, link }: { eyebrow: string; title: string; link?: { href: string; label: string } }) {
@@ -32,9 +32,11 @@ function SectionHead({ eyebrow, title, link }: { eyebrow: string; title: string;
   );
 }
 
-export default async function Home() {
-  const { settings: s, articles, events, plants, builtAt: buildTime } = await getContent();
-  const h = s.home ?? HOME_DEFAULTS;
+export default async function HomePage({ lang }: { lang: Lang }) {
+  const t = dict(lang);
+  const { settings: s, articles, events, plants, builtAt: buildTime } = await getContent(lang);
+  const h = s.home ?? homeDefaults(lang);
+  const ETHICS = t.home.ethics.map((e, i) => ({ ...e, ...ETHIC_STYLE[i] }));
   const featured = [...articles.filter((a) => a.featured), ...articles.filter((a) => !a.featured)].slice(0, 3);
 
   return (
@@ -51,19 +53,19 @@ export default async function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-soft">{s.heroSubtitle}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/artikel" className="btn btn-primary">Mulai membaca <ArrowRight className="h-4 w-4" /></Link>
-            <Link href="/kegiatan" className="btn btn-ghost text-meadow-dark">Ikut kegiatan</Link>
+            <Link href={localePath(lang, "/artikel")} className="btn btn-primary">{t.home.start} <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={localePath(lang, "/kegiatan")} className="btn btn-ghost text-meadow-dark">{t.home.join}</Link>
           </div>
         </div>
 
         <div className="relative">
           <div className="absolute -right-4 -top-4 h-28 w-28 rounded-full bg-lavender/30 blur-2xl" aria-hidden="true" />
           <div className="raised relative aspect-square overflow-hidden rounded-[2.5rem] rounded-tl-[7rem] sm:aspect-[5/4] ring-1 ring-meadow/10">
-            {s.heroImage ? <Cover image={s.heroImage} seed="hero" eager /> : <HeroScene />}
+            {s.heroImage ? <Cover image={s.heroImage} seed="hero" eager /> : <HeroScene lang={lang} />}
           </div>
           <div className="raised absolute -bottom-6 left-6 hidden rounded-2xl bg-paper px-5 py-4 ring-1 ring-meadow/10 sm:block">
             <p className="font-display text-3xl font-semibold text-meadow">{plants.length}</p>
-            <p className="text-sm text-ink-soft">tanaman di pustaka</p>
+            <p className="text-sm text-ink-soft">{t.home.plantsInLibrary}</p>
           </div>
         </div>
       </section>
@@ -88,10 +90,10 @@ export default async function Home() {
       {/* ── Artikel pilihan ─────────────────────────────────────────────── */}
       {h.showFeatured && featured.length > 0 && (
       <section className="mx-auto max-w-7xl px-5 py-16">
-        <SectionHead eyebrow={h.featuredEyebrow} title={h.featuredTitle} link={{ href: "/artikel", label: "Semua artikel" }} />
+        <SectionHead eyebrow={h.featuredEyebrow} title={h.featuredTitle} link={{ href: localePath(lang, "/artikel"), label: t.home.allArticles }} />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {featured[0] && <Reveal className="h-full lg:row-span-2"><ArticleCard a={featured[0]} large /></Reveal>}
-          {featured.slice(1).map((a, i) => <Reveal key={a.slug} delay={(i + 1) * 120}><ArticleCard a={a} /></Reveal>)}
+          {featured[0] && <Reveal className="h-full lg:row-span-2"><ArticleCard a={featured[0]} lang={lang} large /></Reveal>}
+          {featured.slice(1).map((a, i) => <Reveal key={a.slug} delay={(i + 1) * 120}><ArticleCard a={a} lang={lang} /></Reveal>)}
         </div>
       </section>
       )}
@@ -100,23 +102,23 @@ export default async function Home() {
       {h.showFoodForest && (
       <section className="mx-auto max-w-7xl px-5 py-16">
         <SectionHead eyebrow={h.foodForestEyebrow} title={h.foodForestTitle} />
-        <p className="mt-3 max-w-2xl text-ink-soft">Arahkan kursor atau ketuk tiap bagian ilustrasi untuk melihat lapisannya dan tanaman yang cocok mengisinya.</p>
-        <div className="mt-10"><FoodForest plants={plants} /></div>
+        <p className="mt-3 max-w-2xl text-ink-soft">{t.home.foodForestIntro}</p>
+        <div className="mt-10"><FoodForest plants={plants} lang={lang} /></div>
       </section>
       )}
 
       {/* ── Tanam bulan ini ─────────────────────────────────────────────── */}
       {h.showThisMonth && (
       <section className="mx-auto max-w-7xl px-5 py-16">
-        <Reveal><ThisMonth plants={plants} /></Reveal>
+        <Reveal><ThisMonth plants={plants} lang={lang} /></Reveal>
       </section>
       )}
 
       {/* ── Kegiatan ────────────────────────────────────────────────────── */}
       {h.showEvents && (
       <section className="mx-auto max-w-7xl px-5 py-16">
-        <SectionHead eyebrow={h.eventsEyebrow} title={h.eventsTitle} link={{ href: "/kegiatan", label: "Semua kegiatan" }} />
-        <div className="mt-10"><EventList events={events} limit={2} buildTime={buildTime} /></div>
+        <SectionHead eyebrow={h.eventsEyebrow} title={h.eventsTitle} link={{ href: localePath(lang, "/kegiatan"), label: t.home.allEvents }} />
+        <div className="mt-10"><EventList events={events} lang={lang} limit={2} buildTime={buildTime} /></div>
       </section>
       )}
 
@@ -132,7 +134,7 @@ export default async function Home() {
             </svg>
             <h2 className="relative max-w-2xl text-4xl font-semibold sm:text-5xl">{s.aboutTitle}</h2>
             <p className="relative mt-4 max-w-2xl text-paper/85">{s.aboutBody.split("\n")[0]}</p>
-            <Link href="/tentang" className="btn btn-gold relative mt-8">Kenali 12 prinsip permakultur <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={localePath(lang, "/tentang")} className="btn btn-gold relative mt-8">{t.home.aboutCta} <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </Reveal>
       </section>

@@ -12,6 +12,7 @@
  */
 import { readFileSync } from "node:fs";
 import contentfulManagement from "contentful-management";
+import { LOCALIZED, addEnglish } from "./add-english.mjs";
 const { createClient } = contentfulManagement;
 
 const SPACE = process.env.CONTENTFUL_SPACE_ID;
@@ -180,7 +181,9 @@ async function upsertContentType(ct, locale) {
   const helps = Object.fromEntries(ct.fields.filter((x) => x.help).map((x) => [x.id, x.help]));
   const tooLong = fields.filter((x) => x.name.length > 50).map((x) => x.name);
   if (tooLong.length) throw new Error(`Nama field lebih dari 50 karakter: ${tooLong.join(", ")}`);
-  const body = { name: ct.name, displayField: ct.displayField, description: ct.description ?? "", fields };
+  // Kolom teks dapat diterjemahkan (bahasa Indonesia & Inggris); lihat scripts/add-english.mjs
+  const loc = LOCALIZED[ct.id] ?? [];
+  const body = { name: ct.name, displayField: ct.displayField, description: ct.description ?? "", fields: fields.map((x) => (loc.includes(x.id) ? { ...x, localized: true } : x)) };
   let saved;
   try {
     const existing = await client.contentType.get({ contentTypeId: ct.id });
@@ -282,6 +285,9 @@ async function main() {
   for (const e of demo.events) await createEntry("event", safeId(`event-${e.slug}`), e, locale);
   for (const p of demo.plants) await createEntry("plant", safeId(`plant-${p.name.replace(/ \(demo\)$/, "")}`), p, locale);
   for (const pg of demo.pages ?? []) await createPage(pg, locale);
+
+  console.log("\nMenambah bahasa Inggris…");
+  await addEnglish(client);
 
   console.log("\n✓ Selesai. Buka Contentful → Content untuk melihat dan mengedit semuanya.");
 }

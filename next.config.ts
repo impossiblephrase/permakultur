@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   // Transisi halus antarhalaman memakai View Transitions bawaan browser (lihat app/globals.css).
-  experimental: { viewTransition: true },
+  // globalNotFound: 404 untuk situs dengan dua root layout (Indonesia & Inggris).
+  experimental: { viewTransition: true, globalNotFound: true },
   // Mengizinkan `npm run dev` dibuka dari perangkat lain di jaringan rumah (mis. http://192.168.18.10:3000).
   // Tanpa ini Next 16 memblokir JavaScript mode dev, sehingga halaman tampak kosong.
   allowedDevOrigins: ["192.168.18.10", "192.168.*.*", "*.local"],

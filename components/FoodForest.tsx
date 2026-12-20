@@ -4,27 +4,20 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Layer, Plant } from "@/lib/types";
 import { LAYERS } from "@/lib/types";
-
-const INFO: Record<Layer, { tinggi: string; text: string }> = {
-  Kanopi: { tinggi: "> 10 m", text: "Pohon tertinggi yang menangkap sinar matahari paling banyak dan menaungi lapisan di bawahnya." },
-  "Sub-kanopi": { tinggi: "3–10 m", text: "Pohon buah berukuran sedang yang tumbuh nyaman di bawah kanopi atau di celahnya." },
-  Semak: { tinggi: "1–3 m", text: "Perdu dan semak yang bisa dipangkas rutin, sering kali sumber sayur daun harian." },
-  Herba: { tinggi: "< 1 m", text: "Bumbu dapur, tanaman obat, dan bunga penarik serangga baik." },
-  "Penutup tanah": { tinggi: "merambat di tanah", text: "Selimut hidup yang menahan air, menekan gulma, dan melindungi tanah dari terik." },
-  Umbi: { tinggi: "di dalam tanah", text: "Tanaman yang menyimpan pangan di akar dan rimpang, sekaligus menggemburkan tanah." },
-  Rambat: { tinggi: "memanjat", text: "Memanfaatkan ruang vertikal dengan memanjat pohon, pagar, atau para-para." },
-};
+import { dict, localePath, type Lang } from "@/lib/i18n";
 
 const G = { meadow: "#476B50", dark: "#34513C", light: "#9DB08F", gold: "#D6A83F", bloom: "#B86F83", lav: "#8B83A8", cloud: "#F2EEDF", ink: "#22332A" };
 
-export default function FoodForest({ plants }: { plants: Plant[] }) {
+export default function FoodForest({ plants, lang }: { plants: Plant[]; lang: Lang }) {
+  const t = dict(lang);
+  const INFO = t.forest.info;
   const [active, setActive] = useState<Layer>("Kanopi");
   const list = plants.filter((p) => p.layer === active);
   const op = (l: Layer) => (active === l ? 1 : 0.28);
   const layerProps = (l: Layer) => ({
     role: "button" as const,
     tabIndex: 0,
-    "aria-label": `Lapis ${l}`,
+    "aria-label": t.forest.layerAria(t.layer[l]),
     "aria-pressed": active === l,
     onClick: () => setActive(l),
     onMouseEnter: () => setActive(l),
@@ -36,7 +29,7 @@ export default function FoodForest({ plants }: { plants: Plant[] }) {
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr]">
       <div className="raised overflow-hidden rounded-[2rem] bg-paper ring-1 ring-meadow/10">
-        <svg viewBox="0 0 800 520" className="block h-auto w-full" aria-label="Ilustrasi hutan pangan tujuh lapis">
+        <svg viewBox="0 0 800 520" className="block h-auto w-full" aria-label={t.forest.aria}>
           <rect width="800" height="430" fill={G.cloud} />
           <circle cx="690" cy="80" r="38" fill={G.gold} opacity=".9" />
 
@@ -118,18 +111,18 @@ export default function FoodForest({ plants }: { plants: Plant[] }) {
       </div>
 
       <div>
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilih lapis">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.forest.pick}>
           {LAYERS.map((l, i) => (
             <button key={l} role="tab" aria-selected={active === l} onClick={() => setActive(l)}
               className={`raised-sm chip !px-3.5 !py-1.5 !text-[0.85rem] ${active === l ? "bg-meadow text-paper" : "bg-paper text-ink ring-1 ring-meadow/15 hover:bg-meadow-soft"}`}>
-              <span className="opacity-60">{i + 1}</span> {l}
+              <span className="opacity-60">{i + 1}</span> {t.layer[l]}
             </button>
           ))}
         </div>
 
         <div key={active} className="raised mt-6 rounded-3xl bg-paper p-6 ring-1 ring-meadow/10" aria-live="polite">
-          <p className="text-sm font-semibold uppercase tracking-widest text-bloom-dark">Lapis {LAYERS.indexOf(active) + 1} · {INFO[active].tinggi}</p>
-          <h3 className="mt-1 text-3xl font-semibold">{active}</h3>
+          <p className="text-sm font-semibold uppercase tracking-widest text-bloom-dark">{t.forest.header(LAYERS.indexOf(active) + 1, INFO[active].height)}</p>
+          <h3 className="mt-1 text-3xl font-semibold">{t.layer[active]}</h3>
           <p className="mt-2 text-ink-soft">{INFO[active].text}</p>
           {list.length > 0 ? (
             <ul className="mt-4 space-y-2">
@@ -141,10 +134,10 @@ export default function FoodForest({ plants }: { plants: Plant[] }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-ink-soft">Belum ada tanaman untuk lapis ini di pustaka.</p>
+            <p className="mt-4 text-sm text-ink-soft">{t.forest.empty}</p>
           )}
-          <Link href={`/tanaman?lapis=${encodeURIComponent(active)}`} className="mt-5 inline-flex items-center gap-1.5 font-semibold text-meadow hover:gap-2.5 transition-all">
-            Lihat di pustaka tanaman <ArrowRight className="h-4 w-4" />
+          <Link href={`${localePath(lang, "/tanaman")}?lapis=${encodeURIComponent(active)}`} className="mt-5 inline-flex items-center gap-1.5 font-semibold text-meadow hover:gap-2.5 transition-all">
+            {t.forest.link} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

@@ -1,9 +1,10 @@
 import type { Image } from "./types";
+import type { Lang } from "./i18n";
 
-export function formatDate(iso: string, withTime = false): string {
+export function formatDate(iso: string, withTime = false, lang: Lang = "id"): string {
   if (!iso) return "";
   const d = new Date(iso.length === 10 ? `${iso}T00:00:00+07:00` : iso);
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "id-ID", {
     day: "numeric",
     month: "long",
     year: "numeric",

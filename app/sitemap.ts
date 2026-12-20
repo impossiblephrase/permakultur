@@ -1,11 +1,24 @@
 import type { MetadataRoute } from "next";
 import { getContent } from "@/lib/content";
+import { LANGS, pagePath, type Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-static";
 
+/** Satu entri per halaman per bahasa, masing-masing menunjuk padanannya (hreflang). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { articles, pages: freePages } = await getContent();
-  const pages = ["", "/artikel", "/tanaman", "/kegiatan", "/tentang"].map((p) => ({ url: `${SITE_URL}${p}/` }));
-  return [...pages, ...freePages.map((p) => ({ url: `${SITE_URL}/${p.slug}/` })), ...articles.map((a) => ({ url: `${SITE_URL}/artikel/${a.slug}/`, lastModified: a.publishDate }))];
+  const abs = (lang: Lang, path: string) => `${SITE_URL}${pagePath(lang, path)}`;
+  const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
+    LANGS.map((lang) => ({
+      url: abs(lang, path),
+      ...(lastModified ? { lastModified } : {}),
+      alternates: { languages: Object.fromEntries(LANGS.map((l) => [l, abs(l, path)])) },
+    }));
+
+  const [id, en] = await Promise.all([getContent("id"), getContent("en")]);
+  const fixed = ["/", "/artikel", "/tanaman", "/kegiatan", "/tentang"].flatMap((p) => entry(p));
+  const pages = id.pages.flatMap((p) => entry(`/${p.slug}`));
+  const dates = new Map(en.articles.map((a) => [a.slug, a.publishDate]));
+  const articles = id.articles.flatMap((a) => entry(`/artikel/${a.slug}`, dates.get(a.slug) ?? a.publishDate));
+  return [...fixed, ...pages, ...articles];
 }
