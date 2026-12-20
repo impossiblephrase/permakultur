@@ -12,7 +12,60 @@ export type SiteSettings = {
   whatsapp?: string;
   instagram?: string;
   address?: string;
+  /** Pengaturan bagian beranda. Kosong = pakai bawaan (tampil, judul bawaan). */
+  home?: HomeSettings;
 };
+
+export type HomeSettings = {
+  showEthics: boolean;
+  showFeatured: boolean;
+  featuredEyebrow: string;
+  featuredTitle: string;
+  showFoodForest: boolean;
+  foodForestEyebrow: string;
+  foodForestTitle: string;
+  showThisMonth: boolean;
+  showEvents: boolean;
+  eventsEyebrow: string;
+  eventsTitle: string;
+  showAbout: boolean;
+};
+
+export const HOME_DEFAULTS: HomeSettings = {
+  showEthics: true,
+  showFeatured: true,
+  featuredEyebrow: "Bacaan pilihan",
+  featuredTitle: "Belajar dari kebun, satu catatan setiap kali",
+  showFoodForest: true,
+  foodForestEyebrow: "Jelajahi",
+  foodForestTitle: "Hutan pangan tujuh lapis",
+  showThisMonth: true,
+  showEvents: true,
+  eventsEyebrow: "Kegiatan",
+  eventsTitle: "Belajar dengan tangan kotor",
+  showAbout: true,
+};
+
+/** Blok penyusun halaman bebas (page builder). */
+export type Block =
+  | { type: "text"; heading?: string; body: string }
+  | { type: "image"; image: Image; caption?: string }
+  | { type: "gallery"; heading?: string; images: NonNullable<Image>[] }
+  | { type: "callout"; heading: string; body?: string; buttonLabel?: string; buttonUrl?: string };
+
+export type Page = {
+  title: string;
+  slug: string;
+  intro?: string;
+  coverImage?: Image;
+  body?: string; // markdown
+  blocks: Block[];
+  showInMenu: boolean;
+  menuOrder: number;
+};
+
+/** Slug yang sudah dipakai halaman bawaan; halaman bebas tidak boleh memakainya. */
+export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo"];
 
 export const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -74,6 +127,7 @@ export type SiteContent = {
   events: Event[];
   plants: Plant[];
   principles: Principle[];
+  pages: Page[];
   source: "contentful" | "demo";
   builtAt: number;
 };

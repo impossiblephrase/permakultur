@@ -44,7 +44,7 @@ Buka http://localhost:3000. Tanpa `.env.local`, situs memakai konten demo (ada l
 CONTENTFUL_SPACE_ID=isi_space_id CONTENTFUL_MANAGEMENT_TOKEN=isi_cma_token npm run seed
 ```
 
-Skrip ini membuat 5 content type dan mempublikasikan semua konten demo. Aman dijalankan ulang: entri yang sudah ada tidak ditimpa.
+Skrip ini membuat 10 content type, mengunggah gambar demo ke Media, dan mempublikasikan semua konten demo. Aman dijalankan ulang: entri yang sudah ada tidak ditimpa.
 
 4. Coba di lokal: salin `.env.example` menjadi `.env.local`, isi `CONTENTFUL_SPACE_ID` dan `CONTENTFUL_ACCESS_TOKEN`, lalu `npm run dev`. Label "Mode demo" akan hilang.
 
@@ -52,11 +52,15 @@ Skrip ini membuat 5 content type dan mempublikasikan semua konten demo. Aman dij
 
 | Content type | Untuk apa |
 |---|---|
-| **Pengaturan Situs** (`siteSettings`) | Nama situs, slogan, teks beranda, halaman Tentang, kontak. Cukup satu entri. |
+| **Pengaturan Situs** (`siteSettings`) | Nama situs, slogan, teks beranda, halaman Tentang, kontak. Juga field *Beranda · …* untuk menyembunyikan bagian beranda atau mengganti judulnya. Cukup satu entri. |
 | **Artikel** (`article`) | Isi dalam Markdown. Kategori: Desain, Tanah, Air, Tanaman, Komunitas. Centang *Tampilkan di beranda* untuk menampilkannya di bagian bacaan pilihan. |
 | **Kegiatan** (`event`) | Otomatis berpindah ke "sudah lewat" setelah tanggalnya lewat, tanpa perlu build ulang. |
 | **Tanaman** (`plant`) | Lapis hutan pangan + bulan tanam. Dipakai di pustaka tanaman, ilustrasi interaktif, dan kartu "tanam bulan ini". |
 | **Prinsip Permakultur** (`principle`) | 12 prinsip di halaman Tentang. |
+| **Halaman** (`page`) | Halaman bebas buatan operator, misalnya Galeri, Donasi, atau Kontak. Alamatnya `/slug/`. Bisa diisi Markdown, blok, atau keduanya, dan bisa dimunculkan di menu header serta footer. |
+| **Blok · Teks / Gambar / Galeri / Ajakan** | Penyusun halaman bebas (*page builder*). Dipasang lewat field *Blok* di Halaman; urutannya bisa diubah dengan menyeret. |
+
+Slug halaman bebas tidak boleh sama dengan alamat bawaan (`artikel`, `tanaman`, `kegiatan`, `tentang`, `demo`); halaman seperti itu diabaikan saat build.
 
 Foto bersifat opsional. Artikel dan kegiatan tanpa foto otomatis mendapat ilustrasi padang bunga yang unik untuk tiap judul.
 

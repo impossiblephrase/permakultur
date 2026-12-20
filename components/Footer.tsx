@@ -4,7 +4,7 @@ import type { SiteSettings } from "@/lib/types";
 import { LogoMark } from "./Logo";
 import HomeLink from "./HomeLink";
 
-export default function Footer({ s }: { s: SiteSettings }) {
+export default function Footer({ s, pages = [] }: { s: SiteSettings; pages?: { href: string; label: string }[] }) {
   const year = new Date().getFullYear();
   return (
     <footer className="relative mt-24 overflow-hidden bg-meadow-dark text-cloud">
@@ -29,6 +29,7 @@ export default function Footer({ s }: { s: SiteSettings }) {
             <li><Link className="hover:text-goldenrod" href="/tanaman">Pustaka Tanaman</Link></li>
             <li><Link className="hover:text-goldenrod" href="/kegiatan">Kegiatan</Link></li>
             <li><Link className="hover:text-goldenrod" href="/tentang">Tentang & 12 Prinsip</Link></li>
+            {pages.map((p) => <li key={p.href}><Link className="hover:text-goldenrod" href={p.href}>{p.label}</Link></li>)}
           </ul>
         </div>
 

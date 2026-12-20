@@ -12,18 +12,66 @@
     "address": "Kebun Belajar, Lembang, Bandung Barat"
   },
   "principles": [
-    { "number": 1, "title": "Amati dan berinteraksi", "summary": "Luangkan waktu mengenali lahan: arah matahari, aliran air, angin, dan apa yang sudah tumbuh sendiri." },
-    { "number": 2, "title": "Tangkap dan simpan energi", "summary": "Panen air hujan, simpan kesuburan dalam kompos, dan manfaatkan sinar matahari selagi berlimpah." },
-    { "number": 3, "title": "Dapatkan hasil", "summary": "Rancangan yang baik memberi panen nyata, dari sayur, buah, kayu bakar, sampai rasa senang." },
-    { "number": 4, "title": "Atur diri dan terima umpan balik", "summary": "Perhatikan tanda dari kebun. Hama yang meledak atau tanaman yang merana adalah pesan, bukan musuh." },
-    { "number": 5, "title": "Pakai sumber daya terbarukan", "summary": "Utamakan bahan yang bisa tumbuh lagi: bambu, mulsa jerami, pupuk hijau, tenaga hewan." },
-    { "number": 6, "title": "Jangan hasilkan sampah", "summary": "Setiap keluaran adalah masukan bagi yang lain. Sisa dapur jadi kompos, kompos jadi tanah." },
-    { "number": 7, "title": "Rancang dari pola ke detail", "summary": "Lihat gambaran besar lanskap dulu, baru tentukan letak bedengan dan jenis tanaman." },
-    { "number": 8, "title": "Gabungkan, jangan pisahkan", "summary": "Letakkan elemen yang saling membantu berdekatan: kandang ayam di samping kebun, kolam di dekat bedengan." },
-    { "number": 9, "title": "Solusi kecil dan lambat", "summary": "Mulai dari yang bisa dirawat. Satu bedengan yang subur lebih berharga daripada sepuluh yang terbengkalai." },
-    { "number": 10, "title": "Hargai keragaman", "summary": "Banyak jenis tanaman berarti kebun lebih tahan terhadap hama, penyakit, dan cuaca yang tidak menentu." },
-    { "number": 11, "title": "Manfaatkan tepian", "summary": "Pertemuan dua ekosistem, seperti tepi kolam atau batas hutan, adalah tempat paling produktif." },
-    { "number": 12, "title": "Tanggapi perubahan dengan kreatif", "summary": "Musim bergeser dan rencana meleset. Kebun yang lentur bisa beradaptasi tanpa harus dimulai dari nol." }
+    {
+      "number": 1,
+      "title": "Amati dan berinteraksi",
+      "summary": "Luangkan waktu mengenali lahan: arah matahari, aliran air, angin, dan apa yang sudah tumbuh sendiri."
+    },
+    {
+      "number": 2,
+      "title": "Tangkap dan simpan energi",
+      "summary": "Panen air hujan, simpan kesuburan dalam kompos, dan manfaatkan sinar matahari selagi berlimpah."
+    },
+    {
+      "number": 3,
+      "title": "Dapatkan hasil",
+      "summary": "Rancangan yang baik memberi panen nyata, dari sayur, buah, kayu bakar, sampai rasa senang."
+    },
+    {
+      "number": 4,
+      "title": "Atur diri dan terima umpan balik",
+      "summary": "Perhatikan tanda dari kebun. Hama yang meledak atau tanaman yang merana adalah pesan, bukan musuh."
+    },
+    {
+      "number": 5,
+      "title": "Pakai sumber daya terbarukan",
+      "summary": "Utamakan bahan yang bisa tumbuh lagi: bambu, mulsa jerami, pupuk hijau, tenaga hewan."
+    },
+    {
+      "number": 6,
+      "title": "Jangan hasilkan sampah",
+      "summary": "Setiap keluaran adalah masukan bagi yang lain. Sisa dapur jadi kompos, kompos jadi tanah."
+    },
+    {
+      "number": 7,
+      "title": "Rancang dari pola ke detail",
+      "summary": "Lihat gambaran besar lanskap dulu, baru tentukan letak bedengan dan jenis tanaman."
+    },
+    {
+      "number": 8,
+      "title": "Gabungkan, jangan pisahkan",
+      "summary": "Letakkan elemen yang saling membantu berdekatan: kandang ayam di samping kebun, kolam di dekat bedengan."
+    },
+    {
+      "number": 9,
+      "title": "Solusi kecil dan lambat",
+      "summary": "Mulai dari yang bisa dirawat. Satu bedengan yang subur lebih berharga daripada sepuluh yang terbengkalai."
+    },
+    {
+      "number": 10,
+      "title": "Hargai keragaman",
+      "summary": "Banyak jenis tanaman berarti kebun lebih tahan terhadap hama, penyakit, dan cuaca yang tidak menentu."
+    },
+    {
+      "number": 11,
+      "title": "Manfaatkan tepian",
+      "summary": "Pertemuan dua ekosistem, seperti tepi kolam atau batas hutan, adalah tempat paling produktif."
+    },
+    {
+      "number": 12,
+      "title": "Tanggapi perubahan dengan kreatif",
+      "summary": "Musim bergeser dan rencana meleset. Kebun yang lentur bisa beradaptasi tanpa harus dimulai dari nol."
+    }
   ],
   "articles": [
     {
@@ -122,21 +170,348 @@
     }
   ],
   "plants": [
-    { "name": "Petai", "latinName": "Parkia speciosa", "layer": "Kanopi", "functions": ["Pangan", "Pengikat nitrogen", "Naungan"], "plantingMonths": ["November", "Desember", "Januari"], "description": "Pohon tinggi pengikat nitrogen yang buahnya bernilai jual tinggi. Mulai berbuah setelah 5 sampai 7 tahun." },
-    { "name": "Nangka", "latinName": "Artocarpus heterophyllus", "layer": "Kanopi", "functions": ["Pangan", "Naungan", "Kayu"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Buahnya bisa dimakan muda sebagai sayur dan matang sebagai buah. Kayunya kuat dan daunnya bagus untuk pakan ternak." },
-    { "name": "Pisang", "latinName": "Musa spp.", "layer": "Sub-kanopi", "functions": ["Pangan", "Biomassa", "Perintis"], "plantingMonths": ["Oktober", "November", "Desember", "Januari", "Februari"], "description": "Tanaman perintis terbaik: cepat tumbuh, memberi naungan, dan batangnya yang ditebang menjadi spons air bagi tanah." },
-    { "name": "Pepaya", "latinName": "Carica papaya", "layer": "Sub-kanopi", "functions": ["Pangan", "Perintis"], "plantingMonths": ["Oktober", "November", "Maret", "April"], "description": "Berbuah dalam waktu kurang dari setahun. Cocok mengisi celah sambil menunggu pohon buah jangka panjang tumbuh." },
-    { "name": "Kelor", "latinName": "Moringa oleifera", "layer": "Semak", "functions": ["Pangan", "Obat", "Tahan kering"], "plantingMonths": ["Oktober", "November", "Desember", "Januari"], "description": "Daunnya sangat bergizi dan tahan pangkas. Tetap hijau di musim kemarau ketika sayur lain merana." },
-    { "name": "Katuk", "latinName": "Sauropus androgynus", "layer": "Semak", "functions": ["Pangan", "Pagar hidup"], "plantingMonths": ["November", "Desember", "Januari", "Februari"], "description": "Semak sayur yang terus bertunas setelah dipetik. Bisa ditanam rapat sebagai pagar hidup yang bisa dimakan." },
-    { "name": "Cabai rawit", "latinName": "Capsicum frutescens", "layer": "Semak", "functions": ["Pangan", "Bumbu"], "plantingMonths": ["Maret", "April", "Mei", "September"], "description": "Lebih tahan penyakit daripada cabai besar dan bisa berbuah bertahun-tahun bila dirawat. Cocok di zona 1 dekat dapur." },
-    { "name": "Sereh", "latinName": "Cymbopogon citratus", "layer": "Herba", "functions": ["Bumbu", "Penahan erosi", "Pengusir serangga"], "plantingMonths": ["Oktober", "November", "Desember", "Januari", "Februari", "Maret"], "description": "Rumpunnya menahan tanah di tepi bedengan dan rorak. Aromanya membantu mengurangi gangguan nyamuk." },
-    { "name": "Kunyit", "latinName": "Curcuma longa", "layer": "Herba", "functions": ["Bumbu", "Obat", "Toleran teduh"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Tumbuh baik di bawah naungan pohon. Rimpangnya dipanen setelah daun menguning, sekitar 8 sampai 10 bulan." },
-    { "name": "Kemangi", "latinName": "Ocimum basilicum var. citriodorum", "layer": "Herba", "functions": ["Bumbu", "Penarik penyerbuk"], "plantingMonths": ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"], "description": "Mudah tumbuh dari biji sepanjang tahun. Bunganya disukai lebah dan serangga baik." },
-    { "name": "Ubi jalar", "latinName": "Ipomoea batatas", "layer": "Penutup tanah", "functions": ["Pangan", "Penutup tanah", "Penekan gulma"], "plantingMonths": ["Maret", "April", "Mei"], "description": "Daunnya menutup tanah rapat sehingga gulma sulit tumbuh. Pucuk dan umbinya sama-sama bisa dimakan." },
-    { "name": "Kacang tanah", "latinName": "Arachis hypogaea", "layer": "Penutup tanah", "functions": ["Pangan", "Pengikat nitrogen"], "plantingMonths": ["Februari", "Maret", "April"], "description": "Pemulih tanah yang juga memberi panen. Tanam di bedengan bekas sayur daun untuk menggilir kesuburan." },
-    { "name": "Talas", "latinName": "Colocasia esculenta", "layer": "Umbi", "functions": ["Pangan", "Suka lembap"], "plantingMonths": ["November", "Desember", "Januari"], "description": "Cocok ditanam di tepi kolam, rorak, atau bagian kebun yang sering becek." },
-    { "name": "Singkong", "latinName": "Manihot esculenta", "layer": "Umbi", "functions": ["Pangan", "Perintis", "Tahan kering"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Mudah diperbanyak dari stek batang. Pucuknya bisa disayur dan umbinya dipanen setelah 8 sampai 12 bulan." },
-    { "name": "Labu siam", "latinName": "Sechium edule", "layer": "Rambat", "functions": ["Pangan", "Naungan"], "plantingMonths": ["November", "Desember", "Januari"], "description": "Merambat cepat di para-para atau pagar. Buah dan pucuknya bisa dipanen terus-menerus di dataran tinggi." },
-    { "name": "Markisa", "latinName": "Passiflora edulis", "layer": "Rambat", "functions": ["Pangan", "Penarik penyerbuk"], "plantingMonths": ["Oktober", "November", "Desember"], "description": "Merambat di pagar atau pohon mati. Bunganya yang cantik menjadi magnet bagi lebah kayu." }
+    {
+      "name": "Petai",
+      "latinName": "Parkia speciosa",
+      "layer": "Kanopi",
+      "functions": [
+        "Pangan",
+        "Pengikat nitrogen",
+        "Naungan"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Pohon tinggi pengikat nitrogen yang buahnya bernilai jual tinggi. Mulai berbuah setelah 5 sampai 7 tahun."
+    },
+    {
+      "name": "Nangka",
+      "latinName": "Artocarpus heterophyllus",
+      "layer": "Kanopi",
+      "functions": [
+        "Pangan",
+        "Naungan",
+        "Kayu"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Buahnya bisa dimakan muda sebagai sayur dan matang sebagai buah. Kayunya kuat dan daunnya bagus untuk pakan ternak."
+    },
+    {
+      "name": "Pisang",
+      "latinName": "Musa spp.",
+      "layer": "Sub-kanopi",
+      "functions": [
+        "Pangan",
+        "Biomassa",
+        "Perintis"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember",
+        "Januari",
+        "Februari"
+      ],
+      "description": "Tanaman perintis terbaik: cepat tumbuh, memberi naungan, dan batangnya yang ditebang menjadi spons air bagi tanah."
+    },
+    {
+      "name": "Pepaya",
+      "latinName": "Carica papaya",
+      "layer": "Sub-kanopi",
+      "functions": [
+        "Pangan",
+        "Perintis"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Maret",
+        "April"
+      ],
+      "description": "Berbuah dalam waktu kurang dari setahun. Cocok mengisi celah sambil menunggu pohon buah jangka panjang tumbuh."
+    },
+    {
+      "name": "Kelor",
+      "latinName": "Moringa oleifera",
+      "layer": "Semak",
+      "functions": [
+        "Pangan",
+        "Obat",
+        "Tahan kering"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Daunnya sangat bergizi dan tahan pangkas. Tetap hijau di musim kemarau ketika sayur lain merana."
+    },
+    {
+      "name": "Katuk",
+      "latinName": "Sauropus androgynus",
+      "layer": "Semak",
+      "functions": [
+        "Pangan",
+        "Pagar hidup"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari",
+        "Februari"
+      ],
+      "description": "Semak sayur yang terus bertunas setelah dipetik. Bisa ditanam rapat sebagai pagar hidup yang bisa dimakan."
+    },
+    {
+      "name": "Cabai rawit",
+      "latinName": "Capsicum frutescens",
+      "layer": "Semak",
+      "functions": [
+        "Pangan",
+        "Bumbu"
+      ],
+      "plantingMonths": [
+        "Maret",
+        "April",
+        "Mei",
+        "September"
+      ],
+      "description": "Lebih tahan penyakit daripada cabai besar dan bisa berbuah bertahun-tahun bila dirawat. Cocok di zona 1 dekat dapur."
+    },
+    {
+      "name": "Sereh",
+      "latinName": "Cymbopogon citratus",
+      "layer": "Herba",
+      "functions": [
+        "Bumbu",
+        "Penahan erosi",
+        "Pengusir serangga"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember",
+        "Januari",
+        "Februari",
+        "Maret"
+      ],
+      "description": "Rumpunnya menahan tanah di tepi bedengan dan rorak. Aromanya membantu mengurangi gangguan nyamuk."
+    },
+    {
+      "name": "Kunyit",
+      "latinName": "Curcuma longa",
+      "layer": "Herba",
+      "functions": [
+        "Bumbu",
+        "Obat",
+        "Toleran teduh"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Tumbuh baik di bawah naungan pohon. Rimpangnya dipanen setelah daun menguning, sekitar 8 sampai 10 bulan."
+    },
+    {
+      "name": "Kemangi",
+      "latinName": "Ocimum basilicum var. citriodorum",
+      "layer": "Herba",
+      "functions": [
+        "Bumbu",
+        "Penarik penyerbuk"
+      ],
+      "plantingMonths": [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Mudah tumbuh dari biji sepanjang tahun. Bunganya disukai lebah dan serangga baik."
+    },
+    {
+      "name": "Ubi jalar",
+      "latinName": "Ipomoea batatas",
+      "layer": "Penutup tanah",
+      "functions": [
+        "Pangan",
+        "Penutup tanah",
+        "Penekan gulma"
+      ],
+      "plantingMonths": [
+        "Maret",
+        "April",
+        "Mei"
+      ],
+      "description": "Daunnya menutup tanah rapat sehingga gulma sulit tumbuh. Pucuk dan umbinya sama-sama bisa dimakan."
+    },
+    {
+      "name": "Kacang tanah",
+      "latinName": "Arachis hypogaea",
+      "layer": "Penutup tanah",
+      "functions": [
+        "Pangan",
+        "Pengikat nitrogen"
+      ],
+      "plantingMonths": [
+        "Februari",
+        "Maret",
+        "April"
+      ],
+      "description": "Pemulih tanah yang juga memberi panen. Tanam di bedengan bekas sayur daun untuk menggilir kesuburan."
+    },
+    {
+      "name": "Talas",
+      "latinName": "Colocasia esculenta",
+      "layer": "Umbi",
+      "functions": [
+        "Pangan",
+        "Suka lembap"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Cocok ditanam di tepi kolam, rorak, atau bagian kebun yang sering becek."
+    },
+    {
+      "name": "Singkong",
+      "latinName": "Manihot esculenta",
+      "layer": "Umbi",
+      "functions": [
+        "Pangan",
+        "Perintis",
+        "Tahan kering"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Mudah diperbanyak dari stek batang. Pucuknya bisa disayur dan umbinya dipanen setelah 8 sampai 12 bulan."
+    },
+    {
+      "name": "Labu siam",
+      "latinName": "Sechium edule",
+      "layer": "Rambat",
+      "functions": [
+        "Pangan",
+        "Naungan"
+      ],
+      "plantingMonths": [
+        "November",
+        "Desember",
+        "Januari"
+      ],
+      "description": "Merambat cepat di para-para atau pagar. Buah dan pucuknya bisa dipanen terus-menerus di dataran tinggi."
+    },
+    {
+      "name": "Markisa",
+      "latinName": "Passiflora edulis",
+      "layer": "Rambat",
+      "functions": [
+        "Pangan",
+        "Penarik penyerbuk"
+      ],
+      "plantingMonths": [
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "description": "Merambat di pagar atau pohon mati. Bunganya yang cantik menjadi magnet bagi lebah kayu."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Galeri",
+      "slug": "galeri",
+      "menuOrder": 10,
+      "showInMenu": true,
+      "intro": "Potret kegiatan dan kebun belajar dari musim ke musim.",
+      "body": "",
+      "blocks": [
+        {
+          "type": "gallery",
+          "heading": "Kebun belajar, musim hujan 2026",
+          "images": [
+            {
+              "url": "/demo/kebun-1.svg",
+              "alt": "Bedengan sayur daun di kebun belajar"
+            },
+            {
+              "url": "/demo/kebun-2.svg",
+              "alt": "Rorak yang mulai terisi air hujan"
+            },
+            {
+              "url": "/demo/kebun-3.svg",
+              "alt": "Peserta lokakarya menanam bersama"
+            },
+            {
+              "url": "/demo/kebun-4.svg",
+              "alt": "Lapisan kompos yang sudah matang"
+            },
+            {
+              "url": "/demo/kebun-5.svg",
+              "alt": "Peta zona kebun dari atas"
+            },
+            {
+              "url": "/demo/kebun-6.svg",
+              "alt": "Pucuk kelor setelah dipangkas"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Ingin fotomu tampil di sini?",
+          "body": "Kirim foto kebunmu lewat WhatsApp beserta keterangan singkat: apa yang ditanam, di mana, dan sejak kapan. Kami memilih beberapa foto setiap bulan."
+        }
+      ]
+    },
+    {
+      "title": "Jadi Relawan",
+      "slug": "relawan",
+      "menuOrder": 20,
+      "showInMenu": true,
+      "intro": "Bantu merawat kebun belajar, mendampingi lokakarya, atau mengelola bank benih.",
+      "body": "Kebun belajar dirawat bersama oleh relawan dari berbagai latar belakang. Tidak perlu pengalaman berkebun, cukup kemauan untuk belajar dan datang secara rutin.",
+      "blocks": [
+        {
+          "type": "image",
+          "image": {
+            "url": "/demo/relawan.svg",
+            "alt": "Relawan merawat bedengan bersama"
+          },
+          "caption": "Kerja bakti bulanan di kebun belajar, Lembang."
+        },
+        {
+          "type": "text",
+          "heading": "Apa yang bisa dikerjakan",
+          "body": "- **Perawatan kebun:** menyiram, memulsa, dan memanen, dua kali sebulan.\n- **Pendamping lokakarya:** membantu peserta saat praktik langsung.\n- **Bank benih:** mengeringkan, memberi label, dan mencatat benih.\n- **Dokumentasi:** memotret kegiatan dan menulis catatan kebun."
+        },
+        {
+          "type": "callout",
+          "heading": "Siap bergabung?",
+          "body": "Kirim pesan berisi nama, domisili, dan bidang yang diminati. Kami akan membalas dalam beberapa hari.",
+          "buttonLabel": "Hubungi lewat WhatsApp",
+          "buttonUrl": "https://wa.me/6281234567890"
+        }
+      ]
+    }
   ]
 }

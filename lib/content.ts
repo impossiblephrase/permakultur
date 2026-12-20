@@ -12,8 +12,9 @@
  */
 import demo from "@/content/demo.json";
 import type {
-  Article, Category, Event, Image, Layer, Month, Plant, Principle, SiteContent, SiteSettings,
+  Article, Block, Category, Event, HomeSettings, Image, Layer, Month, Page, Plant, Principle, SiteContent, SiteSettings,
 } from "./types";
+import { HOME_DEFAULTS, RESERVED_SLUGS } from "./types";
 
 const SPACE = process.env.CONTENTFUL_SPACE_ID ?? "";
 const TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN ?? "";
@@ -21,7 +22,8 @@ const ENV = process.env.CONTENTFUL_ENVIRONMENT ?? "master";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Entry = { sys: { id: string }; fields: Record<string, any> };
-type Collection = { items: Entry[]; includes?: { Asset?: any[] } };
+type Collection = { items: Entry[]; includes?: { Asset?: any[]; Entry?: Entry[] } };
+type LinkedEntry = Entry & { sys: { id: string; contentType?: { sys: { id: string } } } };
 
 async function fetchType(contentType: string, query = ""): Promise<Collection | null> {
   if (!SPACE || !TOKEN) return null;
@@ -91,10 +93,78 @@ const mapPrinciple = (e: Entry): Principle => ({
   summary: e.fields.summary ?? "",
 });
 
-const mapSettings = (e: Entry, col: Collection): SiteSettings => ({
-  ...(demo.settings as SiteSettings),
-  ...Object.fromEntries(Object.entries(e.fields).filter(([, v]) => typeof v === "string")),
-  heroImage: resolveImage(e.fields.heroImage, col),
+const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb);
+
+function mapHome(f: Record<string, any>): HomeSettings {
+  const d = HOME_DEFAULTS;
+  const on = (v: unknown) => v !== false; // kosong = tampil
+  return {
+    showEthics: on(f.homeShowEthics),
+    showFeatured: on(f.homeShowFeatured),
+    featuredEyebrow: str(f.homeFeaturedEyebrow, d.featuredEyebrow),
+    featuredTitle: str(f.homeFeaturedTitle, d.featuredTitle),
+    showFoodForest: on(f.homeShowFoodForest),
+    foodForestEyebrow: str(f.homeFoodForestEyebrow, d.foodForestEyebrow),
+    foodForestTitle: str(f.homeFoodForestTitle, d.foodForestTitle),
+    showThisMonth: on(f.homeShowThisMonth),
+    showEvents: on(f.homeShowEvents),
+    eventsEyebrow: str(f.homeEventsEyebrow, d.eventsEyebrow),
+    eventsTitle: str(f.homeEventsTitle, d.eventsTitle),
+    showAbout: on(f.homeShowAbout),
+  };
+}
+
+// Teks utama yang kosong memakai teks demo agar tata letak tidak rusak;
+// kontak yang dikosongkan benar-benar disembunyikan (tidak diganti kontak demo).
+const mapSettings = (e: Entry, col: Collection): SiteSettings => {
+  const f = e.fields, d = demo.settings as SiteSettings;
+  return {
+    siteName: str(f.siteName, d.siteName),
+    tagline: str(f.tagline, d.tagline),
+    heroTitle: str(f.heroTitle, d.heroTitle),
+    heroSubtitle: str(f.heroSubtitle, d.heroSubtitle),
+    heroImage: resolveImage(f.heroImage, col),
+    aboutTitle: str(f.aboutTitle, d.aboutTitle),
+    aboutBody: str(f.aboutBody, d.aboutBody),
+    email: str(f.email),
+    whatsapp: str(f.whatsapp),
+    instagram: str(f.instagram),
+    address: str(f.address),
+    home: mapHome(f),
+  };
+};
+
+function mapBlock(link: any, col: Collection): Block | null {
+  const e = col.includes?.Entry?.find((x) => x.sys.id === link?.sys?.id) as LinkedEntry | undefined;
+  if (!e) return null; // blok belum di-Publish
+  const f = e.fields;
+  switch (e.sys.contentType?.sys.id) {
+    case "blockText":
+      return { type: "text", heading: str(f.heading), body: str(f.body) };
+    case "blockImage": {
+      const image = resolveImage(f.image, col);
+      return image ? { type: "image", image, caption: str(f.caption) } : null;
+    }
+    case "blockGallery": {
+      const images = (f.images ?? []).map((l: any) => resolveImage(l, col)).filter(Boolean);
+      return images.length ? { type: "gallery", heading: str(f.heading), images } : null;
+    }
+    case "blockCallout":
+      return { type: "callout", heading: str(f.heading), body: str(f.body), buttonLabel: str(f.buttonLabel), buttonUrl: str(f.buttonUrl) };
+    default:
+      return null;
+  }
+}
+
+const mapPage = (e: Entry, col: Collection): Page => ({
+  title: str(e.fields.title),
+  slug: str(e.fields.slug, e.sys.id),
+  intro: str(e.fields.intro),
+  coverImage: resolveImage(e.fields.coverImage, col),
+  body: str(e.fields.body),
+  blocks: (e.fields.blocks ?? []).map((l: any) => mapBlock(l, col)).filter(Boolean) as Block[],
+  showInMenu: Boolean(e.fields.showInMenu),
+  menuOrder: typeof e.fields.menuOrder === "number" ? e.fields.menuOrder : 100,
 });
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
@@ -113,17 +183,19 @@ async function load(): Promise<SiteContent> {
     events: demo.events as Event[],
     plants: demo.plants as Plant[],
     principles: demo.principles as Principle[],
+    pages: demo.pages as Page[],
     source: "demo",
     builtAt: Date.now(),
   };
   if (!SPACE || !TOKEN) return sortAll(fallback);
 
-  const [s, a, ev, p, pr] = await Promise.all([
+  const [s, a, ev, p, pr, pg] = await Promise.all([
     fetchType("siteSettings", "&limit=1"),
     fetchType("article", "&order=-fields.publishDate"),
     fetchType("event", "&order=fields.date"),
     fetchType("plant", "&order=fields.name"),
     fetchType("principle", "&order=fields.number"),
+    fetchType("page", "&order=fields.menuOrder"),
   ]);
 
   const all = <T,>(col: Collection | null, map: (e: Entry, c: Collection) => T) =>
@@ -137,6 +209,7 @@ async function load(): Promise<SiteContent> {
     plants: all(p, mapPlant),
     // 12 prinsip bersifat baku, jadi tetap tampil walau belum diisi di Contentful.
     principles: pr?.items.length ? all(pr, (e) => mapPrinciple(e)) : fallback.principles,
+    pages: all(pg, mapPage),
     source: "contentful",
     builtAt: Date.now(),
   });
@@ -149,6 +222,10 @@ function sortAll(c: SiteContent): SiteContent {
     events: [...c.events].sort((x, y) => x.date.localeCompare(y.date)),
     plants: [...c.plants].sort((x, y) => x.name.localeCompare(y.name, "id")),
     principles: [...c.principles].sort((x, y) => x.number - y.number),
+    // Halaman dengan slug bawaan (mis. "artikel") atau slug ganda diabaikan supaya build tidak gagal.
+    pages: c.pages
+      .filter((pg, i, arr) => pg.slug && !RESERVED_SLUGS.includes(pg.slug) && arr.findIndex((x) => x.slug === pg.slug) === i)
+      .sort((x, y) => x.menuOrder - y.menuOrder || x.title.localeCompare(y.title, "id")),
   };
 }
 

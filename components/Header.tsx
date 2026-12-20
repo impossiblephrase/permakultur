@@ -12,7 +12,10 @@ const NAV = [
   { href: "/tentang", label: "Tentang" },
 ];
 
-export default function Header({ siteName }: { siteName: string }) {
+export type NavItem = { href: string; label: string };
+
+export default function Header({ siteName, extraNav = [] }: { siteName: string; extraNav?: NavItem[] }) {
+  const items = [...NAV, ...extraNav];
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -47,7 +50,7 @@ export default function Header({ siteName }: { siteName: string }) {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
-          {NAV.map((n) => (
+          {items.map((n) => (
             <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
               {n.label}
@@ -62,7 +65,7 @@ export default function Header({ siteName }: { siteName: string }) {
 
       {open && (
         <nav className="border-t border-meadow/15 bg-cloud px-5 pb-5 pt-2 md:hidden" aria-label="Navigasi seluler">
-          {NAV.map((n) => (
+          {items.map((n) => (
             <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`block rounded-xl px-4 py-3 text-lg font-medium ${active(n.href) ? "bg-meadow text-paper" : "text-ink"}`}>
               {n.label}

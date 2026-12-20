@@ -42,6 +42,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://permakultu
 /** URL gambar Contentful yang sudah dikecilkan & dikonversi ke WebP. */
 export function imgSrc(img: Image | undefined, w = 1200): string | null {
   if (!img) return null;
-  if (!img.url.includes("ctfassets.net")) return img.url;
+  // SVG tidak bisa di-resize oleh layanan gambar Contentful, jadi dipakai apa adanya.
+  if (!img.url.includes("ctfassets.net") || /\.svg($|\?)/i.test(img.url)) return img.url;
   return `${img.url}?w=${w}&fm=webp&q=75`;
 }

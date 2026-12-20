@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, HandHeart, Scale, Sprout } from "lucide-react";
 import { getContent } from "@/lib/content";
+import { HOME_DEFAULTS } from "@/lib/types";
 import Cover from "@/components/Cover";
 import MeadowArt from "@/components/MeadowArt";
 import { ArticleCard } from "@/components/Cards";
@@ -33,6 +34,7 @@ function SectionHead({ eyebrow, title, link }: { eyebrow: string; title: string;
 
 export default async function Home() {
   const { settings: s, articles, events, plants, builtAt: buildTime } = await getContent();
+  const h = s.home ?? HOME_DEFAULTS;
   const featured = [...articles.filter((a) => a.featured), ...articles.filter((a) => !a.featured)].slice(0, 3);
 
   return (
@@ -67,6 +69,7 @@ export default async function Home() {
       </section>
 
       {/* ── Tiga etika ──────────────────────────────────────────────────── */}
+      {h.showEthics && (
       <section className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid gap-5 md:grid-cols-3">
           {ETHICS.map((e, i) => (
@@ -80,35 +83,45 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      )}
 
       {/* ── Artikel pilihan ─────────────────────────────────────────────── */}
+      {h.showFeatured && featured.length > 0 && (
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <SectionHead eyebrow="Bacaan pilihan" title="Belajar dari kebun, satu catatan setiap kali" link={{ href: "/artikel", label: "Semua artikel" }} />
+        <SectionHead eyebrow={h.featuredEyebrow} title={h.featuredTitle} link={{ href: "/artikel", label: "Semua artikel" }} />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {featured[0] && <Reveal className="h-full lg:row-span-2"><ArticleCard a={featured[0]} large /></Reveal>}
           {featured.slice(1).map((a, i) => <Reveal key={a.slug} delay={(i + 1) * 120}><ArticleCard a={a} /></Reveal>)}
         </div>
       </section>
+      )}
 
       {/* ── Kejutan: hutan pangan interaktif ────────────────────────────── */}
+      {h.showFoodForest && (
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <SectionHead eyebrow="Jelajahi" title="Hutan pangan tujuh lapis" />
+        <SectionHead eyebrow={h.foodForestEyebrow} title={h.foodForestTitle} />
         <p className="mt-3 max-w-2xl text-ink-soft">Arahkan kursor atau ketuk tiap bagian ilustrasi untuk melihat lapisannya dan tanaman yang cocok mengisinya.</p>
         <div className="mt-10"><FoodForest plants={plants} /></div>
       </section>
+      )}
 
       {/* ── Tanam bulan ini ─────────────────────────────────────────────── */}
+      {h.showThisMonth && (
       <section className="mx-auto max-w-6xl px-5 py-16">
         <Reveal><ThisMonth plants={plants} /></Reveal>
       </section>
+      )}
 
       {/* ── Kegiatan ────────────────────────────────────────────────────── */}
+      {h.showEvents && (
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <SectionHead eyebrow="Kegiatan" title="Belajar dengan tangan kotor" link={{ href: "/kegiatan", label: "Semua kegiatan" }} />
+        <SectionHead eyebrow={h.eventsEyebrow} title={h.eventsTitle} link={{ href: "/kegiatan", label: "Semua kegiatan" }} />
         <div className="mt-10"><EventList events={events} limit={2} buildTime={buildTime} /></div>
       </section>
+      )}
 
       {/* ── Ajakan ──────────────────────────────────────────────────────── */}
+      {h.showAbout && (
       <section className="mx-auto max-w-6xl px-5 py-16">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2.5rem] bg-meadow px-8 py-14 text-paper sm:px-14">
@@ -123,6 +136,7 @@ export default async function Home() {
           </div>
         </Reveal>
       </section>
+      )}
     </>
   );
 }
