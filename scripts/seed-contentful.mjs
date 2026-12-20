@@ -30,7 +30,7 @@ const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", 
 // ── Definisi field ─────────────────────────────────────────────────────────
 const f = (id, name, type, extra = {}) => ({ id, name, type, localized: false, required: false, ...extra });
 const req = { required: true };
-const image = (id, name) => f(id, name, "Link", { linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }] });
+const image = (id, name, extra = {}) => f(id, name, "Link", { linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }], ...extra });
 const oneOf = (values) => ({ validations: [{ in: values }] });
 
 const CONTENT_TYPES = [
@@ -40,14 +40,14 @@ const CONTENT_TYPES = [
     fields: [
       f("siteName", "Nama situs", "Symbol", req),
       f("tagline", "Slogan", "Symbol"),
-      f("heroTitle", "Judul besar beranda", "Symbol"),
+      f("heroTitle", "Judul besar beranda", "Symbol", { help: "Dua kata terakhir otomatis dicetak miring dengan stabilo kuning." }),
       f("heroSubtitle", "Teks pembuka beranda", "Text"),
-      image("heroImage", "Foto beranda (opsional)"),
+      image("heroImage", "Foto beranda", { help: "Opsional." }),
       f("aboutTitle", "Judul halaman Tentang", "Symbol"),
-      f("aboutBody", "Isi halaman Tentang (Markdown)", "Text"),
+      f("aboutBody", "Isi halaman Tentang", "Text", { help: "Markdown. Paragraf pertama juga tampil di kotak hijau beranda." }),
       f("email", "Email", "Symbol"),
-      f("whatsapp", "Nomor WhatsApp (format 628…)", "Symbol"),
-      f("instagram", "Username Instagram", "Symbol"),
+      f("whatsapp", "Nomor WhatsApp", "Symbol", { help: "Tulis dengan kode negara, tanpa + atau spasi. Contoh: 6281234567890." }),
+      f("instagram", "Username Instagram", "Symbol", { help: "Tanpa @. Contoh: permakultur.id" }),
       f("address", "Alamat", "Symbol"),
       // Pengaturan bagian beranda. Kosong = memakai judul bawaan.
       f("homeShowEthics", "Beranda · Tampilkan tiga etika", "Boolean", { default: true }),
@@ -68,14 +68,14 @@ const CONTENT_TYPES = [
     id: "article", name: "Artikel", displayField: "title",
     fields: [
       f("title", "Judul", "Symbol", req),
-      f("slug", "Slug (alamat URL)", "Symbol", { required: true, validations: [{ unique: true }, { regexp: { pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }] }),
+      f("slug", "Slug", "Symbol", { help: "Alamat halaman. Hanya huruf kecil, angka, dan tanda -. Jangan diubah setelah tayang.", required: true, validations: [{ unique: true }, { regexp: { pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }] }),
       f("category", "Kategori", "Symbol", { required: true, ...oneOf(CATEGORIES) }),
-      f("excerpt", "Ringkasan", "Text", req),
-      f("body", "Isi (Markdown)", "Text", req),
-      image("coverImage", "Foto sampul (opsional, kosong = ilustrasi otomatis)"),
+      f("excerpt", "Ringkasan", "Text", { required: true, help: "1–2 kalimat. Tampil di kartu artikel dan saat tautan dibagikan." }),
+      f("body", "Isi", "Text", { required: true, help: "Markdown: ## subjudul, **tebal**, - daftar. Lihat panduan operator." }),
+      image("coverImage", "Foto sampul", { help: "Opsional, kosong = ilustrasi otomatis." }),
       f("publishDate", "Tanggal terbit", "Date", req),
       f("author", "Penulis", "Symbol"),
-      f("featured", "Tampilkan di beranda", "Boolean"),
+      f("featured", "Tampilkan di beranda", "Boolean", { help: "Beranda menampilkan 3 artikel; yang ditandai didahulukan." }),
     ],
   },
   {
@@ -83,11 +83,11 @@ const CONTENT_TYPES = [
     fields: [
       f("title", "Judul", "Symbol", req),
       f("slug", "Slug", "Symbol", { required: true, validations: [{ unique: true }] }),
-      f("date", "Tanggal & jam", "Date", req),
+      f("date", "Tanggal & jam", "Date", { required: true, help: "Pastikan zona waktu UTC+07:00 (WIB)." }),
       f("location", "Lokasi", "Symbol", req),
       f("summary", "Deskripsi singkat", "Text", req),
-      f("registrationUrl", "Tautan pendaftaran (opsional)", "Symbol"),
-      image("coverImage", "Foto (opsional)"),
+      f("registrationUrl", "Tautan pendaftaran", "Symbol", { help: "Opsional. Diawali https://. Jika diisi, muncul tombol Daftar." }),
+      image("coverImage", "Foto", { help: "Saat ini belum ditampilkan di website." }),
     ],
   },
   {
@@ -97,27 +97,27 @@ const CONTENT_TYPES = [
       f("latinName", "Nama latin", "Symbol"),
       f("layer", "Lapis hutan pangan", "Symbol", { required: true, ...oneOf(LAYERS) }),
       f("functions", "Fungsi di kebun", "Array", { items: { type: "Symbol" } }),
-      f("plantingMonths", "Bulan tanam", "Array", { items: { type: "Symbol", ...oneOf(MONTHS) } }),
+      f("plantingMonths", "Bulan tanam", "Array", { help: "Centang bulan yang cocok untuk mulai menanam.", items: { type: "Symbol", ...oneOf(MONTHS) } }),
       f("description", "Deskripsi", "Text"),
-      image("image", "Foto (opsional)"),
+      image("image", "Foto", { help: "Opsional." }),
     ],
   },
   // ── Blok penyusun halaman bebas ──
   {
     id: "blockText", name: "Blok · Teks", displayField: "heading",
     description: "Subjudul (opsional) dan teks Markdown.",
-    fields: [f("heading", "Subjudul (opsional)", "Symbol"), f("body", "Isi (Markdown)", "Text", req)],
+    fields: [f("heading", "Subjudul", "Symbol"), f("body", "Isi (Markdown)", "Text", req)],
   },
   {
     id: "blockImage", name: "Blok · Gambar", displayField: "caption",
     description: "Satu gambar lebar dengan keterangan.",
-    fields: [image("image", "Gambar"), f("caption", "Keterangan (opsional)", "Symbol")].map((x) => (x.id === "image" ? { ...x, required: true } : x)),
+    fields: [image("image", "Gambar"), f("caption", "Keterangan", "Symbol", { help: "Opsional. Tampil di bawah gambar." })].map((x) => (x.id === "image" ? { ...x, required: true } : x)),
   },
   {
     id: "blockGallery", name: "Blok · Galeri", displayField: "heading",
     description: "Kumpulan foto dalam kotak-kotak persegi. Foto bisa diklik untuk dibuka penuh.",
     fields: [
-      f("heading", "Subjudul (opsional)", "Symbol"),
+      f("heading", "Subjudul", "Symbol", { help: "Opsional." }),
       f("images", "Foto-foto", "Array", { required: true, items: { type: "Link", linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }] } }),
     ],
   },
@@ -126,9 +126,9 @@ const CONTENT_TYPES = [
     description: "Kotak hijau besar dengan judul, teks singkat, dan tombol.",
     fields: [
       f("heading", "Judul", "Symbol", req),
-      f("body", "Teks singkat (opsional)", "Text"),
-      f("buttonLabel", "Tulisan tombol (opsional)", "Symbol"),
-      f("buttonUrl", "Tautan tombol (opsional, diawali https:// atau /)", "Symbol"),
+      f("body", "Teks singkat", "Text", { help: "Opsional." }),
+      f("buttonLabel", "Tulisan tombol", "Symbol", { help: "Opsional." }),
+      f("buttonUrl", "Tautan tombol", "Symbol", { help: "Diawali https:// untuk situs lain, atau / untuk halaman di website ini. Tombol tampil jika tulisan dan tautan diisi." }),
     ],
   },
   {
@@ -136,13 +136,13 @@ const CONTENT_TYPES = [
     description: "Halaman bebas, misalnya Galeri, Donasi, atau Kontak. Bisa diisi teks saja, blok saja, atau keduanya.",
     fields: [
       f("title", "Judul", "Symbol", req),
-      f("slug", "Slug (alamat URL)", "Symbol", { required: true, validations: [{ unique: true }, { regexp: { pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }] }),
-      f("intro", "Pengantar (opsional)", "Text"),
-      image("coverImage", "Foto sampul (opsional)"),
-      f("body", "Isi (Markdown, opsional)", "Text"),
-      f("blocks", "Blok (opsional, urutan bisa diubah)", "Array", { items: { type: "Link", linkType: "Entry", validations: [{ linkContentType: ["blockText", "blockImage", "blockGallery", "blockCallout"] }] } }),
+      f("slug", "Slug", "Symbol", { help: "Alamat halaman. Hanya huruf kecil, angka, dan tanda -. Jangan diubah setelah tayang.", required: true, validations: [{ unique: true }, { regexp: { pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }] }),
+      f("intro", "Pengantar", "Text", { help: "Opsional." }),
+      image("coverImage", "Foto sampul", { help: "Opsional." }),
+      f("body", "Isi", "Text", { help: "Markdown, opsional." }),
+      f("blocks", "Blok", "Array", { help: "Opsional. Setiap blok harus di-Publish juga. Seret untuk mengubah urutan.", items: { type: "Link", linkType: "Entry", validations: [{ linkContentType: ["blockText", "blockImage", "blockGallery", "blockCallout"] }] } }),
       f("showInMenu", "Tampilkan di menu", "Boolean", { default: false }),
-      f("menuOrder", "Urutan di menu (angka kecil di depan)", "Integer"),
+      f("menuOrder", "Urutan di menu", "Integer", { help: "Angka kecil tampil lebih dulu, misalnya 10, 20, 30." }),
     ],
   },
   {
@@ -169,7 +169,13 @@ const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: {
 
 async function upsertContentType(ct, locale) {
   // `default` di definisi field → defaultValue Contentful untuk locale utama
-  const fields = ct.fields.map(({ default: def, ...x }) => (def === undefined ? x : { ...x, defaultValue: { [locale]: def } }));
+  const fields = ct.fields.map(({ default: def, ...x }) => {
+    delete x.help;
+    return def === undefined ? x : { ...x, defaultValue: { [locale]: def } };
+  });
+  const helps = Object.fromEntries(ct.fields.filter((x) => x.help).map((x) => [x.id, x.help]));
+  const tooLong = fields.filter((x) => x.name.length > 50).map((x) => x.name);
+  if (tooLong.length) throw new Error(`Nama field lebih dari 50 karakter: ${tooLong.join(", ")}`);
   const body = { name: ct.name, displayField: ct.displayField, description: ct.description ?? "", fields };
   let saved;
   try {
@@ -183,11 +189,15 @@ async function upsertContentType(ct, locale) {
   }
   await client.contentType.publish({ contentTypeId: ct.id }, saved);
 
-  const widgets = WIDGETS[ct.id];
-  if (widgets) {
+  const widgets = WIDGETS[ct.id] ?? {};
+  if (Object.keys(widgets).length || Object.keys(helps).length) {
     try {
       const ei = await client.editorInterface.get({ contentTypeId: ct.id });
-      ei.controls = (ei.controls ?? []).map((c) => (widgets[c.fieldId] ? { ...c, widgetId: widgets[c.fieldId], widgetNamespace: "builtin" } : c));
+      ei.controls = (ei.controls ?? []).map((c) => ({
+        ...c,
+        ...(widgets[c.fieldId] ? { widgetId: widgets[c.fieldId], widgetNamespace: "builtin" } : {}),
+        ...(helps[c.fieldId] ? { settings: { ...(c.settings ?? {}), helpText: helps[c.fieldId] } } : {}),
+      }));
       await client.editorInterface.update({ contentTypeId: ct.id }, ei);
     } catch (e) {
       console.warn(`  (editor ${ct.id} tidak diubah: ${e.message?.slice(0, 80)})`);
