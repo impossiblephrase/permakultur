@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AtSign, Mail, MapPin, MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { LogoMark } from "./Logo";
+import HomeLink from "./HomeLink";
 
 export default function Footer({ s }: { s: SiteSettings }) {
   const year = new Date().getFullYear();
@@ -14,10 +15,10 @@ export default function Footer({ s }: { s: SiteSettings }) {
 
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-10 pt-20 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
+          <HomeLink label={`${s.siteName}, ke beranda`} className="inline-flex items-center gap-3 rounded-full transition-opacity hover:opacity-85">
             <LogoMark className="h-11 w-11" />
             <span className="font-display text-2xl font-semibold">{s.siteName}</span>
-          </div>
+          </HomeLink>
           <p className="mt-4 max-w-sm text-cloud/80">{s.tagline}</p>
         </div>
 
