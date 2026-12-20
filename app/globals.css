@@ -150,18 +150,25 @@ h1, h2, h3, .font-display {
 
 /* ─── Kartu & tombol kecil timbul ───────────────────────────────────────────
    Sengaja di luar @layer agar tidak kalah oleh utilitas ring-1 (yang juga memakai
-   box-shadow). Garis tepi tipis 1px ikut digambar di sini.
-   Warna tepi bawah diatur per elemen dengan utilitas [--edge:#xxxxxx];
-   tanpa itu dipakai warna krem bawaan. */
+   box-shadow). Dua tingkat agar tampilan jujur terhadap fungsinya:
+   • .raised   = melayang lembut (hanya bayangan) → elemen yang TIDAK bisa diklik
+   • a.raised  = melayang + tepi bawah tebal, naik saat disorot, tertekan saat diketuk
+                 → elemen yang BISA diklik (sinyal "ini bisa ditekan")
+   Warna tepi bawah diatur per elemen dengan utilitas [--edge:#xxxxxx]. */
 .raised {
+  box-shadow:
+    0 0 0 1px rgb(71 107 80 / .1),
+    0 2px 4px rgb(34 51 42 / .06),
+    0 12px 26px -10px rgb(34 51 42 / .22);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1);
+}
+a.raised {
   box-shadow:
     0 0 0 1px rgb(71 107 80 / .1),
     0 6px 0 var(--edge, #d3c8ab),
     0 10px 14px -6px rgb(34 51 42 / .18),
     0 26px 44px -14px rgb(34 51 42 / .28);
-  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1);
 }
-/* Hanya kartu yang bisa diklik yang bereaksi */
 a.raised:hover {
   transform: translateY(-3px);
   box-shadow:

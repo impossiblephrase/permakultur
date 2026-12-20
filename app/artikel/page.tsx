@@ -10,7 +10,7 @@ export default async function ArticlesPage() {
   return (
     <>
       <PageHead eyebrow="Artikel" title="Catatan dari kebun" lead="Panduan praktis tentang tanah, air, tanaman, desain lahan, dan cara membangun komunitas yang saling menumbuhkan." />
-      <section className="mx-auto max-w-6xl px-5">
+      <section className="mx-auto max-w-7xl px-5">
         <ArticleBrowser articles={articles} />
       </section>
     </>

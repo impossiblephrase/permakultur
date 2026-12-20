@@ -10,7 +10,7 @@ export default async function PlantsPage() {
   return (
     <>
       <PageHead eyebrow="Pustaka tanaman" title="Siapa mengisi lapis yang mana" lead="Daftar tanaman yang cocok untuk kebun permakultur tropis, lengkap dengan lapis hutan pangan, fungsinya di kebun, dan bulan tanam yang disarankan." />
-      <section className="mx-auto max-w-6xl px-5">
+      <section className="mx-auto max-w-7xl px-5">
         <PlantLibrary plants={plants} />
       </section>
     </>

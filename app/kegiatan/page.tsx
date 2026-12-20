@@ -10,7 +10,7 @@ export default async function EventsPage() {
   return (
     <>
       <PageHead eyebrow="Kegiatan" title="Lokakarya, kerja bakti, dan tukar benih" lead="Belajar permakultur paling cepat adalah dengan ikut mengerjakannya. Semua kegiatan terbuka untuk pemula." />
-      <section className="mx-auto max-w-6xl px-5">
+      <section className="mx-auto max-w-7xl px-5">
         <EventList events={events} showPast buildTime={buildTime} />
       </section>
     </>

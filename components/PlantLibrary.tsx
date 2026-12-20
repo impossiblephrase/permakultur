@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Search, X } from "lucide-react";
 import type { Plant } from "@/lib/types";
 import { LAYERS, MONTHS } from "@/lib/types";
 import { imgSrc } from "@/lib/utils";
@@ -27,10 +27,18 @@ const LAYER_DOT: Record<string, string> = {
   Rambat: "bg-bloom-dark",
 };
 
+/** Indeks bulan sekarang (0–11) di browser; -1 saat build/server agar HTML statis tidak "membeku" di bulan build. */
+const noopSubscribe = () => () => {};
+function useCurrentMonth() {
+  return useSyncExternalStore(noopSubscribe, () => new Date().getMonth(), () => -1);
+}
+
 export default function PlantLibrary({ plants }: { plants: Plant[] }) {
   const [layer, setLayer] = useState("Semua");
   const [month, setMonth] = useState("Semua");
   const [q, setQ] = useState("");
+  const now = useCurrentMonth();
+  const nowName = now >= 0 ? MONTHS[now] : null;
 
   // Baca ?lapis= dan ?bulan= dari tautan (mis. dari ilustrasi hutan pangan di beranda)
   useEffect(() => {
@@ -49,6 +57,9 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
       (month === "Semua" || p.plantingMonths.includes(month as Plant["plantingMonths"][number])) &&
       (!n || `${p.name} ${p.latinName} ${p.functions.join(" ")}`.toLowerCase().includes(n)));
   }, [plants, layer, month, q]);
+
+  const hasFilter = layer !== "Semua" || month !== "Semua" || q.trim() !== "";
+  const reset = () => { setLayer("Semua"); setMonth("Semua"); setQ(""); };
 
   const select = "rounded-full bg-paper py-2.5 pl-4 pr-9 ring-1 ring-meadow/15 outline-none focus:ring-2 focus:ring-meadow";
 
@@ -73,21 +84,49 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
           label="Bulan tanam"
           value={month}
           onChange={setMonth}
-          options={[{ value: "Semua", label: "Semua bulan tanam" }, ...MONTHS.map((m) => ({ value: m, label: m }))]}
+          options={[{ value: "Semua", label: "Semua bulan tanam" }, ...MONTHS.map((m) => ({ value: m, label: m === nowName ? `${m} · bulan ini` : m }))]}
         />
       </div>
 
-      <p className="mt-6 text-sm text-ink-soft">{list.length} tanaman</p>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-ink-soft">
+        <p className="flex items-center gap-3" aria-live="polite">
+          <span>{hasFilter ? <><strong className="font-semibold text-ink">{list.length}</strong> dari {plants.length} tanaman</> : `${plants.length} tanaman`}</span>
+          {hasFilter && (
+            <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-full bg-paper px-3 py-1 font-semibold text-meadow-dark ring-1 ring-meadow/20 transition hover:bg-meadow-soft/60 focus-visible:outline-2 focus-visible:outline-meadow">
+              <X className="h-3.5 w-3.5" aria-hidden /> Hapus filter
+            </button>
+          )}
+        </p>
+        {nowName && (
+          <p className="flex items-center gap-2">
+            <span className="inline-block h-2.5 w-5 rounded-full bg-meadow/10 outline-2 outline-offset-2 outline-goldenrod" aria-hidden />
+            Bingkai emas = bulan ini ({nowName})
+          </p>
+        )}
+      </div>
+
+      {list.length === 0 && (
+        <div className="mt-6 rounded-3xl bg-paper p-10 text-center ring-1 ring-meadow/10">
+          <p className="font-display text-2xl font-semibold">Belum ada tanaman yang cocok</p>
+          <p className="mt-2 text-ink-soft">Coba kata kunci lain atau longgarkan filternya.</p>
+          <button type="button" onClick={reset} className="btn btn-gold mt-5">Hapus filter</button>
+        </div>
+      )}
 
       <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => {
           const src = imgSrc(p.image, 700);
+          const plantNow = !!nowName && p.plantingMonths.includes(nowName as Plant["plantingMonths"][number]);
           return (
             <article key={p.name} className="raised flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-meadow/10">
+              <div className={`h-1.5 ${LAYER_DOT[p.layer] ?? "bg-meadow"}`} aria-hidden />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {src && <img src={src} alt={p.image?.alt || p.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />}
               <div className="flex flex-1 flex-col p-6">
-                <span className={`chip self-start ${LAYER_TONE[p.layer] ?? "bg-meadow-soft"}`}>{p.layer}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`chip ${LAYER_TONE[p.layer] ?? "bg-meadow-soft"}`}>{p.layer}</span>
+                  {plantNow && <span className="chip bg-goldenrod text-ink">Waktunya tanam</span>}
+                </div>
                 <h3 className="mt-3 text-2xl font-semibold">{p.name}</h3>
                 <p className="text-sm italic text-ink-soft">{p.latinName}</p>
                 <p className="mt-3 flex-1 text-ink-soft">{p.description}</p>
@@ -102,11 +141,11 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
                   </p>
                   <div className="grid grid-cols-12 gap-1" aria-hidden="true">
                     {MONTHS.map((m) => (
-                      <div key={m} title={m} className={`h-2.5 rounded-full ${p.plantingMonths.includes(m) ? "bg-meadow" : "bg-meadow/10"}`} />
+                      <div key={m} title={m === nowName ? `${m} (bulan ini)` : m} className={`h-2.5 rounded-full ${p.plantingMonths.includes(m) ? "bg-meadow" : "bg-meadow/10"} ${m === nowName ? "outline-2 outline-offset-2 outline-goldenrod" : ""}`} />
                     ))}
                   </div>
                   <div className="mt-1 grid grid-cols-12 text-center text-[0.65rem] font-semibold text-ink-soft" aria-hidden="true">
-                    {MONTHS.map((m) => <span key={m}>{m[0]}</span>)}
+                    {MONTHS.map((m) => <span key={m} className={m === nowName ? "text-ink" : ""}>{m[0]}</span>)}
                   </div>
                 </div>
               </div>

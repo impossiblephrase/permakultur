@@ -43,7 +43,7 @@ export default function Header({ siteName, extraNav = [] }: { siteName: string; 
 
   return (
     <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5">
         <Link href="/" className="flex items-center gap-2.5" onClick={samePage("/")}>
           <LogoMark />
           <span className="font-display text-xl font-semibold text-meadow-dark">{siteName}</span>

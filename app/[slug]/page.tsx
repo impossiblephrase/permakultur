@@ -35,7 +35,7 @@ export default async function FreePage({ params }: Props) {
   return (
     <>
       <PageHead title={p.title} lead={p.intro} />
-      <div className="mx-auto max-w-6xl space-y-16 px-5">
+      <div className="mx-auto max-w-7xl space-y-16 px-5">
         {p.coverImage && (
           <div className="raised aspect-[2/1] overflow-hidden rounded-[2rem] ring-1 ring-meadow/10">
             <Cover image={p.coverImage} seed={p.slug} eager />

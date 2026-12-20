@@ -14,7 +14,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHead eyebrow="Tentang" title={s.aboutTitle} />
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1.2fr_1fr]">
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1.2fr_1fr]">
         <div className="prose prose-meadow max-w-none">
           <ReactMarkdown>{s.aboutBody}</ReactMarkdown>
         </div>
@@ -23,7 +23,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-24 max-w-6xl px-5">
+      <section className="mx-auto mt-24 max-w-7xl px-5">
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">Prinsip desain</p>
         <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">12 prinsip permakultur</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">Dirumuskan oleh David Holmgren, salah satu pencetus permakultur. Anggap ini sebagai kompas, bukan aturan baku.</p>

@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section className="mx-auto mt-24 max-w-6xl px-5">
+        <section className="mx-auto mt-24 max-w-7xl px-5">
           <h2 className="text-3xl font-semibold">Bacaan lanjutan</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => <ArticleCard key={r.slug} a={r} />)}

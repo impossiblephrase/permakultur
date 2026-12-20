@@ -40,7 +40,7 @@ export default async function Home() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
         <div>
           <p className="chip bg-paper text-meadow ring-1 ring-meadow/15">
             <span className="h-2 w-2 rounded-full bg-bloom" /> {s.tagline}
@@ -70,7 +70,7 @@ export default async function Home() {
 
       {/* ── Tiga etika ──────────────────────────────────────────────────── */}
       {h.showEthics && (
-      <section className="mx-auto max-w-6xl px-5 py-12">
+      <section className="mx-auto max-w-7xl px-5 py-12">
         <div className="grid gap-5 md:grid-cols-3">
           {ETHICS.map((e, i) => (
             <Reveal key={e.title} delay={i * 120}>
@@ -87,7 +87,7 @@ export default async function Home() {
 
       {/* ── Artikel pilihan ─────────────────────────────────────────────── */}
       {h.showFeatured && featured.length > 0 && (
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-16">
         <SectionHead eyebrow={h.featuredEyebrow} title={h.featuredTitle} link={{ href: "/artikel", label: "Semua artikel" }} />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {featured[0] && <Reveal className="h-full lg:row-span-2"><ArticleCard a={featured[0]} large /></Reveal>}
@@ -98,7 +98,7 @@ export default async function Home() {
 
       {/* ── Kejutan: hutan pangan interaktif ────────────────────────────── */}
       {h.showFoodForest && (
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-16">
         <SectionHead eyebrow={h.foodForestEyebrow} title={h.foodForestTitle} />
         <p className="mt-3 max-w-2xl text-ink-soft">Arahkan kursor atau ketuk tiap bagian ilustrasi untuk melihat lapisannya dan tanaman yang cocok mengisinya.</p>
         <div className="mt-10"><FoodForest plants={plants} /></div>
@@ -107,14 +107,14 @@ export default async function Home() {
 
       {/* ── Tanam bulan ini ─────────────────────────────────────────────── */}
       {h.showThisMonth && (
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-16">
         <Reveal><ThisMonth plants={plants} /></Reveal>
       </section>
       )}
 
       {/* ── Kegiatan ────────────────────────────────────────────────────── */}
       {h.showEvents && (
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-16">
         <SectionHead eyebrow={h.eventsEyebrow} title={h.eventsTitle} link={{ href: "/kegiatan", label: "Semua kegiatan" }} />
         <div className="mt-10"><EventList events={events} limit={2} buildTime={buildTime} /></div>
       </section>
@@ -122,7 +122,7 @@ export default async function Home() {
 
       {/* ── Ajakan ──────────────────────────────────────────────────────── */}
       {h.showAbout && (
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-16">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2.5rem] bg-meadow px-8 py-14 text-paper sm:px-14">
             <svg className="absolute -right-10 -top-10 h-64 w-64 opacity-25 sway" viewBox="0 0 100 100" aria-hidden="true">

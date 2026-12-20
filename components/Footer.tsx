@@ -13,7 +13,7 @@ export default function Footer({ s, pages = [] }: { s: SiteSettings; pages?: { h
         <path d="M0 0 H1200 V8 C1100 30 1000 4 900 18 S700 34 600 14 S400 2 300 22 S100 30 0 10 Z" fill="#F2EEDF" />
       </svg>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-10 pt-20 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-10 pt-20 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <HomeLink label={`${s.siteName}, ke beranda`} className="inline-flex items-center gap-3 rounded-full transition-opacity hover:opacity-85">
             <LogoMark className="h-11 w-11" />
