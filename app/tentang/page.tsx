@@ -18,7 +18,7 @@ export default async function AboutPage() {
         <div className="prose prose-meadow max-w-none">
           <ReactMarkdown>{s.aboutBody}</ReactMarkdown>
         </div>
-        <div className="aspect-[4/3] overflow-hidden rounded-[2rem] rounded-br-[6rem] ring-1 ring-meadow/10">
+        <div className="raised aspect-[4/3] overflow-hidden rounded-[2rem] rounded-br-[6rem] ring-1 ring-meadow/10">
           <MeadowArt seed="tentang" variant="Desain" className="h-full w-full" />
         </div>
       </section>

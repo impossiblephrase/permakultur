@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: Props) {
       </header>
 
       <div className="mx-auto mt-10 max-w-5xl px-5">
-        <div className="aspect-[2/1] overflow-hidden rounded-[2rem] ring-1 ring-meadow/10">
+        <div className="raised aspect-[2/1] overflow-hidden rounded-[2rem] ring-1 ring-meadow/10">
           <Cover image={a.coverImage} seed={a.slug} variant={a.category} eager />
         </div>
       </div>

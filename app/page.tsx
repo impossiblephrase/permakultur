@@ -58,10 +58,10 @@ export default async function Home() {
 
         <div className="relative">
           <div className="absolute -right-4 -top-4 h-28 w-28 rounded-full bg-lavender/30 blur-2xl" aria-hidden="true" />
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[2.5rem] rounded-tl-[7rem] ring-1 ring-meadow/10">
+          <div className="raised relative aspect-[5/4] overflow-hidden rounded-[2.5rem] rounded-tl-[7rem] ring-1 ring-meadow/10">
             {s.heroImage ? <Cover image={s.heroImage} seed="hero" eager /> : <MeadowArt seed="beranda-padang" variant="Komunitas" className="h-full w-full" title="Ilustrasi padang bunga" />}
           </div>
-          <div className="absolute -bottom-6 left-6 hidden rounded-2xl bg-paper px-5 py-4 shadow-xl shadow-meadow/10 ring-1 ring-meadow/10 sm:block">
+          <div className="raised absolute -bottom-6 left-6 hidden rounded-2xl bg-paper px-5 py-4 ring-1 ring-meadow/10 sm:block">
             <p className="font-display text-3xl font-semibold text-meadow">{plants.length}</p>
             <p className="text-sm text-ink-soft">tanaman di pustaka</p>
           </div>

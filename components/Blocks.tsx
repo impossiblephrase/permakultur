@@ -31,7 +31,7 @@ function BlockView({ b }: { b: Block }) {
       return (
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={b.image?.alt ?? ""} loading="lazy" className="w-full rounded-[2rem] ring-1 ring-meadow/10" />
+          <img src={src} alt={b.image?.alt ?? ""} loading="lazy" className="raised w-full rounded-[2rem] ring-1 ring-meadow/10" />
           {b.caption && <figcaption className="mt-3 text-sm text-ink-soft">{b.caption}</figcaption>}
         </figure>
       );
@@ -44,7 +44,7 @@ function BlockView({ b }: { b: Block }) {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
             {b.images.map((img, i) => (
               <a key={i} href={imgSrc(img, 2000) ?? "#"} target="_blank" rel="noopener noreferrer"
-                className="group block overflow-hidden rounded-2xl ring-1 ring-meadow/10" title={img.alt || "Buka gambar"}>
+                className="raised group block overflow-hidden rounded-2xl ring-1 ring-meadow/10" title={img.alt || "Buka gambar"}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imgSrc(img, 800) ?? ""} alt={img.alt} loading="lazy"
                   className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
