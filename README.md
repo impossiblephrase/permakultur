@@ -57,7 +57,7 @@ Skrip ini membuat 10 content type, mengunggah gambar demo ke Media, dan mempubli
 | **Kegiatan** (`event`) | Otomatis berpindah ke "sudah lewat" setelah tanggalnya lewat, tanpa perlu build ulang. |
 | **Tanaman** (`plant`) | Lapis hutan pangan + bulan tanam. Dipakai di pustaka tanaman, ilustrasi interaktif, dan kartu "tanam bulan ini". |
 | **Prinsip Permakultur** (`principle`) | 12 prinsip di halaman Tentang. |
-| **Halaman** (`page`) | Halaman bebas buatan operator, misalnya Galeri, Donasi, atau Kontak. Alamatnya `/slug/`. Bisa diisi Markdown, blok, atau keduanya, dan bisa dimunculkan di menu header serta footer. |
+| **Halaman Tambahan** (`page`) | Halaman bebas buatan operator, misalnya Galeri, Donasi, atau Kontak. Alamatnya `/slug/`. Bisa diisi Markdown, blok, atau keduanya, dan bisa dimunculkan di menu header serta footer. |
 | **Blok · Teks / Gambar / Galeri / Ajakan** | Penyusun halaman bebas (*page builder*). Dipasang lewat field *Blok* di Halaman; urutannya bisa diubah dengan menyeret. |
 
 Slug halaman bebas tidak boleh sama dengan alamat bawaan (`artikel`, `tanaman`, `kegiatan`, `tentang`, `demo`); halaman seperti itu diabaikan saat build.

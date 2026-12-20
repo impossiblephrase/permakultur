@@ -132,7 +132,7 @@ const CONTENT_TYPES = [
     ],
   },
   {
-    id: "page", name: "Halaman", displayField: "title",
+    id: "page", name: "Halaman Tambahan", displayField: "title",
     description: "Halaman bebas, misalnya Galeri, Donasi, atau Kontak. Bisa diisi teks saja, blok saja, atau keduanya.",
     fields: [
       f("title", "Judul", "Symbol", req),
@@ -156,13 +156,17 @@ const CONTENT_TYPES = [
 ];
 
 // Tampilan editor yang lebih nyaman untuk beberapa field
+// Teks panjang yang tampil sebagai teks biasa memakai kotak teks biasa (multipleLine),
+// bukan editor Markdown bawaan Contentful, supaya tanda ** tidak ikut tampil di website.
 const WIDGETS = {
-  article: { slug: "slugEditor", body: "markdown", category: "dropdown", featured: "boolean" },
-  event: { slug: "slugEditor" },
-  plant: { layer: "dropdown", plantingMonths: "checkbox", functions: "tagEditor" },
-  siteSettings: { aboutBody: "markdown" },
-  page: { slug: "slugEditor", body: "markdown", showInMenu: "boolean" },
+  article: { slug: "slugEditor", body: "markdown", category: "dropdown", featured: "boolean", excerpt: "multipleLine" },
+  event: { slug: "slugEditor", summary: "multipleLine" },
+  plant: { layer: "dropdown", plantingMonths: "checkbox", functions: "tagEditor", description: "multipleLine" },
+  principle: { summary: "multipleLine" },
+  siteSettings: { aboutBody: "markdown", heroSubtitle: "multipleLine" },
+  page: { slug: "slugEditor", body: "markdown", showInMenu: "boolean", intro: "multipleLine" },
   blockText: { body: "markdown" },
+  blockCallout: { body: "multipleLine" },
 };
 
 const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: { spaceId: SPACE, environmentId: ENV } });

@@ -6,7 +6,7 @@ import PageHead from "@/components/PageHead";
 import Cover from "@/components/Cover";
 import Blocks, { Prose } from "@/components/Blocks";
 
-/** Halaman bebas yang dibuat operator di Contentful (jenis konten "Halaman"). */
+/** Halaman bebas yang dibuat operator di Contentful (jenis konten "Halaman Tambahan"). */
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
