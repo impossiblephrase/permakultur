@@ -61,7 +61,7 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
   const hasFilter = layer !== "Semua" || month !== "Semua" || q.trim() !== "";
   const reset = () => { setLayer("Semua"); setMonth("Semua"); setQ(""); };
 
-  const select = "rounded-full bg-paper py-2.5 pl-4 pr-9 ring-1 ring-meadow/15 outline-none focus:ring-2 focus:ring-meadow";
+  const select = "rounded-full text-[0.95rem] bg-paper py-2.5 pl-4 pr-9 ring-1 ring-meadow/15 outline-none focus:ring-2 focus:ring-meadow";
 
   return (
     <>
@@ -122,14 +122,14 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
               <div className={`h-1.5 ${LAYER_DOT[p.layer] ?? "bg-meadow"}`} aria-hidden />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {src && <img src={src} alt={p.image?.alt || p.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />}
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`chip ${LAYER_TONE[p.layer] ?? "bg-meadow-soft"}`}>{p.layer}</span>
                   {plantNow && <span className="chip bg-goldenrod text-ink">Waktunya tanam</span>}
                 </div>
-                <h3 className="mt-3 text-2xl font-semibold">{p.name}</h3>
+                <h3 className="mt-3 text-xl font-semibold sm:text-[1.375rem]">{p.name}</h3>
                 <p className="text-sm italic text-ink-soft">{p.latinName}</p>
-                <p className="mt-3 flex-1 text-ink-soft">{p.description}</p>
+                <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-soft">{p.description}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {p.functions.map((f) => <span key={f} className="chip bg-cloud text-ink-soft">{f}</span>)}
                 </div>

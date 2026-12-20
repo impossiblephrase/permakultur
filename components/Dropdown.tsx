@@ -83,7 +83,7 @@ export default function Dropdown({
         aria-activedescendant={open ? `${id}-${active}` : undefined}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKey}
-        className={`flex w-full items-center gap-2.5 rounded-full bg-paper py-2.5 pl-4 pr-3 text-left ring-1 outline-none transition focus-visible:ring-2 focus-visible:ring-meadow ${
+        className={`flex w-full items-center gap-2.5 rounded-full bg-paper py-2.5 text-[0.95rem] pl-4 pr-3 text-left ring-1 outline-none transition focus-visible:ring-2 focus-visible:ring-meadow ${
           open ? "ring-meadow/40" : "ring-meadow/15 hover:ring-meadow/30"
         }`}
       >
