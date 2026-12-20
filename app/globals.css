@@ -77,27 +77,6 @@ h1, h2, h3, .font-display {
 .btn-gold:hover { background: #dcb04b; }
 .btn-ghost { --edge: #c9c1aa; border: 1.5px solid currentColor; background: var(--color-paper); }
 
-/* Kartu timbul: tepi bawah + bayangan lembut. Ubah warna tepi dengan --edge */
-.raised {
-  --edge: #d3c8ab;
-  box-shadow: 0 6px 0 var(--edge), 0 22px 34px -20px rgb(34 51 42 / .4);
-  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1);
-}
-/* Hanya kartu yang bisa diklik yang bereaksi */
-a.raised:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--edge), 0 30px 40px -22px rgb(34 51 42 / .45); }
-a.raised:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--edge), 0 10px 16px -12px rgb(34 51 42 / .4); transition-duration: .06s; }
-
-/* Tombol kecil (filter, pilihan lapis): yang terpilih tampak tertekan masuk */
-.raised-sm {
-  --edge: #cfc4a6;
-  box-shadow: 0 3px 0 var(--edge);
-  transition: transform .15s, box-shadow .15s, background-color .2s, color .2s;
-}
-.raised-sm:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--edge); }
-.raised-sm:active, .raised-sm[aria-pressed="true"], .raised-sm[aria-selected="true"] {
-  --edge: #24382b;
-  transform: translateY(2px); box-shadow: 0 1px 0 var(--edge);
-}
 }
 
 .chip {
@@ -167,4 +146,47 @@ a.raised:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--edge), 0
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+/* ─── Kartu & tombol kecil timbul ───────────────────────────────────────────
+   Sengaja di luar @layer agar tidak kalah oleh utilitas ring-1 (yang juga memakai
+   box-shadow). Garis tepi tipis 1px ikut digambar di sini.
+   Warna tepi bawah diatur per elemen dengan utilitas [--edge:#xxxxxx];
+   tanpa itu dipakai warna krem bawaan. */
+.raised {
+  box-shadow:
+    0 0 0 1px rgb(71 107 80 / .1),
+    0 6px 0 var(--edge, #d3c8ab),
+    0 10px 14px -6px rgb(34 51 42 / .18),
+    0 26px 44px -14px rgb(34 51 42 / .28);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1);
+}
+/* Hanya kartu yang bisa diklik yang bereaksi */
+a.raised:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgb(71 107 80 / .1),
+    0 9px 0 var(--edge, #d3c8ab),
+    0 14px 18px -6px rgb(34 51 42 / .2),
+    0 34px 54px -14px rgb(34 51 42 / .32);
+}
+a.raised:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 1px rgb(71 107 80 / .1),
+    0 2px 0 var(--edge, #d3c8ab),
+    0 4px 8px -4px rgb(34 51 42 / .2),
+    0 12px 20px -12px rgb(34 51 42 / .25);
+  transition-duration: .06s;
+}
+
+/* Tombol kecil (filter, pilihan lapis): yang terpilih tampak tertekan masuk */
+.raised-sm {
+  box-shadow: 0 0 0 1px rgb(71 107 80 / .15), 0 3px 0 var(--edge, #cfc4a6);
+  transition: transform .15s, box-shadow .15s, background-color .2s, color .2s;
+}
+.raised-sm:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(71 107 80 / .15), 0 4px 0 var(--edge, #cfc4a6); }
+.raised-sm:active, .raised-sm[aria-pressed="true"], .raised-sm[aria-selected="true"] {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #24382b;
 }
