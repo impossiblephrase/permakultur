@@ -5,7 +5,7 @@ import PageHead from "@/components/PageHead";
 import MeadowArt from "@/components/MeadowArt";
 import Reveal from "@/components/Reveal";
 
-export const metadata: Metadata = { title: "Tentang" };
+export const metadata: Metadata = { title: "Tentang Kami" };
 
 const TONES = ["bg-meadow text-paper [--edge:#2a4232]", "bg-paper text-ink ring-1 ring-meadow/10", "bg-goldenrod-soft text-ink [--edge:#d9c48c]", "bg-paper text-ink ring-1 ring-meadow/10", "bg-bloom-soft text-ink [--edge:#d8b6bd]", "bg-lavender-soft text-ink [--edge:#c3bed3]"];
 
@@ -13,7 +13,7 @@ export default async function AboutPage() {
   const { settings: s, principles } = await getContent();
   return (
     <>
-      <PageHead eyebrow="Tentang" title={s.aboutTitle} />
+      <PageHead eyebrow="Tentang Kami" title={s.aboutTitle} />
       <section className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1.2fr_1fr]">
         <div className="prose prose-meadow max-w-none">
           <ReactMarkdown>{s.aboutBody}</ReactMarkdown>

@@ -28,7 +28,7 @@ export default function Footer({ s, pages = [] }: { s: SiteSettings; pages?: { h
             <li><Link className="hover:text-goldenrod" href="/artikel">Artikel</Link></li>
             <li><Link className="hover:text-goldenrod" href="/tanaman">Pustaka Tanaman</Link></li>
             <li><Link className="hover:text-goldenrod" href="/kegiatan">Kegiatan</Link></li>
-            <li><Link className="hover:text-goldenrod" href="/tentang">Tentang & 12 Prinsip</Link></li>
+            <li><Link className="hover:text-goldenrod" href="/tentang">Tentang Kami & 12 Prinsip</Link></li>
             {pages.map((p) => <li key={p.href}><Link className="hover:text-goldenrod" href={p.href}>{p.label}</Link></li>)}
           </ul>
         </div>
