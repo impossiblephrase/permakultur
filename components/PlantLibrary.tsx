@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import type { Plant } from "@/lib/types";
 import { LAYERS, MONTHS } from "@/lib/types";
 import { imgSrc } from "@/lib/utils";
+import Dropdown from "./Dropdown";
 
 const LAYER_TONE: Record<string, string> = {
   Kanopi: "bg-meadow text-paper",
@@ -13,6 +14,17 @@ const LAYER_TONE: Record<string, string> = {
   "Penutup tanah": "bg-lavender-soft text-lavender-dark",
   Umbi: "bg-goldenrod text-ink",
   Rambat: "bg-bloom text-paper",
+};
+
+// Warna titik di pilihan lapis (lebih pekat daripada warna label agar terlihat)
+const LAYER_DOT: Record<string, string> = {
+  Kanopi: "bg-meadow",
+  "Sub-kanopi": "bg-meadow/45",
+  Semak: "bg-bloom",
+  Herba: "bg-goldenrod",
+  "Penutup tanah": "bg-lavender",
+  Umbi: "bg-[#a67c22]",
+  Rambat: "bg-bloom-dark",
 };
 
 export default function PlantLibrary({ plants }: { plants: Plant[] }) {
@@ -48,20 +60,21 @@ export default function PlantLibrary({ plants }: { plants: Plant[] }) {
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama atau fungsi…" className={`w-full !pl-10 ${select}`} />
         </label>
-        <label className="block">
-          <span className="sr-only">Lapis</span>
-          <select value={layer} onChange={(e) => setLayer(e.target.value)} className={`w-full ${select}`}>
-            <option value="Semua">Semua lapis</option>
-            {LAYERS.map((l) => <option key={l}>{l}</option>)}
-          </select>
-        </label>
-        <label className="block">
-          <span className="sr-only">Bulan tanam</span>
-          <select value={month} onChange={(e) => setMonth(e.target.value)} className={`w-full ${select}`}>
-            <option value="Semua">Semua bulan tanam</option>
-            {MONTHS.map((m) => <option key={m}>{m}</option>)}
-          </select>
-        </label>
+        <Dropdown
+          label="Lapis"
+          value={layer}
+          onChange={setLayer}
+          options={[
+            { value: "Semua", label: "Semua lapis" },
+            ...LAYERS.map((l) => ({ value: l, label: l, dot: LAYER_DOT[l] ?? "bg-meadow" })),
+          ]}
+        />
+        <Dropdown
+          label="Bulan tanam"
+          value={month}
+          onChange={setMonth}
+          options={[{ value: "Semua", label: "Semua bulan tanam" }, ...MONTHS.map((m) => ({ value: m, label: m }))]}
+        />
       </div>
 
       <p className="mt-6 text-sm text-ink-soft">{list.length} tanaman</p>
