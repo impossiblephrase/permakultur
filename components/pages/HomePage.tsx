@@ -35,19 +35,25 @@ export default async function HomePage({ lang }: { lang: Lang }) {
       {/* Teks */}
       <div className="flex items-center px-5 pb-12 pt-8 lg:pb-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.25rem))] lg:pr-14 lg:pt-24">
         <div>
-          {s.heroEyebrow && (
+          {s.heroShowEyebrow && s.heroEyebrow && (
             <p className="chip bg-paper text-meadow ring-1 ring-meadow/15">
               <span className="h-2 w-2 rounded-full bg-bloom" /> {s.heroEyebrow}
             </p>
           )}
-          <h1 className="mt-5 text-4xl font-semibold text-ink sm:text-6xl lg:text-5xl xl:text-6xl">
-            {before}{before && " "}<span className="mark italic">{mark}</span>{after}
-          </h1>
-          {s.heroSubtitle && <p className="mt-4 max-w-xl text-base text-ink-soft sm:mt-5 sm:text-lg">{s.heroSubtitle}</p>}
-          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-            <Cta lang={lang} label={s.heroButton1Label} url={s.heroButton1Url} className="btn-primary" />
-            <Cta lang={lang} label={s.heroButton2Label} url={s.heroButton2Url} className="btn-ghost text-meadow-dark" />
-          </div>
+          {s.heroShowTitle ? (
+            <h1 className="mt-5 text-4xl font-semibold text-ink sm:text-6xl lg:text-5xl xl:text-6xl">
+              {before}{before && " "}<span className="mark italic">{mark}</span>{after}
+            </h1>
+          ) : (
+            <h1 className="sr-only">{s.heroTitle.replace(/\*/g, "")}</h1> // tetap ada untuk pembaca layar dan Google
+          )}
+          {s.heroShowSubtitle && s.heroSubtitle && <p className="mt-4 max-w-xl text-base text-ink-soft sm:mt-5 sm:text-lg">{s.heroSubtitle}</p>}
+          {((s.heroShowButton1 && s.heroButton1Label) || (s.heroShowButton2 && s.heroButton2Label)) && (
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+              {s.heroShowButton1 && <Cta lang={lang} label={s.heroButton1Label} url={s.heroButton1Url} className="btn-primary" />}
+              {s.heroShowButton2 && <Cta lang={lang} label={s.heroButton2Label} url={s.heroButton2Url} className="btn-ghost text-meadow-dark" />}
+            </div>
+          )}
         </div>
       </div>
 

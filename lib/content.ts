@@ -137,6 +137,12 @@ const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
     tagline: str(f.tagline, d.tagline),
     heroTitle: str(f.heroTitle, d.heroTitle),
     heroEyebrow: str(f.heroEyebrow, d.heroEyebrow),
+    // Kosong = tampil. Hanya pilihan "No" yang menyembunyikan.
+    heroShowEyebrow: f.heroShowEyebrow !== false,
+    heroShowTitle: f.heroShowTitle !== false,
+    heroShowSubtitle: f.heroShowSubtitle !== false,
+    heroShowButton1: f.heroShowButton1 !== false,
+    heroShowButton2: f.heroShowButton2 !== false,
     heroButton1Label: str(f.heroButton1Label, d.heroButton1Label),
     heroButton1Url: str(f.heroButton1Url, d.heroButton1Url),
     heroButton2Label: str(f.heroButton2Label, d.heroButton2Label),

@@ -21,7 +21,12 @@
     "heroButton1Label": "Learn the Ethics",
     "heroButton1Url": "/etika",
     "heroButton2Label": "See the Academy",
-    "heroButton2Url": "/akademi"
+    "heroButton2Url": "/akademi",
+    "heroShowEyebrow": true,
+    "heroShowTitle": true,
+    "heroShowSubtitle": true,
+    "heroShowButton1": true,
+    "heroShowButton2": true
   },
   "ethics": [
     {

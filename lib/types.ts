@@ -5,6 +5,11 @@ export type SiteSettings = {
   tagline: string;
   heroTitle: string;
   heroEyebrow: string;
+  heroShowEyebrow: boolean;
+  heroShowTitle: boolean;
+  heroShowSubtitle: boolean;
+  heroShowButton1: boolean;
+  heroShowButton2: boolean;
   heroButton1Label: string;
   heroButton1Url: string;
   heroButton2Label: string;
