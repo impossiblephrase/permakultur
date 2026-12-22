@@ -24,10 +24,11 @@ const empty = (v) => v === undefined || v === null || v === "" || (Array.isArray
 
 /** Kolom yang diterjemahkan per content type. Sisanya (slug, tanggal, kategori, gambar, tautan) sama untuk semua bahasa. */
 export const LOCALIZED = {
-  siteSettings: ["tagline", "heroTitle", "heroSubtitle", "aboutTitle", "aboutBody", "indonesiaTitle", "indonesiaBody", "gardenCaption", "profileRole", "profileBody", "videoTitle", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeEventsEyebrow", "homeEventsTitle"],
+  siteSettings: ["tagline", "heroTitle", "heroSubtitle", "aboutTitle", "aboutBody", "indonesiaTitle", "indonesiaBody", "gardenCaption", "profileRole", "profileBody", "videoTitle", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeEventsEyebrow", "homeEventsTitle"],
   article: ["title", "excerpt", "body"],
   event: ["title", "location", "summary"],
   principle: ["title", "summary"],
+  ethic: ["title", "summary"],
   program: ["title", "duration", "summary", "body"],
   page: ["title", "intro", "body"],
   blockText: ["heading", "body"],
@@ -42,6 +43,7 @@ export function demoTranslations() {
   const out = [];
   const pick = (type, src) => Object.fromEntries(LOCALIZED[type].filter((k) => !empty(src[k])).map((k) => [k, src[k]]));
   out.push(["siteSettings", "site-settings", pick("siteSettings", en.settings)]);
+  (id.ethics ?? []).forEach((p, i) => out.push(["ethic", `ethic-${p.number}`, pick("ethic", en.ethics[i])]));
   id.principles.forEach((p, i) => out.push(["principle", `principle-${p.number}`, pick("principle", en.principles[i])]));
   (id.programs ?? []).forEach((p, i) => out.push(["program", safeId(`program-${p.slug}`), pick("program", en.programs[i])]));
   id.articles.forEach((a, i) => out.push(["article", safeId(`article-${a.slug}`), pick("article", en.articles[i])]));

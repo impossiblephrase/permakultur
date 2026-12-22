@@ -14,8 +14,8 @@ const ETHIC_STYLE = [
 export default async function EthicsPage({ lang }: { lang: Lang }) {
   const d = dict(lang);
   const t = d.ethics, ta = d.about;
-  const { principles } = await getContent(lang);
-  const ETHICS = d.home.ethics.map((e, i) => ({ ...e, ...ETHIC_STYLE[i] }));
+  const { principles, ethics } = await getContent(lang);
+  const ETHICS = ethics.map((e, i) => ({ ...e, ...ETHIC_STYLE[i % ETHIC_STYLE.length] }));
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
@@ -26,7 +26,7 @@ export default async function EthicsPage({ lang }: { lang: Lang }) {
               <div className={`raised h-full rounded-[2rem] p-8 ${e.tone}`}>
                 <e.icon className="h-9 w-9" strokeWidth={1.6} />
                 <h2 className="mt-5 text-2xl font-semibold">{e.title}</h2>
-                <p className="mt-2 opacity-90">{e.text}</p>
+                <p className="mt-2 opacity-90">{e.summary}</p>
               </div>
             </Reveal>
           ))}

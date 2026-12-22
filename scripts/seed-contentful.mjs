@@ -127,6 +127,14 @@ const CONTENT_TYPES = [
     ],
   },
   {
+    id: "ethic", name: "Etika Permakultur", displayField: "title",
+    fields: [
+      f("number", "Nomor urut", "Integer", req),
+      f("title", "Judul", "Symbol", req),
+      f("summary", "Penjelasan", "Text"),
+    ],
+  },
+  {
     id: "principle", name: "Prinsip Permakultur", displayField: "title",
     fields: [
       f("number", "Nomor urut", "Integer", req),
@@ -143,6 +151,7 @@ const WIDGETS = {
   article: { slug: "slugEditor", body: "markdown", category: "dropdown", featured: "boolean", excerpt: "multipleLine" },
   event: { slug: "slugEditor", summary: "multipleLine" },
   principle: { summary: "multipleLine" },
+  ethic: { summary: "multipleLine" },
   program: { slug: "slugEditor", summary: "multipleLine", body: "markdown" },
   siteSettings: { aboutBody: "markdown", heroSubtitle: "multipleLine", indonesiaBody: "multipleLine", profileBody: "multipleLine" },
   page: { slug: "slugEditor", body: "markdown", showInMenu: "boolean", intro: "multipleLine" },
@@ -260,6 +269,7 @@ async function main() {
   console.log("");
 
   await createEntry("siteSettings", "site-settings", demo.settings, locale);
+  for (const p of demo.ethics ?? []) await createEntry("ethic", `ethic-${p.number}`, p, locale);
   for (const p of demo.principles) await createEntry("principle", `principle-${p.number}`, p, locale);
   for (const a of demo.articles) await createEntry("article", safeId(`article-${a.slug}`), a, locale);
   for (const e of demo.events) await createEntry("event", safeId(`event-${e.slug}`), e, locale);

@@ -18,6 +18,23 @@
     "profileBody": "(Sample text) Anam Masrur is an Indonesian Permaculture Teacher. This section is for a short biography, teaching experience, and the gardens he looks after.",
     "videoTitle": "Garden video"
   },
+  "ethics": [
+    {
+      "number": 1,
+      "title": "Care for the earth",
+      "summary": "Looking after the soil, water, and all the living things that sustain us."
+    },
+    {
+      "number": 2,
+      "title": "Care for people",
+      "summary": "Making sure everyone has access to food, space, and knowledge."
+    },
+    {
+      "number": 3,
+      "title": "Share fairly",
+      "summary": "Taking only what we need and returning the surplus to the garden and the community."
+    }
+  ],
   "principles": [
     {
       "number": 1,

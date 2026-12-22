@@ -210,6 +210,7 @@ async function load(lang: Lang): Promise<SiteContent> {
     articles: demo.articles as Article[],
     events: demo.events as Event[],
     principles: demo.principles as Principle[],
+    ethics: demo.ethics as Principle[],
     programs: demo.programs as Program[],
     pages: demo.pages as Page[],
     source: "demo",
@@ -219,7 +220,7 @@ async function load(lang: Lang): Promise<SiteContent> {
 
   // Inggris: ambil locale Inggris; kolom yang belum diterjemahkan otomatis memakai teks Indonesia (fallback Contentful).
   const locale = await contentfulLocale(lang);
-  const [s, a, ev, pr, pg, prog] = await Promise.all([
+  const [s, a, ev, pr, pg, prog, et] = await Promise.all([
     fetchType("siteSettings", "&limit=1", locale),
     fetchType("article", "&order=-fields.publishDate", locale),
     fetchType("event", "&order=fields.date", locale),
@@ -227,6 +228,8 @@ async function load(lang: Lang): Promise<SiteContent> {
     fetchType("page", "&order=fields.menuOrder", locale),
     // Jenis konten "Program" baru ada setelah `npm run seed`; sebelum itu pakai program contoh agar build tidak gagal.
     fetchType("program", "&order=fields.order", locale).catch(() => null),
+    // Jenis konten "Etika" juga baru ada setelah `npm run seed`.
+    fetchType("ethic", "&order=fields.number", locale).catch(() => null),
   ]);
 
   const all = <T,>(col: Collection | null, map: (e: Entry, c: Collection) => T) =>
@@ -239,6 +242,7 @@ async function load(lang: Lang): Promise<SiteContent> {
     events: all(ev, mapEvent),
     // 12 prinsip bersifat baku, jadi tetap tampil walau belum diisi di Contentful.
     principles: pr?.items.length ? all(pr, (e) => mapPrinciple(e)) : fallback.principles,
+    ethics: et?.items.length ? all(et, (e) => mapPrinciple(e)) : fallback.ethics,
     pages: all(pg, mapPage),
     programs: prog ? all(prog, (e) => mapProgram(e)) : fallback.programs,
     source: "contentful",
@@ -252,6 +256,7 @@ function sortAll(c: SiteContent, lang: Lang): SiteContent {
     articles: [...c.articles].sort((x, y) => y.publishDate.localeCompare(x.publishDate)),
     events: [...c.events].sort((x, y) => x.date.localeCompare(y.date)),
     principles: [...c.principles].sort((x, y) => x.number - y.number),
+    ethics: [...c.ethics].sort((x, y) => x.number - y.number),
     // Halaman dengan slug bawaan (mis. "artikel") atau slug ganda diabaikan supaya build tidak gagal.
     pages: c.pages
       .filter((pg, i, arr) => pg.slug && !RESERVED_SLUGS.includes(pg.slug) && arr.findIndex((x) => x.slug === pg.slug) === i)

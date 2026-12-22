@@ -98,6 +98,7 @@ export type SiteContent = {
   articles: Article[];
   events: Event[];
   principles: Principle[];
+  ethics: Principle[];
   programs: Program[];
   pages: Page[];
   source: "contentful" | "demo";

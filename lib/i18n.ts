@@ -78,11 +78,6 @@ const id = {
     allArticles: "Semua artikel",
     allEvents: "Semua kegiatan",
     aboutCta: "Kenali 12 prinsip permakultur",
-    ethics: [
-      { title: "Peduli bumi", text: "Merawat tanah, air, dan semua makhluk hidup yang menopang kita." },
-      { title: "Peduli sesama", text: "Memastikan setiap orang punya akses pada pangan, ruang, dan pengetahuan." },
-      { title: "Berbagi secukupnya", text: "Mengambil sesuai kebutuhan dan mengembalikan kelebihannya ke kebun dan komunitas." },
-    ],
     defaults: {
       featuredEyebrow: "Bacaan pilihan",
       featuredTitle: "Belajar dari kebun, satu catatan setiap kali",
@@ -218,11 +213,6 @@ const en: Dict = {
     allArticles: "All articles",
     allEvents: "All events",
     aboutCta: "Explore the 12 permaculture principles",
-    ethics: [
-      { title: "Care for the earth", text: "Looking after the soil, water, and all the living things that sustain us." },
-      { title: "Care for people", text: "Making sure everyone has access to food, space, and knowledge." },
-      { title: "Share fairly", text: "Taking only what we need and returning the surplus to the garden and the community." },
-    ],
     defaults: {
       featuredEyebrow: "Featured reading",
       featuredTitle: "Learning from the garden, one note at a time",
