@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AtSign, Mail, MapPin, MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { LogoMark } from "./Logo";
+import CmsHint from "./CmsHint";
 import HomeLink from "./HomeLink";
 import { dict, localePath, type Lang } from "@/lib/i18n";
 
@@ -22,6 +23,7 @@ export default function Footer({ s, lang, pages = [] }: { s: SiteSettings; lang:
             <span className="font-display text-2xl font-semibold">{s.siteName}</span>
           </HomeLink>
           <p className="mt-4 max-w-sm text-cloud/80">{s.tagline}</p>
+          <CmsHint lang={lang} what="Nama situs, slogan, dan kontak" className="mt-4" />
         </div>
 
         <div>

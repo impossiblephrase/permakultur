@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getContent } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import PageHead from "@/components/PageHead";
+import CmsHint from "@/components/CmsHint";
 import Cover from "@/components/Cover";
 import Blocks, { Prose } from "@/components/Blocks";
 
@@ -15,6 +16,7 @@ export default async function FreePage({ lang, slug }: { lang: Lang; slug: strin
     <>
       <PageHead title={p.title} lead={p.intro} />
       <div className="mx-auto max-w-7xl space-y-16 px-5">
+        <CmsHint lang={lang} what="Judul, isi, dan gambar halaman ini" className="-mb-8" />
         {p.coverImage && (
           <div className="raised aspect-[2/1] overflow-hidden rounded-[2rem] ring-1 ring-meadow/10">
             <Cover image={p.coverImage} seed={p.slug} eager />

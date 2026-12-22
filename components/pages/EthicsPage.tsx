@@ -3,6 +3,7 @@ import { getContent } from "@/lib/content";
 import { dict, type Lang } from "@/lib/i18n";
 import PageHead from "@/components/PageHead";
 import Reveal from "@/components/Reveal";
+import CmsHint from "@/components/CmsHint";
 
 const TONES = ["bg-meadow text-paper [--edge:#2a4232]", "bg-paper text-ink ring-1 ring-meadow/10", "bg-goldenrod-soft text-ink [--edge:#d9c48c]", "bg-paper text-ink ring-1 ring-meadow/10", "bg-bloom-soft text-ink [--edge:#d8b6bd]", "bg-lavender-soft text-ink [--edge:#c3bed3]"];
 const ETHIC_STYLE = [
@@ -20,6 +21,7 @@ export default async function EthicsPage({ lang }: { lang: Lang }) {
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
       <section className="mx-auto max-w-7xl px-5">
+        <CmsHint lang={lang} what="Tiga etika" className="mb-5" />
         <div className="grid gap-5 md:grid-cols-3">
           {ETHICS.map((e, i) => (
             <Reveal key={e.title} delay={i * 120}>
@@ -37,6 +39,7 @@ export default async function EthicsPage({ lang }: { lang: Lang }) {
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{ta.principlesEyebrow}</p>
         <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{ta.principlesTitle}</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">{ta.principlesLead}</p>
+        <CmsHint lang={lang} what="12 prinsip" className="mt-4" />
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((p, i) => (
             <Reveal key={p.number} delay={(i % 3) * 100}>

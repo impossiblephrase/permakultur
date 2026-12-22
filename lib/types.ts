@@ -5,6 +5,7 @@ export type SiteSettings = {
   tagline: string;
   heroTitle: string;
   heroEyebrow: string;
+  showCmsHints: boolean;
   heroShowEyebrow: boolean;
   heroShowTitle: boolean;
   heroShowSubtitle: boolean;

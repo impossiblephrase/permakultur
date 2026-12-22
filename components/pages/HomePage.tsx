@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getContent } from "@/lib/content";
 import { localePath, type Lang } from "@/lib/i18n";
 import Cover from "@/components/Cover";
+import CmsHint from "@/components/CmsHint";
 import HeroScene from "@/components/HeroScene";
 
 /** Judul dengan bagian sorotan: *teks* diapit bintang; tanpa bintang, dua kata terakhir yang disorot. */
@@ -74,11 +75,13 @@ export default async function HomePage({ lang }: { lang: Lang }) {
               {s.heroShowButton2 && <Cta lang={lang} label={s.heroButton2Label} target={t2} className="btn-ghost text-meadow-dark" />}
             </div>
           )}
+          <CmsHint lang={lang} what="Teks dan tombol" className="mt-8" />
         </div>
       </div>
 
       {/* Foto: penuh sampai tepi layar, tanpa sudut membulat. Di HP tampil di atas. */}
       <div className="relative order-first h-[44svh] min-h-[16rem] lg:order-none lg:h-full">
+        <CmsHint lang={lang} what="Foto atau animasi (kosong = animasi kebun)" className="absolute left-3 top-16 z-10 max-w-[18rem] sm:left-4" />
         {s.heroImage ? (
           <div className="absolute inset-0 overflow-hidden">
             <Cover image={s.heroImage} seed="hero" eager width={1600} />

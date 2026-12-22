@@ -5,6 +5,7 @@ import { getContent } from "@/lib/content";
 import { dict, localePath, type Lang } from "@/lib/i18n";
 import PageHead from "@/components/PageHead";
 import EventList from "@/components/EventList";
+import CmsHint from "@/components/CmsHint";
 import Reveal from "@/components/Reveal";
 
 const TONES = ["bg-meadow text-paper [--edge:#2a4232]", "bg-goldenrod-soft text-ink", "bg-bloom-soft text-ink"];
@@ -20,6 +21,7 @@ export default async function AcademyPage({ lang }: { lang: Lang }) {
 
       <section className="mx-auto max-w-7xl px-5">
         <h2 className="sr-only">{t.programsTitle}</h2>
+        <CmsHint lang={lang} what="Program Akademi" className="mb-5" />
         {programs.length === 0 && <p className="rounded-3xl bg-paper p-6 text-ink-soft ring-1 ring-meadow/10">{t.none}</p>}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {programs.map((p, i) => {
@@ -49,6 +51,7 @@ export default async function AcademyPage({ lang }: { lang: Lang }) {
       <section className="mx-auto mt-20 max-w-7xl px-5">
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{t.scheduleEyebrow}</p>
         <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t.scheduleTitle}</h2>
+        <CmsHint lang={lang} what="Jadwal kegiatan" className="mt-4" />
         <div className="mt-8"><EventList events={events} lang={lang} showPast buildTime={builtAt} /></div>
       </section>
 

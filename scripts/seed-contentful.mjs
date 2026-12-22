@@ -42,6 +42,7 @@ const CONTENT_TYPES = [
       f("tagline", "Slogan", "Symbol"),
       f("heroShowTitle", "Halaman muka · Tampilkan judul besar", "Boolean", { default: true }),
       f("heroTitle", "Judul besar halaman muka", "Symbol", { help: "Judul besar. Untuk menyorot (stabilo kuning + miring) bagian tertentu, apit dengan tanda bintang, mis. Merancang hidup selaras *dengan alam*. Tanpa bintang: dua kata terakhir yang disorot." }),
+      f("showCmsHints", "Tampilkan petunjuk \"bisa dikelola\"", "Boolean", { default: true, help: "Label kecil bergaris putus-putus yang menandai bagian situs yang bisa diedit/dihapus lewat Contentful. Berguna saat presentasi; matikan sebelum situs diumumkan." }),
       f("heroShowEyebrow", "Halaman muka · Tampilkan label kecil", "Boolean", { default: true }),
       f("heroEyebrow", "Label kecil di atas judul (halaman muka)", "Symbol", { help: "Kapsul kecil di atas judul. Kosong = memakai teks bawaan." }),
       f("heroShowSubtitle", "Halaman muka · Tampilkan teks pembuka", "Boolean", { default: true }),

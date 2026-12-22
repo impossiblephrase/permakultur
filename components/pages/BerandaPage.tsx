@@ -8,6 +8,7 @@ import Cover from "@/components/Cover";
 import YouTube from "@/components/YouTube";
 import { ArticleCard } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
+import CmsHint from "@/components/CmsHint";
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{children}</p>
@@ -51,6 +52,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
               {aboutParas.map((p, i) => <div key={i} className="[&_p]:leading-relaxed"><ReactMarkdown>{p}</ReactMarkdown></div>)}
             </div>
             <Link href={localePath(lang, "/etika")} className="btn btn-gold relative mt-8">{t.home.ethicsCta} <ArrowRight className="h-4 w-4" /></Link>
+            <CmsHint lang={lang} what="Judul dan teks Apa itu permakultur" className="relative mt-6 block w-fit" />
           </div>
         </Reveal>
       </section>
@@ -61,11 +63,13 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
           <Eyebrow>{t.home.indonesiaEyebrow}</Eyebrow>
           <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{s.indonesiaTitle}</h2>
           <p className="mt-5 max-w-xl text-lg text-ink-soft">{s.indonesiaBody}</p>
+          <CmsHint lang={lang} what="Judul dan teks" className="mt-5" />
         </Reveal>
         <Reveal delay={120}>
           <figure>
             <Photo image={s.gardenPhoto} label={s.gardenCaption || t.home.photoSoon} className="aspect-[4/3] rounded-[2rem] rounded-br-[6rem]" />
             {s.gardenCaption && <figcaption className="mt-3 text-sm text-ink-soft">{s.gardenCaption}</figcaption>}
+            <CmsHint lang={lang} what="Foto dan keterangan" className="mt-3" />
           </figure>
         </Reveal>
       </section>
@@ -79,6 +83,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
             <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{s.profileName}</h2>
             <p className="mt-2 inline-block rounded-full bg-goldenrod-soft px-4 py-1.5 text-sm font-bold text-ink">{s.profileRole}</p>
             <p className="mt-5 max-w-2xl text-lg text-ink-soft">{s.profileBody}</p>
+            <CmsHint lang={lang} what="Foto, nama, jabatan, dan profil" className="mt-5" />
           </div>
         </div>
         {vid ? (
@@ -90,6 +95,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
             <span><PlayCircle className="mx-auto h-12 w-12 opacity-60" aria-hidden /><span className="mt-2 block text-sm font-semibold">{t.home.videoSoon}</span></span>
           </div>
         )}
+        <div className="mx-auto mt-3 max-w-4xl"><CmsHint lang={lang} what="Video YouTube" /></div>
       </section>
 
       {/* ── 5. Artikel terbaru + ajakan Akademi ──────────────────────────── */}
@@ -104,7 +110,8 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
               {t.home.allArticles} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <CmsHint lang={lang} what="Artikel terbaru (otomatis dari daftar Artikel)" className="mt-6" />
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
             {latest.map((a, i) => <Reveal key={a.slug} delay={i * 120} className="h-full"><ArticleCard a={a} lang={lang} /></Reveal>)}
           </div>
         </section>

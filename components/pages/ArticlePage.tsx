@@ -6,6 +6,7 @@ import { ArrowLeft, Clock } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { dict, localePath, type Lang } from "@/lib/i18n";
 import { formatDate, readingMinutes } from "@/lib/utils";
+import CmsHint from "@/components/CmsHint";
 import Cover from "@/components/Cover";
 import { ArticleCard, CATEGORY_STYLE } from "@/components/Cards";
 
@@ -29,6 +30,7 @@ export default async function ArticlePage({ lang, slug }: { lang: Lang; slug: st
         </div>
         <h1 className="mt-4 text-4xl font-semibold sm:text-5xl lg:text-[3.4rem]">{a.title}</h1>
         <p className="mt-5 text-xl text-ink-soft">{a.excerpt}</p>
+        <CmsHint lang={lang} what="Artikel ini (judul, isi, gambar)" className="mt-5" />
         {a.author && <p className="mt-5 text-sm">{t.articles.by} <span className="font-semibold">{a.author}</span></p>}
       </header>
 

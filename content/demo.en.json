@@ -28,7 +28,8 @@
     "heroShowButton1": true,
     "heroShowButton2": true,
     "heroButton1Custom": "",
-    "heroButton2Custom": ""
+    "heroButton2Custom": "",
+    "showCmsHints": true
   },
   "ethics": [
     {

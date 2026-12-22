@@ -2,6 +2,7 @@ import { AtSign, Mail, MapPin, MessageCircle } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { dict, type Lang } from "@/lib/i18n";
 import PageHead from "@/components/PageHead";
+import CmsHint from "@/components/CmsHint";
 import ContactForm from "@/components/ContactForm";
 
 export default async function ContactPage({ lang }: { lang: Lang }) {
@@ -19,6 +20,7 @@ export default async function ContactPage({ lang }: { lang: Lang }) {
       <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
       <section className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1fr_1.1fr]">
         <ul className="grid content-start gap-4">
+          <li><CmsHint lang={lang} what="WhatsApp, email, Instagram, alamat" /></li>
           {items.length === 0 && <li className="rounded-3xl bg-paper p-6 text-ink-soft ring-1 ring-meadow/10">{t.noChannel}</li>}
           {items.map((c) => (
             <li key={c.label}>
