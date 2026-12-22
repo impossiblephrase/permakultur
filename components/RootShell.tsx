@@ -6,6 +6,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "../app/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FooterGate from "@/components/FooterGate";
 import ScrollToTop from "@/components/ScrollToTop";
 import { getContent } from "@/lib/content";
 import { alternates, dict, localePath, type Lang } from "@/lib/i18n";
@@ -44,7 +45,7 @@ export default async function RootShell({ lang, children }: { lang: Lang; childr
           </ViewTransition>
         </main>
         <ScrollToTop />
-        <Footer s={settings} lang={lang} pages={menuPages} />
+        <FooterGate><Footer s={settings} lang={lang} pages={menuPages} /></FooterGate>
         {source === "demo" && (
           <div className="fixed bottom-4 left-4 z-50 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-cloud shadow-lg" title={t.demo.title}>
             <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-goldenrod align-middle" />{t.demo.badge}
