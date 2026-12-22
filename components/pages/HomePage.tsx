@@ -12,13 +12,30 @@ function splitTitle(title: string): [string, string, string] {
   return [w.slice(0, -2).join(" "), w.slice(-2).join(" "), ""];
 }
 
-/** Tujuan tombol: alamat dalam situs ("/etika") mengikuti bahasa halaman; tautan lengkap dibuka apa adanya. */
-function Cta({ lang, label, url, className }: { lang: Lang; label: string; url: string; className: string }) {
+const PAGE_PATH: Record<string, string> = { Beranda: "/beranda", Etika: "/etika", Artikel: "/artikel", Akademi: "/akademi", "Kontak Kami": "/kontak" };
+
+/**
+ * Tujuan tombol. Urutan: tautan lain (bila diisi dan valid) → halaman pilihan → bawaan.
+ * Tautan lengkap (https://…) dibuka apa adanya. Alamat dalam situs ("/etika") mengikuti bahasa halaman
+ * dan hanya dipakai bila halamannya benar-benar ada, sehingga salah ketik tidak menghasilkan tautan mati.
+ */
+function resolveTarget(choice: string, custom: string, fallback: string, known: Set<string>): { href: string; external: boolean } {
+  const c = custom.trim();
+  if (/^https?:\/\//i.test(c)) return { href: c, external: true };
+  if (c) {
+    const path = ("/" + c.replace(/^\/+/, "")).replace(/\/+$/, "") || "/";
+    if (known.has(path)) return { href: path, external: false };
+    console.warn(`[hero] Tautan tombol "${c}" tidak cocok dengan halaman mana pun, diabaikan.`);
+  }
+  const path = PAGE_PATH[choice.trim()] ?? (known.has(choice.trim()) ? choice.trim() : fallback);
+  return { href: path, external: false };
+}
+
+function Cta({ lang, label, target, className }: { lang: Lang; label: string; target: { href: string; external: boolean }; className: string }) {
   if (!label) return null;
-  const external = /^https?:\/\//i.test(url);
   const cls = `btn ${className}`;
-  if (external) return <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>;
-  return <Link href={localePath(lang, url.startsWith("/") ? url : `/${url}`)} className={cls}>{label}</Link>;
+  if (target.external) return <a href={target.href} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>;
+  return <Link href={localePath(lang, target.href)} className={cls}>{label}</Link>;
 }
 
 /**
@@ -27,7 +44,10 @@ function Cta({ lang, label, url, className }: { lang: Lang; label: string; url: 
  * Semua teks dan tombolnya dapat diubah dari Contentful (Pengaturan Situs). Header melayang di atasnya.
  */
 export default async function HomePage({ lang }: { lang: Lang }) {
-  const { settings: s } = await getContent(lang);
+  const { settings: s, pages, articles } = await getContent(lang);
+  const known = new Set(["/", "/beranda", "/etika", "/artikel", "/akademi", "/kontak", ...pages.map((p) => `/${p.slug}`), ...articles.map((a) => `/artikel/${a.slug}`)]);
+  const t1 = resolveTarget(s.heroButton1Url, s.heroButton1Custom, "/etika", known);
+  const t2 = resolveTarget(s.heroButton2Url, s.heroButton2Custom, "/akademi", known);
   const [before, mark, after] = splitTitle(s.heroTitle);
 
   return (
@@ -50,8 +70,8 @@ export default async function HomePage({ lang }: { lang: Lang }) {
           {s.heroShowSubtitle && s.heroSubtitle && <p className="mt-4 max-w-xl text-base text-ink-soft sm:mt-5 sm:text-lg">{s.heroSubtitle}</p>}
           {((s.heroShowButton1 && s.heroButton1Label) || (s.heroShowButton2 && s.heroButton2Label)) && (
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-              {s.heroShowButton1 && <Cta lang={lang} label={s.heroButton1Label} url={s.heroButton1Url} className="btn-primary" />}
-              {s.heroShowButton2 && <Cta lang={lang} label={s.heroButton2Label} url={s.heroButton2Url} className="btn-ghost text-meadow-dark" />}
+              {s.heroShowButton1 && <Cta lang={lang} label={s.heroButton1Label} target={t1} className="btn-primary" />}
+              {s.heroShowButton2 && <Cta lang={lang} label={s.heroButton2Label} target={t2} className="btn-ghost text-meadow-dark" />}
             </div>
           )}
         </div>

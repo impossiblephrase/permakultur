@@ -19,14 +19,16 @@
     "videoTitle": "Video kebun",
     "heroEyebrow": "Merawat bumi, merawat sesama, berbagi secukupnya.",
     "heroButton1Label": "Pelajari Etika",
-    "heroButton1Url": "/etika",
+    "heroButton1Url": "Etika",
     "heroButton2Label": "Lihat Akademi",
-    "heroButton2Url": "/akademi",
+    "heroButton2Url": "Akademi",
     "heroShowEyebrow": true,
     "heroShowTitle": true,
     "heroShowSubtitle": true,
     "heroShowButton1": true,
-    "heroShowButton2": true
+    "heroShowButton2": true,
+    "heroButton1Custom": "",
+    "heroButton2Custom": ""
   },
   "ethics": [
     {

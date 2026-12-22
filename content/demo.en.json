@@ -19,14 +19,16 @@
     "videoTitle": "Garden video",
     "heroEyebrow": "Caring for the earth, caring for people, sharing fairly.",
     "heroButton1Label": "Learn the Ethics",
-    "heroButton1Url": "/etika",
+    "heroButton1Url": "Etika",
     "heroButton2Label": "See the Academy",
-    "heroButton2Url": "/akademi",
+    "heroButton2Url": "Akademi",
     "heroShowEyebrow": true,
     "heroShowTitle": true,
     "heroShowSubtitle": true,
     "heroShowButton1": true,
-    "heroShowButton2": true
+    "heroShowButton2": true,
+    "heroButton1Custom": "",
+    "heroButton2Custom": ""
   },
   "ethics": [
     {

@@ -30,6 +30,7 @@ const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"];
 const f = (id, name, type, extra = {}) => ({ id, name, type, localized: false, required: false, ...extra });
 const req = { required: true };
 const image = (id, name, extra = {}) => f(id, name, "Link", { linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }], ...extra });
+const HERO_PAGES = ["Beranda", "Etika", "Artikel", "Akademi", "Kontak Kami"];
 const oneOf = (values) => ({ validations: [{ in: values }] });
 
 const CONTENT_TYPES = [
@@ -47,10 +48,12 @@ const CONTENT_TYPES = [
       f("heroSubtitle", "Teks pembuka halaman muka", "Text", { help: "Tampil di halaman muka dan menjadi deskripsi untuk Google dan pratinjau tautan." }),
       f("heroShowButton1", "Halaman muka · Tampilkan tombol 1", "Boolean", { default: true }),
       f("heroButton1Label", "Tombol 1 · teks (halaman muka)", "Symbol", { help: "Tombol hijau utama. Kosong = teks bawaan." }),
-      f("heroButton1Url", "Tombol 1 · tujuan", "Symbol", { help: "Alamat halaman situs (mis. /etika, /akademi, /kontak) atau tautan lengkap https://… Kosong = bawaan." }),
+      f("heroButton1Url", "Tombol 1 · halaman tujuan", "Symbol", { ...oneOf(HERO_PAGES), help: "Pilih halaman yang dibuka tombol ini. Kosong = Etika." }),
+      f("heroButton1Custom", "Tombol 1 · tautan lain (opsional)", "Symbol", { help: "Isi hanya bila tujuannya bukan salah satu halaman di atas: https://… untuk situs lain, atau alamat halaman tambahan seperti /galeri. Bila diisi, ini yang dipakai. Alamat dalam situs yang salah diabaikan." }),
       f("heroShowButton2", "Halaman muka · Tampilkan tombol 2", "Boolean", { default: true }),
       f("heroButton2Label", "Tombol 2 · teks (halaman muka)", "Symbol", { help: "Tombol putih kedua. Kosong = teks bawaan." }),
-      f("heroButton2Url", "Tombol 2 · tujuan", "Symbol", { help: "Seperti tombol 1." }),
+      f("heroButton2Url", "Tombol 2 · halaman tujuan", "Symbol", { ...oneOf(HERO_PAGES), help: "Pilih halaman yang dibuka tombol ini. Kosong = Akademi." }),
+      f("heroButton2Custom", "Tombol 2 · tautan lain (opsional)", "Symbol", { help: "Seperti tombol 1." }),
       image("heroImage", "Foto halaman muka", { help: "Foto di sisi kanan halaman muka. Kosong = tampil animasi kebun." }),
       f("aboutTitle", "Judul Apa itu Permakultur (halaman Beranda)", "Symbol"),
       f("aboutBody", "Isi Apa itu Permakultur (halaman Beranda)", "Text", { help: "Markdown. Dua paragraf tampil berdampingan di kotak hijau halaman Beranda." }),
@@ -164,7 +167,7 @@ const WIDGETS = {
   principle: { summary: "multipleLine" },
   ethic: { summary: "multipleLine" },
   program: { slug: "slugEditor", summary: "multipleLine", body: "markdown" },
-  siteSettings: { aboutBody: "markdown", heroSubtitle: "multipleLine", indonesiaBody: "multipleLine", profileBody: "multipleLine" },
+  siteSettings: { heroButton1Url: "dropdown", heroButton2Url: "dropdown", aboutBody: "markdown", heroSubtitle: "multipleLine", indonesiaBody: "multipleLine", profileBody: "multipleLine" },
   page: { slug: "slugEditor", body: "markdown", showInMenu: "boolean", intro: "multipleLine" },
   blockText: { body: "markdown" },
   blockCallout: { body: "multipleLine" },

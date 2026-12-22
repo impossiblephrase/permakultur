@@ -12,8 +12,10 @@ export type SiteSettings = {
   heroShowButton2: boolean;
   heroButton1Label: string;
   heroButton1Url: string;
+  heroButton1Custom: string;
   heroButton2Label: string;
   heroButton2Url: string;
+  heroButton2Custom: string;
   heroSubtitle: string;
   heroImage?: Image;
   aboutTitle: string;
