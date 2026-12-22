@@ -49,6 +49,40 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
     }
   };
 
+  // Halaman muka: tanpa logo, menu berupa bilah melintang di tengah bawah (seperti kotak pencarian), redup sampai disorot.
+  if (landing) {
+    return (
+      <header style={{ viewTransitionName: "site-header" }} className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-4 lg:pb-7">
+        {open && (
+          <nav className="pointer-events-auto mb-2 w-full max-w-sm rounded-3xl bg-cloud p-2 shadow-xl ring-1 ring-meadow/10 lg:hidden" aria-label={t.nav.mobile}>
+            {items.map((n) => (
+              <Link key={n.href} href={n.href} onClick={samePage(n.href)}
+                className={`block rounded-xl px-4 py-3 text-lg font-medium ${active(n.href) ? "bg-meadow text-paper" : "text-ink"}`}>
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+        <div className={`pointer-events-auto flex max-w-full items-center gap-1 rounded-full p-1.5 ${dim}`}>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav.main}>
+            {items.map((n) => (
+              <Link key={n.href} href={n.href} onClick={samePage(n.href)}
+                className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${n.href === contact.href ? (active(n.href) ? "bg-meadow text-paper" : "bg-goldenrod text-ink hover:bg-goldenrod/80") : active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <span className="mx-1 hidden h-6 w-px bg-meadow/20 lg:block" aria-hidden />
+          <LangSwitch lang={lang} />
+          <button className="flex items-center gap-2 rounded-full px-3 py-2 font-medium text-meadow-dark lg:hidden" onClick={() => setOpen((o) => !o)} aria-label={open ? t.nav.close : t.nav.open} aria-expanded={open}>
+            {open ? <X size={20} /> : <Menu size={20} />}
+            <span className="text-[0.95rem]">{t.nav.menu}</span>
+          </button>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header style={{ viewTransitionName: "site-header" }} className={landing ? "absolute inset-x-0 top-0 z-50" : `sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
       <div className={landing ? "flex items-center justify-between gap-3 px-4 py-3 lg:px-10 lg:py-5" : "mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5"}>

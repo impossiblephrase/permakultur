@@ -46,7 +46,7 @@ const id = {
   ogLocale: "id_ID",
   dateLocale: "id-ID",
   skip: "Langsung ke isi",
-  nav: { home: "Beranda", ethics: "Etika", academy: "Akademi", contact: "Kontak Kami", articles: "Artikel", events: "Kegiatan", about: "Tentang Kami", main: "Navigasi utama", mobile: "Navigasi seluler", open: "Buka menu", close: "Tutup menu" },
+  nav: { home: "Beranda", ethics: "Etika", academy: "Akademi", contact: "Kontak Kami", articles: "Artikel", events: "Kegiatan", about: "Tentang Kami", main: "Navigasi utama", mobile: "Navigasi seluler", open: "Buka menu", close: "Tutup menu", menu: "Menu" },
   langSwitch: { label: "Bahasa", to: "Ganti bahasa ke English" },
   footer: {
     explore: "Jelajahi",
@@ -179,7 +179,7 @@ const en: Dict = {
   ogLocale: "en_US",
   dateLocale: "en-GB",
   skip: "Skip to content",
-  nav: { home: "Home", ethics: "Ethics", academy: "Academy", contact: "Contact Us", articles: "Articles", events: "Events", about: "About Us", main: "Main navigation", mobile: "Mobile navigation", open: "Open menu", close: "Close menu" },
+  nav: { home: "Home", ethics: "Ethics", academy: "Academy", contact: "Contact Us", articles: "Articles", events: "Events", about: "About Us", main: "Main navigation", mobile: "Mobile navigation", open: "Open menu", close: "Close menu", menu: "Menu" },
   langSwitch: { label: "Language", to: "Ganti bahasa ke Indonesia" },
   footer: {
     explore: "Explore",

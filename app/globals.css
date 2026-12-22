@@ -118,27 +118,28 @@ h1, h2, h3, .font-display {
 @media (prefers-reduced-motion: reduce) { .sway { animation: none; } }
 
 /* ─── Transisi antarhalaman (View Transitions) ─────────────────────────────
-   Isi lama keluar cepat agar tidak bersaing, isi baru masuk lebih pelan.
+   Seperti pindah slide presentasi: halaman lama bergeser pelan ke kiri sambil memudar,
+   halaman baru masuk dari kanan, keduanya serentak dengan gerak lambat-cepat-lambat.
    Header tetap diam sebagai patokan. Browser tanpa dukungan tetap jalan normal. */
 ::view-transition-old(.page) {
-  animation: 180ms cubic-bezier(.4, 0, 1, 1) both page-out;
+  animation: 700ms cubic-bezier(.45, 0, .2, 1) both slide-out;
 }
 ::view-transition-new(.page) {
-  animation: 420ms cubic-bezier(.16, 1, .3, 1) 140ms both page-in;
+  animation: 700ms cubic-bezier(.45, 0, .2, 1) both slide-in;
 }
 ::view-transition-group(.page) { animation-duration: 0s; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 700ms; }
 
 ::view-transition-group(site-header) { animation: none; z-index: 100; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
 
-@keyframes page-out {
-  to { opacity: 0; transform: translateY(-8px); filter: blur(2px); }
+@keyframes slide-out {
+  to { opacity: 0; transform: translateX(-9%); }
 }
-@keyframes page-in {
-  from { opacity: 0; transform: translateY(18px); filter: blur(3px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(9%); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

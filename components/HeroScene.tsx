@@ -370,7 +370,7 @@ const Scene = memo(function Scene({ gid, motion, rain, zones, lang }: { gid: str
 
 type Sprout = { id: number; x: number; y: number; c: string; k: number };
 
-export default function HeroScene({ lang, className = "", controlsClass = "top-3 sm:top-4" }: { lang: Lang; className?: string; controlsClass?: string }) {
+export default function HeroScene({ lang, className = "", controlsClass = "top-3 sm:top-4", lift = false }: { lang: Lang; className?: string; controlsClass?: string; lift?: boolean }) {
   const hs = dict(lang).hero;
   const gid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -474,13 +474,13 @@ export default function HeroScene({ lang, className = "", controlsClass = "top-3
       </div>
 
       {/* Petunjuk / legenda */}
-      <p className="pointer-events-none absolute inset-x-0 bottom-[4.4rem] mx-auto w-fit max-w-[92%] rounded-full bg-paper/90 px-3.5 py-1.5 text-center text-xs font-medium text-ink-soft shadow-sm backdrop-blur transition-opacity duration-500 sm:bottom-[4.9rem]"
+      <p className={`pointer-events-none absolute inset-x-0 bottom-[4.4rem] ${lift ? "lg:bottom-[10rem]" : ""} mx-auto w-fit max-w-[92%] rounded-full bg-paper/90 px-3.5 py-1.5 text-center text-xs font-medium text-ink-soft shadow-sm backdrop-blur transition-opacity duration-500 sm:bottom-[4.9rem]`}
         style={{ opacity: zones || hint ? 1 : 0 }} aria-hidden={!(zones || hint)}>
         {zones ? hs.hintZones : hs.hintPlay}
       </p>
 
       {/* Kendali waktu */}
-      <div className="absolute inset-x-3 bottom-3 flex items-center gap-2.5 rounded-full bg-paper/92 py-1.5 pl-1.5 pr-4 shadow-lg ring-1 ring-meadow/15 backdrop-blur sm:inset-x-4 sm:bottom-4 sm:left-[11.5rem]">
+      <div className={`absolute inset-x-3 bottom-3 ${lift ? "lg:bottom-24" : ""} flex items-center gap-2.5 rounded-full bg-paper/92 py-1.5 pl-1.5 pr-4 shadow-lg ring-1 ring-meadow/15 backdrop-blur sm:inset-x-4 sm:bottom-4 sm:left-[11.5rem]`}>
         <button type="button" onClick={() => setPlaying((p) => !p)}
           aria-label={auto ? hs.pause : hs.play}
           className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-meadow text-paper transition hover:bg-meadow-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meadow">

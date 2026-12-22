@@ -53,7 +53,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
   return (
     <section className="relative grid min-h-svh lg:h-svh lg:grid-cols-2">
       {/* Teks */}
-      <div className="flex items-center px-5 pb-12 pt-8 lg:pb-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.25rem))] lg:pr-14 lg:pt-24">
+      <div className="flex items-center px-5 pb-28 pt-8 lg:pb-28 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.25rem))] lg:pr-14 lg:pt-10">
         <div>
           {s.heroShowEyebrow && s.heroEyebrow && (
             <p className="chip bg-paper text-meadow ring-1 ring-meadow/15">
@@ -86,7 +86,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
         ) : (
           // Tanpa foto: animasi kebun memenuhi sisi kanan; tombolnya digeser ke bawah header.
           <div className="absolute inset-0 overflow-hidden">
-            <HeroScene lang={lang} controlsClass="top-20 sm:top-24" />
+            <HeroScene lang={lang} lift />
           </div>
         )}
       </div>
