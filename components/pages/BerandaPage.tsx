@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-import { ArrowRight, ImageIcon, PlayCircle } from "lucide-react";
+import { ArrowRight, ImageIcon } from "lucide-react";
 import { getContent } from "@/lib/content";
 import { dict, homeDefaults, localePath, type Lang } from "@/lib/i18n";
 import { youtubeId } from "@/lib/youtube";
@@ -32,7 +32,8 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
   const { settings: s, articles } = await getContent(lang);
   const h = s.home ?? homeDefaults(lang);
   const vid = youtubeId(s.videoUrl);
-  const latest = articles.slice(0, 3);
+  // Artikel bertanda "Tampilkan di beranda" didahulukan; sisanya menurut tanggal terbit terbaru.
+  const latest = [...articles].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 3);
   const aboutParas = s.aboutBody.split(/\n\s*\n/);
 
   return (
@@ -86,16 +87,12 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
             <CmsHint lang={lang} what="Foto, nama, jabatan, dan profil" className="mt-5" />
           </div>
         </div>
-        {vid ? (
+        {vid && (
           <div className="raised mx-auto mt-8 aspect-video max-w-4xl overflow-hidden rounded-[2rem] bg-ink ring-1 ring-meadow/10">
             <YouTube id={vid} title={s.videoTitle || s.profileName} playLabel={t.home.playVideo} />
           </div>
-        ) : (
-          <div className="mx-auto mt-8 grid aspect-video max-w-4xl place-items-center rounded-[2rem] bg-meadow-soft text-center text-meadow-dark ring-1 ring-meadow/10">
-            <span><PlayCircle className="mx-auto h-12 w-12 opacity-60" aria-hidden /><span className="mt-2 block text-sm font-semibold">{t.home.videoSoon}</span></span>
-          </div>
         )}
-        <div className="mx-auto mt-3 max-w-4xl"><CmsHint lang={lang} what="Video YouTube" /></div>
+        <div className="mx-auto mt-3 max-w-4xl"><CmsHint lang={lang} what="Video YouTube (kosong = kotak video disembunyikan)" /></div>
       </section>
 
       {/* ── 5. Artikel terbaru + ajakan Akademi ──────────────────────────── */}
