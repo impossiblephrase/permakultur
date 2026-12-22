@@ -1,6 +1,6 @@
 # Permakultur
 
-Website statis tentang permakultur: artikel, pustaka tanaman, kegiatan, dan 12 prinsip permakultur.
+Website statis tentang permakultur: artikel, akademi, etika, dan kontak.
 Konten dikelola lewat **Contentful**, situs di-host gratis di **Cloudflare Pages**, dan setiap kali konten dipublikasikan, situs otomatis dibangun ulang.
 
 ```
@@ -11,8 +11,8 @@ Edit di Contentful ──(publish)──► webhook ──► Cloudflare Pages b
 
 | Bagian | Keterangan |
 |---|---|
-| `app/` | Halaman: Beranda, Artikel (+ detail), Pustaka Tanaman, Kegiatan, Tentang, 404, `feed.xml` (RSS), `sitemap.xml` |
-| `components/` | Komponen tampilan, termasuk ilustrasi hutan pangan interaktif dan kartu "tanam bulan ini" |
+| `app/` | Halaman: Beranda, Etika, Artikel (+ detail), Akademi, Kontak Kami, 404, `feed.xml` (RSS), `sitemap.xml` |
+| `components/` | Komponen tampilan dan ilustrasi hero interaktif |
 | `lib/content.ts` | Satu-satunya tempat pengambilan data dari Contentful (saat build) |
 | `content/demo.json` | Konten demo: dipakai kalau Contentful belum disambungkan, sekaligus bahan `npm run seed` |
 | `scripts/seed-contentful.mjs` | Membuat semua content type + mengisi konten demo ke Contentful dalam satu perintah |
@@ -63,12 +63,11 @@ Skrip ini menonaktifkan webhook sementara (supaya tidak memicu puluhan build), m
 | **Pengaturan Situs** (`siteSettings`) | Nama situs, slogan, teks beranda, halaman Tentang, kontak. Juga field *Beranda · …* untuk menyembunyikan bagian beranda atau mengganti judulnya. Cukup satu entri. |
 | **Artikel** (`article`) | Isi dalam Markdown. Kategori: Desain, Tanah, Air, Tanaman, Komunitas. Centang *Tampilkan di beranda* untuk menampilkannya di bagian bacaan pilihan. |
 | **Kegiatan** (`event`) | Otomatis berpindah ke "sudah lewat" setelah tanggalnya lewat, tanpa perlu build ulang. |
-| **Tanaman** (`plant`) | Lapis hutan pangan + bulan tanam. Dipakai di pustaka tanaman, ilustrasi interaktif, dan kartu "tanam bulan ini". |
 | **Prinsip Permakultur** (`principle`) | 12 prinsip di halaman Tentang. |
 | **Halaman Tambahan** (`page`) | Halaman bebas buatan operator, misalnya Galeri, Donasi, atau Kontak. Alamatnya `/slug/`. Bisa diisi Markdown, blok, atau keduanya, dan bisa dimunculkan di menu header serta footer. |
 | **Blok · Teks / Gambar / Galeri / Ajakan** | Penyusun halaman bebas (*page builder*). Dipasang lewat field *Blok* di Halaman; urutannya bisa diubah dengan menyeret. |
 
-Slug halaman bebas tidak boleh sama dengan alamat bawaan (`artikel`, `tanaman`, `kegiatan`, `tentang`, `demo`); halaman seperti itu diabaikan saat build.
+Slug halaman bebas tidak boleh sama dengan alamat bawaan (`artikel`, `etika`, `akademi`, `kontak`, `demo`); halaman seperti itu diabaikan saat build.
 
 Foto bersifat opsional. Artikel dan kegiatan tanpa foto otomatis mendapat ilustrasi padang bunga yang unik untuk tiap judul.
 
@@ -97,7 +96,7 @@ Foto bersifat opsional. Artikel dan kegiatan tanpa foto otomatis mendapat ilustr
 ## Struktur situs (permintaan Pak Anam)
 
 - **Beranda satu halaman:** Hero, Apa itu Permakultur, Permakultur di Indonesia (foto kebun Magelang), Profil guru (foto + video YouTube), artikel terbaru, ajakan Akademi.
-- **Sub-halaman:** Etika (`/etika`), Artikel, Akademi (`/akademi`: program + jadwal), Kontak Kami (`/kontak`). Pustaka Tanaman tetap ada, ditautkan dari footer dan halaman Etika.
+- **Sub-halaman:** Etika (`/etika`), Artikel, Akademi (`/akademi`: program + jadwal), Kontak Kami (`/kontak`). 
 - **Mengisi foto dan video:** Contentful → Pengaturan Situs → isi *Foto guru*, *Foto kebun*, dan *Tautan video YouTube*. Selama kosong, beranda menampilkan kotak penanda. Kotak video hanya tampil bila tautan diisi.
 - **Program Akademi:** Contentful → jenis konten *Program Akademi* (dibuat oleh `npm run seed`). Jadwal diambil dari jenis konten *Kegiatan*.
 - Formulir Kontak tidak memakai server: pesan dikirim lewat WhatsApp atau aplikasi email pengunjung.

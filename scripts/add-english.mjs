@@ -20,7 +20,6 @@ const { createClient } = contentfulManagement;
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), "utf8"));
 const safeId = (s) => s.toLowerCase().replace(/[^a-z0-9-_.]/g, "-").slice(0, 64);
-const strip = (s) => s.replace(/ \(demo\)$/, "");
 const empty = (v) => v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length);
 
 /** Kolom yang diterjemahkan per content type. Sisanya (slug, tanggal, kategori, gambar, tautan) sama untuk semua bahasa. */
@@ -28,7 +27,6 @@ export const LOCALIZED = {
   siteSettings: ["tagline", "heroTitle", "heroSubtitle", "aboutTitle", "aboutBody", "indonesiaTitle", "indonesiaBody", "gardenCaption", "profileRole", "profileBody", "videoTitle", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeEventsEyebrow", "homeEventsTitle"],
   article: ["title", "excerpt", "body"],
   event: ["title", "location", "summary"],
-  plant: ["name", "functions", "description"],
   principle: ["title", "summary"],
   program: ["title", "duration", "summary", "body"],
   page: ["title", "intro", "body"],
@@ -48,7 +46,6 @@ export function demoTranslations() {
   (id.programs ?? []).forEach((p, i) => out.push(["program", safeId(`program-${p.slug}`), pick("program", en.programs[i])]));
   id.articles.forEach((a, i) => out.push(["article", safeId(`article-${a.slug}`), pick("article", en.articles[i])]));
   id.events.forEach((e, i) => out.push(["event", safeId(`event-${e.slug}`), pick("event", en.events[i])]));
-  id.plants.forEach((p, i) => out.push(["plant", safeId(`plant-${strip(p.name)}`), pick("plant", en.plants[i])]));
   const blockType = { text: "blockText", image: "blockImage", gallery: "blockGallery", callout: "blockCallout" };
   id.pages.forEach((pg, i) => {
     const epg = en.pages[i];

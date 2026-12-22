@@ -25,8 +25,6 @@ if (!SPACE || !TOKEN) {
 
 const demo = JSON.parse(readFileSync(new URL("../content/demo.json", import.meta.url), "utf8"));
 const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"];
-const LAYERS = ["Kanopi", "Sub-kanopi", "Semak", "Herba", "Penutup tanah", "Umbi", "Rambat"];
-const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
 // ── Definisi field ─────────────────────────────────────────────────────────
 const f = (id, name, type, extra = {}) => ({ id, name, type, localized: false, required: false, ...extra });
@@ -102,47 +100,6 @@ const CONTENT_TYPES = [
     ],
   },
   {
-    id: "plant", name: "Tanaman", displayField: "name",
-    fields: [
-      f("name", "Nama", "Symbol", req),
-      f("latinName", "Nama latin", "Symbol"),
-      f("layer", "Lapis hutan pangan", "Symbol", { required: true, ...oneOf(LAYERS) }),
-      f("functions", "Fungsi di kebun", "Array", { items: { type: "Symbol" } }),
-      f("plantingMonths", "Bulan tanam", "Array", { help: "Centang bulan yang cocok untuk mulai menanam.", items: { type: "Symbol", ...oneOf(MONTHS) } }),
-      f("description", "Deskripsi", "Text"),
-      image("image", "Foto", { help: "Opsional." }),
-    ],
-  },
-  // ── Blok penyusun halaman bebas ──
-  {
-    id: "blockText", name: "Blok · Teks", displayField: "heading",
-    description: "Subjudul (opsional) dan teks Markdown.",
-    fields: [f("heading", "Subjudul", "Symbol"), f("body", "Isi (Markdown)", "Text", req)],
-  },
-  {
-    id: "blockImage", name: "Blok · Gambar", displayField: "caption",
-    description: "Satu gambar lebar dengan keterangan.",
-    fields: [image("image", "Gambar"), f("caption", "Keterangan", "Symbol", { help: "Opsional. Tampil di bawah gambar." })].map((x) => (x.id === "image" ? { ...x, required: true } : x)),
-  },
-  {
-    id: "blockGallery", name: "Blok · Galeri", displayField: "heading",
-    description: "Kumpulan foto dalam kotak-kotak persegi. Foto bisa diklik untuk dibuka penuh.",
-    fields: [
-      f("heading", "Subjudul", "Symbol", { help: "Opsional." }),
-      f("images", "Foto-foto", "Array", { required: true, items: { type: "Link", linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }] } }),
-    ],
-  },
-  {
-    id: "blockCallout", name: "Blok · Ajakan", displayField: "heading",
-    description: "Kotak hijau besar dengan judul, teks singkat, dan tombol.",
-    fields: [
-      f("heading", "Judul", "Symbol", req),
-      f("body", "Teks singkat", "Text", { help: "Opsional." }),
-      f("buttonLabel", "Tulisan tombol", "Symbol", { help: "Opsional." }),
-      f("buttonUrl", "Tautan tombol", "Symbol", { help: "Diawali https:// untuk situs lain, atau / untuk halaman di website ini. Tombol tampil jika tulisan dan tautan diisi." }),
-    ],
-  },
-  {
     id: "page", name: "Halaman Tambahan", displayField: "title",
     description: "Halaman bebas, misalnya Galeri, Donasi, atau Kontak. Bisa diisi teks saja, blok saja, atau keduanya.",
     fields: [
@@ -185,7 +142,6 @@ const CONTENT_TYPES = [
 const WIDGETS = {
   article: { slug: "slugEditor", body: "markdown", category: "dropdown", featured: "boolean", excerpt: "multipleLine" },
   event: { slug: "slugEditor", summary: "multipleLine" },
-  plant: { layer: "dropdown", plantingMonths: "checkbox", functions: "tagEditor", description: "multipleLine" },
   principle: { summary: "multipleLine" },
   program: { slug: "slugEditor", summary: "multipleLine", body: "markdown" },
   siteSettings: { aboutBody: "markdown", heroSubtitle: "multipleLine", indonesiaBody: "multipleLine", profileBody: "multipleLine" },
@@ -308,7 +264,6 @@ async function main() {
   for (const a of demo.articles) await createEntry("article", safeId(`article-${a.slug}`), a, locale);
   for (const e of demo.events) await createEntry("event", safeId(`event-${e.slug}`), e, locale);
   for (const p of demo.programs ?? []) await createEntry("program", safeId(`program-${p.slug}`), p, locale);
-  for (const p of demo.plants) await createEntry("plant", safeId(`plant-${p.name.replace(/ \(demo\)$/, "")}`), p, locale);
   for (const pg of demo.pages ?? []) await createPage(pg, locale);
 
   console.log("\nMenambah bahasa Inggris…");

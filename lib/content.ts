@@ -14,7 +14,7 @@ import demoId from "@/content/demo.json";
 import demoEn from "@/content/demo.en.json";
 import { type Lang, homeDefaults } from "./i18n";
 import type {
-  Article, Block, Category, Event, HomeSettings, Image, Layer, Month, Page, Plant, Principle, Program, SiteContent, SiteSettings,
+  Article, Block, Category, Event, HomeSettings, Image, Page, Principle, Program, SiteContent, SiteSettings,
 } from "./types";
 import { RESERVED_SLUGS } from "./types";
 
@@ -101,16 +101,6 @@ const mapEvent = (e: Entry, col: Collection): Event => ({
   coverImage: resolveImage(e.fields.coverImage, col),
 });
 
-const mapPlant = (e: Entry, col: Collection): Plant => ({
-  name: e.fields.name ?? "",
-  latinName: e.fields.latinName ?? "",
-  layer: (e.fields.layer ?? "Herba") as Layer,
-  functions: e.fields.functions ?? [],
-  plantingMonths: (e.fields.plantingMonths ?? []) as Month[],
-  description: e.fields.description ?? "",
-  image: resolveImage(e.fields.image, col),
-});
-
 const mapProgram = (e: Entry): Program => ({
   title: e.fields.title ?? "",
   slug: e.fields.slug ?? e.sys.id,
@@ -131,20 +121,10 @@ const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb
 
 function mapHome(f: Record<string, any>, lang: Lang): HomeSettings {
   const d = homeDefaults(lang);
-  const on = (v: unknown) => v !== false; // kosong = tampil
   return {
-    showEthics: on(f.homeShowEthics),
-    showFeatured: on(f.homeShowFeatured),
+    showFeatured: f.homeShowFeatured !== false, // kosong = tampil
     featuredEyebrow: str(f.homeFeaturedEyebrow, d.featuredEyebrow),
     featuredTitle: str(f.homeFeaturedTitle, d.featuredTitle),
-    showFoodForest: on(f.homeShowFoodForest),
-    foodForestEyebrow: str(f.homeFoodForestEyebrow, d.foodForestEyebrow),
-    foodForestTitle: str(f.homeFoodForestTitle, d.foodForestTitle),
-    showThisMonth: on(f.homeShowThisMonth),
-    showEvents: on(f.homeShowEvents),
-    eventsEyebrow: str(f.homeEventsEyebrow, d.eventsEyebrow),
-    eventsTitle: str(f.homeEventsTitle, d.eventsTitle),
-    showAbout: on(f.homeShowAbout),
   };
 }
 
@@ -229,7 +209,6 @@ async function load(lang: Lang): Promise<SiteContent> {
     settings: demo.settings as SiteSettings,
     articles: demo.articles as Article[],
     events: demo.events as Event[],
-    plants: demo.plants as Plant[],
     principles: demo.principles as Principle[],
     programs: demo.programs as Program[],
     pages: demo.pages as Page[],
@@ -240,11 +219,10 @@ async function load(lang: Lang): Promise<SiteContent> {
 
   // Inggris: ambil locale Inggris; kolom yang belum diterjemahkan otomatis memakai teks Indonesia (fallback Contentful).
   const locale = await contentfulLocale(lang);
-  const [s, a, ev, p, pr, pg, prog] = await Promise.all([
+  const [s, a, ev, pr, pg, prog] = await Promise.all([
     fetchType("siteSettings", "&limit=1", locale),
     fetchType("article", "&order=-fields.publishDate", locale),
     fetchType("event", "&order=fields.date", locale),
-    fetchType("plant", "&order=fields.name", locale),
     fetchType("principle", "&order=fields.number", locale),
     fetchType("page", "&order=fields.menuOrder", locale),
     // Jenis konten "Program" baru ada setelah `npm run seed`; sebelum itu pakai program contoh agar build tidak gagal.
@@ -259,7 +237,6 @@ async function load(lang: Lang): Promise<SiteContent> {
     // Begitu Contentful tersambung, kosong berarti kosong (tidak diisi demo).
     articles: all(a, mapArticle),
     events: all(ev, mapEvent),
-    plants: all(p, mapPlant),
     // 12 prinsip bersifat baku, jadi tetap tampil walau belum diisi di Contentful.
     principles: pr?.items.length ? all(pr, (e) => mapPrinciple(e)) : fallback.principles,
     pages: all(pg, mapPage),
@@ -274,7 +251,6 @@ function sortAll(c: SiteContent, lang: Lang): SiteContent {
     ...c,
     articles: [...c.articles].sort((x, y) => y.publishDate.localeCompare(x.publishDate)),
     events: [...c.events].sort((x, y) => x.date.localeCompare(y.date)),
-    plants: [...c.plants].sort((x, y) => x.name.localeCompare(y.name, lang)),
     principles: [...c.principles].sort((x, y) => x.number - y.number),
     // Halaman dengan slug bawaan (mis. "artikel") atau slug ganda diabaikan supaya build tidak gagal.
     pages: c.pages

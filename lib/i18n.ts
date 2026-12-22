@@ -3,7 +3,7 @@
  * Teks antarmuka ada di kamus di bawah. Isi konten (artikel, kegiatan, dst.)
  * datang dari Contentful per locale; lihat lib/content.ts.
  */
-import type { Category, HomeSettings, Layer } from "./types";
+import type { Category, HomeSettings } from "./types";
 
 export const LANGS = ["id", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -46,7 +46,7 @@ const id = {
   ogLocale: "id_ID",
   dateLocale: "id-ID",
   skip: "Langsung ke isi",
-  nav: { home: "Beranda", ethics: "Etika", academy: "Akademi", contact: "Kontak Kami", articles: "Artikel", plants: "Pustaka Tanaman", events: "Kegiatan", about: "Tentang Kami", main: "Navigasi utama", mobile: "Navigasi seluler", open: "Buka menu", close: "Tutup menu" },
+  nav: { home: "Beranda", ethics: "Etika", academy: "Akademi", contact: "Kontak Kami", articles: "Artikel", events: "Kegiatan", about: "Tentang Kami", main: "Navigasi utama", mobile: "Navigasi seluler", open: "Buka menu", close: "Tutup menu" },
   langSwitch: { label: "Bahasa", to: "Ganti bahasa ke English" },
   footer: {
     explore: "Jelajahi",
@@ -58,8 +58,6 @@ const id = {
   },
   demo: { badge: "Mode demo · konten contoh", title: "Isi CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN untuk memakai konten asli" },
   category: { Desain: "Desain", Tanah: "Tanah", Air: "Air", Tanaman: "Tanaman", Komunitas: "Komunitas" } as Record<Category, string>,
-  layer: { Kanopi: "Kanopi", "Sub-kanopi": "Sub-kanopi", Semak: "Semak", Herba: "Herba", "Penutup tanah": "Penutup tanah", Umbi: "Umbi", Rambat: "Rambat" } as Record<Layer, string>,
-  months: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
   home: {
     learnEthics: "Pelajari Etika",
     seeAcademy: "Lihat Akademi",
@@ -77,10 +75,8 @@ const id = {
     academyCta: "Lihat program Akademi",
     start: "Mulai membaca",
     join: "Ikut kegiatan",
-    plantsInLibrary: "tanaman di pustaka",
     allArticles: "Semua artikel",
     allEvents: "Semua kegiatan",
-    foodForestIntro: "Arahkan kursor atau ketuk tiap bagian ilustrasi untuk melihat lapisannya dan tanaman yang cocok mengisinya.",
     aboutCta: "Kenali 12 prinsip permakultur",
     ethics: [
       { title: "Peduli bumi", text: "Merawat tanah, air, dan semua makhluk hidup yang menopang kita." },
@@ -90,10 +86,6 @@ const id = {
     defaults: {
       featuredEyebrow: "Bacaan pilihan",
       featuredTitle: "Belajar dari kebun, satu catatan setiap kali",
-      foodForestEyebrow: "Jelajahi",
-      foodForestTitle: "Hutan pangan tujuh lapis",
-      eventsEyebrow: "Kegiatan",
-      eventsTitle: "Belajar dengan tangan kotor",
     },
   },
   articles: {
@@ -119,59 +111,10 @@ const id = {
     held: "Sudah berlangsung",
     tz: "WIB",
   },
-  plants: {
-    eyebrow: "Pustaka tanaman",
-    title: "Siapa mengisi lapis yang mana",
-    lead: "Daftar tanaman yang cocok untuk kebun permakultur tropis, lengkap dengan lapis hutan pangan, fungsinya di kebun, dan bulan tanam yang disarankan.",
-    searchLabel: "Cari tanaman",
-    searchPlaceholder: "Cari nama atau fungsi…",
-    layerLabel: "Lapis",
-    allLayers: "Semua lapis",
-    monthLabel: "Bulan tanam",
-    allMonths: "Semua bulan tanam",
-    thisMonthTag: "bulan ini",
-    count: (n: number) => `${n} tanaman`,
-    countOf: (n: number, total: number) => ({ n, rest: `dari ${total} tanaman` }),
-    clear: "Hapus filter",
-    legend: (m: string) => `Bingkai emas = bulan ini (${m})`,
-    emptyTitle: "Belum ada tanaman yang cocok",
-    emptyText: "Coba kata kunci lain atau longgarkan filternya.",
-    timeToPlant: "Waktunya tanam",
-    planting: "Bulan tanam",
-    noData: "Belum ada data",
-    allYear: "Sepanjang tahun",
-    plantingAria: (m: string) => `Bulan tanam: ${m}`,
-    thisMonthTitle: (m: string) => `${m} (bulan ini)`,
-  },
-  thisMonth: {
-    season: (m: string, rainy: boolean) => `${m} · musim ${rainy ? "hujan" : "kemarau"}`,
-    title: "Yang bisa ditanam bulan ini",
-    rainy: "Tanah sedang lembap. Saat yang tepat untuk menanam pohon, stek, dan tanaman yang butuh banyak air di awal pertumbuhan.",
-    dry: "Hujan mulai jarang. Pilih tanaman tahan kering, tutup tanah dengan mulsa tebal, dan siapkan rorak sebelum hujan kembali.",
-    none: "Belum ada data tanaman untuk bulan ini.",
-  },
-  forest: {
-    aria: "Ilustrasi hutan pangan tujuh lapis",
-    pick: "Pilih lapis",
-    layerAria: (l: string) => `Lapis ${l}`,
-    header: (n: number, h: string) => `Lapis ${n} · ${h}`,
-    empty: "Belum ada tanaman untuk lapis ini di pustaka.",
-    link: "Lihat di pustaka tanaman",
-    info: {
-      Kanopi: { height: "> 10 m", text: "Pohon tertinggi yang menangkap sinar matahari paling banyak dan menaungi lapisan di bawahnya." },
-      "Sub-kanopi": { height: "3–10 m", text: "Pohon buah berukuran sedang yang tumbuh nyaman di bawah kanopi atau di celahnya." },
-      Semak: { height: "1–3 m", text: "Perdu dan semak yang bisa dipangkas rutin, sering kali sumber sayur daun harian." },
-      Herba: { height: "< 1 m", text: "Bumbu dapur, tanaman obat, dan bunga penarik serangga baik." },
-      "Penutup tanah": { height: "merambat di tanah", text: "Selimut hidup yang menahan air, menekan gulma, dan melindungi tanah dari terik." },
-      Umbi: { height: "di dalam tanah", text: "Tanaman yang menyimpan pangan di akar dan rimpang, sekaligus menggemburkan tanah." },
-      Rambat: { height: "memanjat", text: "Memanfaatkan ruang vertikal dengan memanjat pohon, pagar, atau para-para." },
-    } as Record<Layer, { height: string; text: string }>,
-  },
   ethics: {
     eyebrow: "Etika",
     title: "Tiga etika sebagai dasar semua keputusan",
     lead: "Setiap rancangan permakultur berangkat dari tiga etika ini. Dua belas prinsip di bawah membantu menerjemahkannya ke tindakan sehari-hari.",
-    plantsCta: "Lihat pustaka tanaman",
   },
   about: {
     eyebrow: "Tentang Kami",
@@ -243,7 +186,7 @@ const en: Dict = {
   ogLocale: "en_US",
   dateLocale: "en-GB",
   skip: "Skip to content",
-  nav: { home: "Home", ethics: "Ethics", academy: "Academy", contact: "Contact Us", articles: "Articles", plants: "Plant Library", events: "Events", about: "About Us", main: "Main navigation", mobile: "Mobile navigation", open: "Open menu", close: "Close menu" },
+  nav: { home: "Home", ethics: "Ethics", academy: "Academy", contact: "Contact Us", articles: "Articles", events: "Events", about: "About Us", main: "Main navigation", mobile: "Mobile navigation", open: "Open menu", close: "Close menu" },
   langSwitch: { label: "Language", to: "Ganti bahasa ke Indonesia" },
   footer: {
     explore: "Explore",
@@ -255,8 +198,6 @@ const en: Dict = {
   },
   demo: { badge: "Demo mode · sample content", title: "Set CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN to use real content" },
   category: { Desain: "Design", Tanah: "Soil", Air: "Water", Tanaman: "Plants", Komunitas: "Community" },
-  layer: { Kanopi: "Canopy", "Sub-kanopi": "Sub-canopy", Semak: "Shrub", Herba: "Herb", "Penutup tanah": "Ground cover", Umbi: "Root crops", Rambat: "Climber" },
-  months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   home: {
     learnEthics: "Learn the Ethics",
     seeAcademy: "See the Academy",
@@ -274,10 +215,8 @@ const en: Dict = {
     academyCta: "See the Academy programs",
     start: "Start reading",
     join: "Join an event",
-    plantsInLibrary: "plants in the library",
     allArticles: "All articles",
     allEvents: "All events",
-    foodForestIntro: "Hover or tap each part of the illustration to see its layer and the plants that suit it.",
     aboutCta: "Explore the 12 permaculture principles",
     ethics: [
       { title: "Care for the earth", text: "Looking after the soil, water, and all the living things that sustain us." },
@@ -287,10 +226,6 @@ const en: Dict = {
     defaults: {
       featuredEyebrow: "Featured reading",
       featuredTitle: "Learning from the garden, one note at a time",
-      foodForestEyebrow: "Explore",
-      foodForestTitle: "A seven-layer food forest",
-      eventsEyebrow: "Events",
-      eventsTitle: "Learning with dirty hands",
     },
   },
   articles: {
@@ -316,59 +251,10 @@ const en: Dict = {
     held: "Already held",
     tz: "WIB (UTC+7)",
   },
-  plants: {
-    eyebrow: "Plant library",
-    title: "Who fills which layer",
-    lead: "Plants that suit a tropical permaculture garden, with their food forest layer, what they do in the garden, and the recommended planting months.",
-    searchLabel: "Search plants",
-    searchPlaceholder: "Search by name or function…",
-    layerLabel: "Layer",
-    allLayers: "All layers",
-    monthLabel: "Planting month",
-    allMonths: "All planting months",
-    thisMonthTag: "this month",
-    count: (n: number) => `${n} plants`,
-    countOf: (n: number, total: number) => ({ n, rest: `of ${total} plants` }),
-    clear: "Clear filters",
-    legend: (m: string) => `Gold outline = this month (${m})`,
-    emptyTitle: "No matching plants yet",
-    emptyText: "Try another keyword or loosen the filters.",
-    timeToPlant: "Time to plant",
-    planting: "Planting months",
-    noData: "No data yet",
-    allYear: "All year round",
-    plantingAria: (m: string) => `Planting months: ${m}`,
-    thisMonthTitle: (m: string) => `${m} (this month)`,
-  },
-  thisMonth: {
-    season: (m: string, rainy: boolean) => `${m} · ${rainy ? "rainy" : "dry"} season`,
-    title: "What to plant this month",
-    rainy: "The soil is moist. A good time to plant trees, cuttings, and plants that need plenty of water early on.",
-    dry: "Rain is getting rare. Choose drought-tolerant plants, cover the soil with thick mulch, and dig swales before the rains return.",
-    none: "No plant data for this month yet.",
-  },
-  forest: {
-    aria: "Illustration of a seven-layer food forest",
-    pick: "Choose a layer",
-    layerAria: (l: string) => `${l} layer`,
-    header: (n: number, h: string) => `Layer ${n} · ${h}`,
-    empty: "No plants for this layer in the library yet.",
-    link: "See it in the plant library",
-    info: {
-      Kanopi: { height: "> 10 m", text: "The tallest trees. They catch the most sunlight and shade the layers beneath." },
-      "Sub-kanopi": { height: "3–10 m", text: "Medium-sized fruit trees that grow comfortably under the canopy or in its gaps." },
-      Semak: { height: "1–3 m", text: "Shrubs that can be pruned regularly, often a source of daily leafy greens." },
-      Herba: { height: "< 1 m", text: "Kitchen herbs, medicinal plants, and flowers that attract beneficial insects." },
-      "Penutup tanah": { height: "creeping on the ground", text: "A living blanket that holds water, suppresses weeds, and shields the soil from harsh sun." },
-      Umbi: { height: "underground", text: "Plants that store food in roots and rhizomes while loosening the soil." },
-      Rambat: { height: "climbing", text: "Make use of vertical space by climbing trees, fences, or trellises." },
-    },
-  },
   ethics: {
     eyebrow: "Ethics",
     title: "Three ethics behind every decision",
     lead: "Every permaculture design starts from these three ethics. The twelve principles below help turn them into everyday action.",
-    plantsCta: "See the plant library",
   },
   about: {
     eyebrow: "About Us",
@@ -438,18 +324,5 @@ export const dict = (lang: Lang): Dict => DICTS[lang];
 
 export function homeDefaults(lang: Lang): HomeSettings {
   const d = DICTS[lang].home.defaults;
-  return {
-    showEthics: true,
-    showFeatured: true,
-    featuredEyebrow: d.featuredEyebrow,
-    featuredTitle: d.featuredTitle,
-    showFoodForest: true,
-    foodForestEyebrow: d.foodForestEyebrow,
-    foodForestTitle: d.foodForestTitle,
-    showThisMonth: true,
-    showEvents: true,
-    eventsEyebrow: d.eventsEyebrow,
-    eventsTitle: d.eventsTitle,
-    showAbout: true,
-  };
+  return { showFeatured: true, featuredEyebrow: d.featuredEyebrow, featuredTitle: d.featuredTitle };
 }

@@ -27,14 +27,12 @@ if (!SPACE || !TOKEN) {
 const demo = JSON.parse(readFileSync(new URL("../content/demo.json", import.meta.url), "utf8"));
 const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: { spaceId: SPACE, environmentId: ENV } });
 const safeId = (s) => s.toLowerCase().replace(/[^a-z0-9-_.]/g, "-").slice(0, 64);
-const strip = (s) => s.replace(/ \(demo\)$/, "");
 
 // [entryId, field] yang judulnya diberi penanda
 const targets = [
   ["site-settings", "address"],
   ...demo.articles.map((a) => [safeId(`article-${a.slug}`), "title"]),
   ...demo.events.map((e) => [safeId(`event-${e.slug}`), "title"]),
-  ...demo.plants.map((p) => [safeId(`plant-${strip(p.name)}`), "name"]),
   ...demo.pages.flatMap((pg) => [
     [safeId(`page-${pg.slug}`), "title"],
     ...pg.blocks.map((b, i) => [safeId(`block-${pg.slug}-${i + 1}`), b.type === "image" ? "caption" : "heading"]),

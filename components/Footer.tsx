@@ -30,7 +30,6 @@ export default function Footer({ s, lang, pages = [] }: { s: SiteSettings; lang:
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/etika")}>{t.nav.ethics}</Link></li>
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/artikel")}>{t.nav.articles}</Link></li>
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/akademi")}>{t.nav.academy}</Link></li>
-            <li><Link className="hover:text-goldenrod" href={localePath(lang, "/tanaman")}>{t.nav.plants}</Link></li>
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/kontak")}>{t.nav.contact}</Link></li>
             {pages.map((p) => <li key={p.href}><Link className="hover:text-goldenrod" href={p.href}>{p.label}</Link></li>)}
           </ul>

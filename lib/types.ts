@@ -30,18 +30,9 @@ export type SiteSettings = {
 };
 
 export type HomeSettings = {
-  showEthics: boolean;
   showFeatured: boolean;
   featuredEyebrow: string;
   featuredTitle: string;
-  showFoodForest: boolean;
-  foodForestEyebrow: string;
-  foodForestTitle: string;
-  showThisMonth: boolean;
-  showEvents: boolean;
-  eventsEyebrow: string;
-  eventsTitle: string;
-  showAbout: boolean;
 };
 
 /** Blok penyusun halaman bebas (page builder). */
@@ -100,40 +91,12 @@ export type Event = {
   coverImage?: Image;
 };
 
-export const LAYERS = [
-  "Kanopi",
-  "Sub-kanopi",
-  "Semak",
-  "Herba",
-  "Penutup tanah",
-  "Umbi",
-  "Rambat",
-] as const;
-export type Layer = (typeof LAYERS)[number];
-
-export const MONTHS = [
-  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
-] as const;
-export type Month = (typeof MONTHS)[number];
-
-export type Plant = {
-  name: string;
-  latinName: string;
-  layer: Layer;
-  functions: string[];
-  plantingMonths: Month[];
-  description: string;
-  image?: Image;
-};
-
 export type Principle = { number: number; title: string; summary: string };
 
 export type SiteContent = {
   settings: SiteSettings;
   articles: Article[];
   events: Event[];
-  plants: Plant[];
   principles: Principle[];
   programs: Program[];
   pages: Page[];

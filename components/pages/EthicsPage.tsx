@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, HandHeart, Scale, Sprout } from "lucide-react";
+import { HandHeart, Scale, Sprout } from "lucide-react";
 import { getContent } from "@/lib/content";
-import { dict, localePath, type Lang } from "@/lib/i18n";
+import { dict, type Lang } from "@/lib/i18n";
 import PageHead from "@/components/PageHead";
 import Reveal from "@/components/Reveal";
 
@@ -49,9 +48,6 @@ export default async function EthicsPage({ lang }: { lang: Lang }) {
             </Reveal>
           ))}
         </ol>
-        <Link href={localePath(lang, "/tanaman")} className="mt-10 inline-flex items-center gap-1.5 font-semibold text-meadow transition-all hover:gap-2.5">
-          {t.plantsCta} <ArrowRight className="h-4 w-4" />
-        </Link>
       </section>
     </>
   );
