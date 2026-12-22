@@ -3,7 +3,7 @@
  * Teks antarmuka ada di kamus di bawah. Isi konten (artikel, kegiatan, dst.)
  * datang dari Contentful per locale; lihat lib/content.ts.
  */
-import type { Category, HomeSettings } from "./types";
+import type { Category } from "./types";
 
 export const LANGS = ["id", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -59,29 +59,12 @@ const id = {
   demo: { badge: "Mode demo · konten contoh", title: "Isi CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN untuk memakai konten asli" },
   category: { Desain: "Desain", Tanah: "Tanah", Air: "Air", Tanaman: "Tanaman", Komunitas: "Komunitas" } as Record<Category, string>,
   home: {
-    learnEthics: "Pelajari Etika",
-    seeAcademy: "Lihat Akademi",
     whatEyebrow: "Pengertian",
     indonesiaEyebrow: "Di Indonesia",
     profileEyebrow: "Profil guru",
     playVideo: "Putar video",
-    videoSoon: "Video kebun akan tampil di sini",
     photoSoon: "Foto akan tampil di sini",
     ethicsCta: "Baca tiga etika dan 12 prinsip",
-    latestEyebrow: "Artikel terbaru",
-    latestTitle: "Catatan dari kebun",
-    academyTitle: "Belajar langsung di kebun",
-    academyText: "Kursus desain permakultur, lokakarya, dan kunjungan kebun. Terbuka untuk pemula.",
-    academyCta: "Lihat program Akademi",
-    start: "Mulai membaca",
-    join: "Ikut kegiatan",
-    allArticles: "Semua artikel",
-    allEvents: "Semua kegiatan",
-    aboutCta: "Kenali 12 prinsip permakultur",
-    defaults: {
-      featuredEyebrow: "Bacaan pilihan",
-      featuredTitle: "Belajar dari kebun, satu catatan setiap kali",
-    },
   },
   articles: {
     eyebrow: "Artikel",
@@ -194,29 +177,12 @@ const en: Dict = {
   demo: { badge: "Demo mode · sample content", title: "Set CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN to use real content" },
   category: { Desain: "Design", Tanah: "Soil", Air: "Water", Tanaman: "Plants", Komunitas: "Community" },
   home: {
-    learnEthics: "Learn the Ethics",
-    seeAcademy: "See the Academy",
     whatEyebrow: "The idea",
     indonesiaEyebrow: "In Indonesia",
     profileEyebrow: "Meet the teacher",
     playVideo: "Play video",
-    videoSoon: "The garden video will appear here",
     photoSoon: "A photo will appear here",
     ethicsCta: "Read the three ethics and 12 principles",
-    latestEyebrow: "Latest articles",
-    latestTitle: "Notes from the garden",
-    academyTitle: "Learn in the garden itself",
-    academyText: "Permaculture design courses, workshops, and garden visits. Open to beginners.",
-    academyCta: "See the Academy programs",
-    start: "Start reading",
-    join: "Join an event",
-    allArticles: "All articles",
-    allEvents: "All events",
-    aboutCta: "Explore the 12 permaculture principles",
-    defaults: {
-      featuredEyebrow: "Featured reading",
-      featuredTitle: "Learning from the garden, one note at a time",
-    },
   },
   articles: {
     eyebrow: "Articles",
@@ -312,7 +278,3 @@ const en: Dict = {
 const DICTS: Record<Lang, Dict> = { id, en };
 export const dict = (lang: Lang): Dict => DICTS[lang];
 
-export function homeDefaults(lang: Lang): HomeSettings {
-  const d = DICTS[lang].home.defaults;
-  return { showHero: true, showFeatured: true, featuredEyebrow: d.featuredEyebrow, featuredTitle: d.featuredTitle };
-}

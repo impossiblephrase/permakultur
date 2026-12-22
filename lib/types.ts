@@ -3,9 +3,7 @@ export type Image = { url: string; alt: string; width?: number; height?: number 
 export type SiteSettings = {
   siteName: string;
   tagline: string;
-  heroTitle: string;
   heroSubtitle: string;
-  heroImage?: Image;
   aboutTitle: string;
   aboutBody: string;
   /** "Permakultur di Indonesia" + foto kebun (beranda) */
@@ -26,14 +24,6 @@ export type SiteSettings = {
   instagram?: string;
   address?: string;
   /** Pengaturan bagian beranda. Kosong = pakai bawaan (tampil, judul bawaan). */
-  home?: HomeSettings;
-};
-
-export type HomeSettings = {
-  showHero: boolean;
-  showFeatured: boolean;
-  featuredEyebrow: string;
-  featuredTitle: string;
 };
 
 /** Blok penyusun halaman bebas (page builder). */

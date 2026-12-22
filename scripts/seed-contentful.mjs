@@ -40,19 +40,19 @@ const CONTENT_TYPES = [
       f("siteName", "Nama situs", "Symbol", req),
       f("tagline", "Slogan", "Symbol"),
       f("heroTitle", "Judul besar beranda", "Symbol", { help: "Dua kata terakhir otomatis dicetak miring dengan stabilo kuning." }),
-      f("heroSubtitle", "Teks pembuka beranda", "Text"),
+      f("heroSubtitle", "Deskripsi situs", "Text", { help: "Ringkasan satu-dua kalimat untuk Google dan pratinjau tautan (WhatsApp, dll). Tidak tampil di beranda." }),
       image("heroImage", "Foto beranda", { help: "Opsional." }),
       f("aboutTitle", "Judul Apa itu Permakultur (beranda)", "Symbol"),
-      f("aboutBody", "Isi Apa itu Permakultur (beranda)", "Text", { help: "Markdown. Dua paragraf tampil berdampingan di kotak hijau beranda." }),
+      f("aboutBody", "Isi Apa itu Permakultur (beranda)", "Text", { help: "Markdown. Singkat saja: 1-2 paragraf pendek supaya beranda muat satu layar." }),
       f("indonesiaTitle", "Judul Permakultur di Indonesia", "Symbol"),
       f("indonesiaBody", "Isi Permakultur di Indonesia", "Text"),
-      image("gardenPhoto", "Foto kebun (beranda)", { help: "Foto kebun di Magelang. Tampil di bagian Permakultur di Indonesia." }),
+      image("gardenPhoto", "Foto kebun (beranda)", { help: "Foto kebun di Magelang. Tampil besar di sisi kanan beranda; kosong = tampil animasi kebun." }),
       f("gardenCaption", "Keterangan foto kebun", "Symbol"),
       f("profileName", "Nama guru (profil)", "Symbol"),
       f("profileRole", "Jabatan guru (profil)", "Symbol"),
       f("profileBody", "Profil singkat guru", "Text"),
       image("profilePhoto", "Foto guru (profil)"),
-      f("videoUrl", "Tautan video YouTube", "Symbol", { help: "Tempel tautan YouTube biasa (youtu.be atau youtube.com/watch). Kosong = kotak video disembunyikan." }),
+      f("videoUrl", "Tautan video YouTube", "Symbol", { help: "Tempel tautan YouTube. Tampil sebagai tombol di atas foto kebun dan dibuka di tab baru. Kosong = tombol disembunyikan." }),
       f("videoTitle", "Judul video", "Symbol"),
       f("email", "Email", "Symbol"),
       f("whatsapp", "Nomor WhatsApp", "Symbol", { help: "Tulis dengan kode negara, tanpa + atau spasi. Contoh: 6281234567890." }),
@@ -163,7 +163,7 @@ const WIDGETS = {
 const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: { spaceId: SPACE, environmentId: ENV } });
 
 // Pengaturan beranda lama yang sudah tidak dipakai situs; disembunyikan, bukan dihapus, agar aman.
-const DEAD_FIELDS = new Set(["homeShowEthics", "homeShowFoodForest", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeShowThisMonth", "homeShowEvents", "homeEventsEyebrow", "homeEventsTitle", "homeShowAbout"]);
+const DEAD_FIELDS = new Set(["heroTitle", "heroImage", "homeShowHero", "homeShowFeatured", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeShowEthics", "homeShowFoodForest", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeShowThisMonth", "homeShowEvents", "homeEventsEyebrow", "homeEventsTitle", "homeShowAbout"]);
 
 async function upsertContentType(ct, locale) {
   // `default` di definisi field → defaultValue Contentful untuk locale utama
@@ -273,7 +273,7 @@ async function main() {
   for (const ct of CONTENT_TYPES) await upsertContentType(ct, locale);
   console.log("");
 
-  await createEntry("siteSettings", "site-settings", demo.settings, locale);
+  await createEntry("siteSettings", "site-settings", Object.fromEntries(Object.entries(demo.settings).filter(([k]) => !DEAD_FIELDS.has(k))), locale);
   for (const p of demo.ethics ?? []) await createEntry("ethic", `ethic-${p.number}`, p, locale);
   for (const p of demo.principles) await createEntry("principle", `principle-${p.number}`, p, locale);
   for (const a of demo.articles) await createEntry("article", safeId(`article-${a.slug}`), a, locale);

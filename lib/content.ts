@@ -12,9 +12,9 @@
  */
 import demoId from "@/content/demo.json";
 import demoEn from "@/content/demo.en.json";
-import { type Lang, homeDefaults } from "./i18n";
+import { type Lang } from "./i18n";
 import type {
-  Article, Block, Category, Event, HomeSettings, Image, Page, Principle, Program, SiteContent, SiteSettings,
+  Article, Block, Category, Event, Image, Page, Principle, Program, SiteContent, SiteSettings,
 } from "./types";
 import { RESERVED_SLUGS } from "./types";
 
@@ -119,16 +119,6 @@ const mapPrinciple = (e: Entry): Principle => ({
 
 const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb);
 
-function mapHome(f: Record<string, any>, lang: Lang): HomeSettings {
-  const d = homeDefaults(lang);
-  return {
-    showHero: f.homeShowHero !== false, // kosong = tampil
-    showFeatured: f.homeShowFeatured !== false, // kosong = tampil
-    featuredEyebrow: str(f.homeFeaturedEyebrow, d.featuredEyebrow),
-    featuredTitle: str(f.homeFeaturedTitle, d.featuredTitle),
-  };
-}
-
 // Teks utama yang kosong memakai teks demo agar tata letak tidak rusak;
 // kontak yang dikosongkan benar-benar disembunyikan (tidak diganti kontak demo).
 const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
@@ -136,9 +126,7 @@ const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
   return {
     siteName: str(f.siteName, d.siteName),
     tagline: str(f.tagline, d.tagline),
-    heroTitle: str(f.heroTitle, d.heroTitle),
     heroSubtitle: str(f.heroSubtitle, d.heroSubtitle),
-    heroImage: resolveImage(f.heroImage, col),
     aboutTitle: str(f.aboutTitle, d.aboutTitle),
     aboutBody: str(f.aboutBody, d.aboutBody),
     indonesiaTitle: str(f.indonesiaTitle, d.indonesiaTitle),
@@ -156,7 +144,6 @@ const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
     whatsapp: str(f.whatsapp),
     instagram: str(f.instagram),
     address: str(f.address),
-    home: mapHome(f, lang),
   };
 };
 

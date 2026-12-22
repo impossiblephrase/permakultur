@@ -26,7 +26,7 @@ const empty = (v) => v === undefined || v === null || v === "" || (Array.isArray
 
 /** Kolom yang diterjemahkan per content type. Sisanya (slug, tanggal, kategori, gambar, tautan) sama untuk semua bahasa. */
 export const LOCALIZED = {
-  siteSettings: ["tagline", "heroTitle", "heroSubtitle", "aboutTitle", "aboutBody", "indonesiaTitle", "indonesiaBody", "gardenCaption", "profileRole", "profileBody", "videoTitle", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeEventsEyebrow", "homeEventsTitle"],
+  siteSettings: ["tagline", "heroSubtitle", "aboutTitle", "aboutBody", "indonesiaTitle", "indonesiaBody", "gardenCaption", "profileRole", "profileBody", "videoTitle", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeEventsEyebrow", "homeEventsTitle"],
   article: ["title", "excerpt", "body"],
   event: ["title", "location", "summary"],
   principle: ["title", "summary"],
