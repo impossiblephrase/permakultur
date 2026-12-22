@@ -37,15 +37,25 @@ const oneOf = (values) => ({ validations: [{ in: values }] });
 const CONTENT_TYPES = [
   {
     id: "siteSettings", name: "Pengaturan Situs", displayField: "siteName",
-    description: "Cukup satu entri. Judul, teks beranda, halaman Tentang, dan kontak.",
+    description: "Cukup satu entri. Judul dan teks beranda, profil guru, foto, video, dan kontak.",
     fields: [
       f("siteName", "Nama situs", "Symbol", req),
       f("tagline", "Slogan", "Symbol"),
       f("heroTitle", "Judul besar beranda", "Symbol", { help: "Dua kata terakhir otomatis dicetak miring dengan stabilo kuning." }),
       f("heroSubtitle", "Teks pembuka beranda", "Text"),
       image("heroImage", "Foto beranda", { help: "Opsional." }),
-      f("aboutTitle", "Judul halaman Tentang", "Symbol"),
-      f("aboutBody", "Isi halaman Tentang", "Text", { help: "Markdown. Paragraf pertama juga tampil di kotak hijau beranda." }),
+      f("aboutTitle", "Judul Apa itu Permakultur (beranda)", "Symbol"),
+      f("aboutBody", "Isi Apa itu Permakultur (beranda)", "Text", { help: "Markdown. Dua paragraf tampil berdampingan di kotak hijau beranda." }),
+      f("indonesiaTitle", "Judul Permakultur di Indonesia", "Symbol"),
+      f("indonesiaBody", "Isi Permakultur di Indonesia", "Text"),
+      image("gardenPhoto", "Foto kebun (beranda)", { help: "Foto kebun di Magelang. Tampil di bagian Permakultur di Indonesia." }),
+      f("gardenCaption", "Keterangan foto kebun", "Symbol"),
+      f("profileName", "Nama guru (profil)", "Symbol"),
+      f("profileRole", "Jabatan guru (profil)", "Symbol"),
+      f("profileBody", "Profil singkat guru", "Text"),
+      image("profilePhoto", "Foto guru (profil)"),
+      f("videoUrl", "Tautan video YouTube", "Symbol", { help: "Tempel tautan YouTube biasa (youtu.be atau youtube.com/watch). Kosong = kotak video disembunyikan." }),
+      f("videoTitle", "Judul video", "Symbol"),
       f("email", "Email", "Symbol"),
       f("whatsapp", "Nomor WhatsApp", "Symbol", { help: "Tulis dengan kode negara, tanpa + atau spasi. Contoh: 6281234567890." }),
       f("instagram", "Username Instagram", "Symbol", { help: "Tanpa @. Contoh: permakultur.id" }),
@@ -147,6 +157,19 @@ const CONTENT_TYPES = [
     ],
   },
   {
+    id: "program", name: "Program Akademi", displayField: "title",
+    description: "Kursus dan pelatihan yang tampil di halaman Akademi.",
+    fields: [
+      f("title", "Nama program", "Symbol", req),
+      f("slug", "Slug", "Symbol", { help: "Huruf kecil, angka, dan tanda -.", required: true, validations: [{ unique: true }, { regexp: { pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }] }),
+      f("duration", "Durasi", "Symbol", { help: "Contoh: 72 jam pelajaran, 1 hari." }),
+      f("summary", "Ringkasan", "Text", req),
+      f("body", "Rincian (opsional)", "Text", { help: "Markdown. Tampil di bawah ringkasan." }),
+      f("registrationUrl", "Tautan pendaftaran", "Symbol", { help: "Opsional. Kosong = tombol memakai WhatsApp dari Pengaturan Situs." }),
+      f("order", "Urutan", "Integer", { help: "Angka kecil tampil lebih dulu: 10, 20, 30." }),
+    ],
+  },
+  {
     id: "principle", name: "Prinsip Permakultur", displayField: "title",
     fields: [
       f("number", "Nomor urut", "Integer", req),
@@ -164,7 +187,8 @@ const WIDGETS = {
   event: { slug: "slugEditor", summary: "multipleLine" },
   plant: { layer: "dropdown", plantingMonths: "checkbox", functions: "tagEditor", description: "multipleLine" },
   principle: { summary: "multipleLine" },
-  siteSettings: { aboutBody: "markdown", heroSubtitle: "multipleLine" },
+  program: { slug: "slugEditor", summary: "multipleLine", body: "markdown" },
+  siteSettings: { aboutBody: "markdown", heroSubtitle: "multipleLine", indonesiaBody: "multipleLine", profileBody: "multipleLine" },
   page: { slug: "slugEditor", body: "markdown", showInMenu: "boolean", intro: "multipleLine" },
   blockText: { body: "markdown" },
   blockCallout: { body: "multipleLine" },
@@ -283,6 +307,7 @@ async function main() {
   for (const p of demo.principles) await createEntry("principle", `principle-${p.number}`, p, locale);
   for (const a of demo.articles) await createEntry("article", safeId(`article-${a.slug}`), a, locale);
   for (const e of demo.events) await createEntry("event", safeId(`event-${e.slug}`), e, locale);
+  for (const p of demo.programs ?? []) await createEntry("program", safeId(`program-${p.slug}`), p, locale);
   for (const p of demo.plants) await createEntry("plant", safeId(`plant-${p.name.replace(/ \(demo\)$/, "")}`), p, locale);
   for (const pg of demo.pages ?? []) await createPage(pg, locale);
 

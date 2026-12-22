@@ -94,6 +94,14 @@ Foto bersifat opsional. Artikel dan kegiatan tanpa foto otomatis mendapat ilustr
    - Triggers: pilih *Select specific triggering events*, centang **Publish** dan **Unpublish** untuk **Entry** dan **Asset**.
 3. Simpan. Coba ubah satu artikel lalu Publish; dalam 1–2 menit perubahannya tayang.
 
+## Struktur situs (permintaan Pak Anam)
+
+- **Beranda satu halaman:** Hero, Apa itu Permakultur, Permakultur di Indonesia (foto kebun Magelang), Profil guru (foto + video YouTube), artikel terbaru, ajakan Akademi.
+- **Sub-halaman:** Etika (`/etika`), Artikel, Akademi (`/akademi`: program + jadwal), Kontak Kami (`/kontak`). Pustaka Tanaman tetap ada, ditautkan dari footer dan halaman Etika.
+- **Mengisi foto dan video:** Contentful → Pengaturan Situs → isi *Foto guru*, *Foto kebun*, dan *Tautan video YouTube*. Selama kosong, beranda menampilkan kotak penanda. Kotak video hanya tampil bila tautan diisi.
+- **Program Akademi:** Contentful → jenis konten *Program Akademi* (dibuat oleh `npm run seed`). Jadwal diambil dari jenis konten *Kegiatan*.
+- Formulir Kontak tidak memakai server: pesan dikirim lewat WhatsApp atau aplikasi email pengunjung.
+
 ## Multibahasa (Indonesia & Inggris)
 
 - Bahasa Indonesia di `/`, Inggris di `/en/`. Tombol **ID | EN** ada di header. Teks antarmuka ada di `lib/i18n.ts`.

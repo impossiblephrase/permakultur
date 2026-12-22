@@ -12,12 +12,12 @@ export type NavItem = { href: string; label: string };
 export default function Header({ siteName, lang, extraNav = [] }: { siteName: string; lang: Lang; extraNav?: NavItem[] }) {
   const t = dict(lang);
   const nav: NavItem[] = [
+    { href: localePath(lang, "/etika"), label: t.nav.ethics },
     { href: localePath(lang, "/artikel"), label: t.nav.articles },
-    { href: localePath(lang, "/tanaman"), label: t.nav.plants },
-    { href: localePath(lang, "/kegiatan"), label: t.nav.events },
-    { href: localePath(lang, "/tentang"), label: t.nav.about },
+    { href: localePath(lang, "/akademi"), label: t.nav.academy },
   ];
-  const items = [...nav, ...extraNav];
+  const contact: NavItem = { href: localePath(lang, "/kontak"), label: t.nav.contact };
+  const items = [...nav, ...extraNav, contact];
   const home = localePath(lang, "/");
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -55,7 +55,7 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav.main}>
           {items.map((n) => (
             <Link key={n.href} href={n.href} onClick={samePage(n.href)}
-              className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
+              className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${n.href === contact.href ? (active(n.href) ? "bg-meadow text-paper" : "bg-goldenrod text-ink hover:bg-goldenrod/80") : active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
               {n.label}
             </Link>
           ))}

@@ -4,12 +4,19 @@
     "tagline": "Merawat bumi, merawat sesama, berbagi secukupnya.",
     "heroTitle": "Merancang hidup selaras dengan alam",
     "heroSubtitle": "Permakultur adalah seni merancang lingkungan hidup (kebun, rumah, air, dan komunitas) agar berjalan selaras dengan hukum alam atau sunnatullah, bukan melawannya. Di sini kami menulis catatan, panduan, dan kegiatannya.",
-    "aboutTitle": "Belajar dari hutan, menerapkannya di pekarangan",
-    "aboutBody": "Permakultur adalah cara merancang tempat hidup, mulai dari pot di balkon sampai lahan berhektare, dengan meniru pola ekosistem alami. Hasilnya kebun yang makin subur dari tahun ke tahun, hemat air, dan butuh tenaga makin sedikit.\n\nSitus ini adalah ruang belajar bersama. Kami menulis dari pengalaman mengolah lahan di iklim tropis Indonesia: musim hujan yang deras, kemarau yang panjang, dan tanah yang sering kali sudah lelah. Semua yang kami bagikan boleh dicoba, diubah, dan disebarkan lagi.",
+    "aboutTitle": "Apa itu permakultur?",
+    "aboutBody": "Permakultur adalah cara merancang tempat kita hidup, dari pot di balkon sampai berhektar-hektar lahan, dengan meniru ekosistem alam. Hasilnya kebun yang makin subur dari tahun ke tahun, hemat air, dan makin ringan dirawat.\n\nIstilahnya berasal dari *permanent agriculture* dan *permanent culture*: pertanian dan budaya yang bisa terus berlanjut. Dasarnya tiga etika, yaitu peduli bumi, peduli sesama, dan berbagi secukupnya.",
     "email": "halo@permakultur.example",
     "whatsapp": "6281234567890",
     "instagram": "permakultur.example",
-    "address": "Kebun Belajar, Lembang, Bandung Barat (demo)"
+    "address": "Kebun Belajar, Lembang, Bandung Barat (demo)",
+    "indonesiaTitle": "Permakultur di Indonesia",
+    "indonesiaBody": "Indonesia punya modal yang kuat: iklim tropis, tanah subur, dan tradisi pekarangan, talun, serta wanatani yang sudah lama menerapkan banyak gagasan permakultur. Kini praktiknya tumbuh lewat kebun belajar, pelatihan, dan komunitas di berbagai daerah.",
+    "gardenCaption": "Kebun di Magelang",
+    "profileName": "Anam Masrur",
+    "profileRole": "Guru Permakultur Indonesia",
+    "profileBody": "(Teks contoh) Anam Masrur adalah Guru Permakultur Indonesia. Bagian ini diisi riwayat singkat, pengalaman mengajar, dan kebun yang beliau kelola.",
+    "videoTitle": "Video kebun"
   },
   "principles": [
     {
@@ -512,6 +519,32 @@
           "buttonUrl": "https://wa.me/6281234567890"
         }
       ]
+    }
+  ],
+  "programs": [
+    {
+      "title": "Permaculture Design Course, PDC (demo)",
+      "slug": "pdc",
+      "order": 10,
+      "duration": "72 jam pelajaran",
+      "summary": "Kursus dasar yang diakui secara internasional: membaca lahan, merancang zona, mengelola air, tanah, dan komunitas. Ditutup dengan proyek rancangan nyata.",
+      "registrationUrl": ""
+    },
+    {
+      "title": "Lokakarya Sehari (demo)",
+      "slug": "lokakarya-sehari",
+      "order": 20,
+      "duration": "1 hari",
+      "summary": "Pengenalan permakultur dan praktik langsung di kebun, cocok untuk pemula yang ingin mencoba dulu.",
+      "registrationUrl": ""
+    },
+    {
+      "title": "Kunjungan dan Belajar di Kebun (demo)",
+      "slug": "kunjungan-kebun",
+      "order": 30,
+      "duration": "Setengah hari",
+      "summary": "Berkeliling kebun, melihat sistem air dan hutan pangan yang sudah berjalan, lalu berdiskusi langsung.",
+      "registrationUrl": ""
     }
   ]
 }

@@ -14,7 +14,7 @@ import demoId from "@/content/demo.json";
 import demoEn from "@/content/demo.en.json";
 import { type Lang, homeDefaults } from "./i18n";
 import type {
-  Article, Block, Category, Event, HomeSettings, Image, Layer, Month, Page, Plant, Principle, SiteContent, SiteSettings,
+  Article, Block, Category, Event, HomeSettings, Image, Layer, Month, Page, Plant, Principle, Program, SiteContent, SiteSettings,
 } from "./types";
 import { RESERVED_SLUGS } from "./types";
 
@@ -111,6 +111,16 @@ const mapPlant = (e: Entry, col: Collection): Plant => ({
   image: resolveImage(e.fields.image, col),
 });
 
+const mapProgram = (e: Entry): Program => ({
+  title: e.fields.title ?? "",
+  slug: e.fields.slug ?? e.sys.id,
+  summary: e.fields.summary ?? "",
+  duration: e.fields.duration ?? "",
+  body: e.fields.body ?? "",
+  registrationUrl: e.fields.registrationUrl ?? "",
+  order: e.fields.order ?? 0,
+});
+
 const mapPrinciple = (e: Entry): Principle => ({
   number: e.fields.number ?? 0,
   title: e.fields.title ?? "",
@@ -150,6 +160,17 @@ const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
     heroImage: resolveImage(f.heroImage, col),
     aboutTitle: str(f.aboutTitle, d.aboutTitle),
     aboutBody: str(f.aboutBody, d.aboutBody),
+    indonesiaTitle: str(f.indonesiaTitle, d.indonesiaTitle),
+    indonesiaBody: str(f.indonesiaBody, d.indonesiaBody),
+    gardenPhoto: resolveImage(f.gardenPhoto, col),
+    gardenCaption: str(f.gardenCaption, d.gardenCaption),
+    profileName: str(f.profileName, d.profileName),
+    profileRole: str(f.profileRole, d.profileRole),
+    profileBody: str(f.profileBody, d.profileBody),
+    profilePhoto: resolveImage(f.profilePhoto, col),
+    // Video: kosong di Contentful = kotak video disembunyikan (tidak diganti video demo)
+    videoUrl: str(f.videoUrl),
+    videoTitle: str(f.videoTitle, d.videoTitle),
     email: str(f.email),
     whatsapp: str(f.whatsapp),
     instagram: str(f.instagram),
@@ -210,6 +231,7 @@ async function load(lang: Lang): Promise<SiteContent> {
     events: demo.events as Event[],
     plants: demo.plants as Plant[],
     principles: demo.principles as Principle[],
+    programs: demo.programs as Program[],
     pages: demo.pages as Page[],
     source: "demo",
     builtAt: Date.now(),
@@ -218,13 +240,15 @@ async function load(lang: Lang): Promise<SiteContent> {
 
   // Inggris: ambil locale Inggris; kolom yang belum diterjemahkan otomatis memakai teks Indonesia (fallback Contentful).
   const locale = await contentfulLocale(lang);
-  const [s, a, ev, p, pr, pg] = await Promise.all([
+  const [s, a, ev, p, pr, pg, prog] = await Promise.all([
     fetchType("siteSettings", "&limit=1", locale),
     fetchType("article", "&order=-fields.publishDate", locale),
     fetchType("event", "&order=fields.date", locale),
     fetchType("plant", "&order=fields.name", locale),
     fetchType("principle", "&order=fields.number", locale),
     fetchType("page", "&order=fields.menuOrder", locale),
+    // Jenis konten "Program" baru ada setelah `npm run seed`; sebelum itu pakai program contoh agar build tidak gagal.
+    fetchType("program", "&order=fields.order", locale).catch(() => null),
   ]);
 
   const all = <T,>(col: Collection | null, map: (e: Entry, c: Collection) => T) =>
@@ -239,6 +263,7 @@ async function load(lang: Lang): Promise<SiteContent> {
     // 12 prinsip bersifat baku, jadi tetap tampil walau belum diisi di Contentful.
     principles: pr?.items.length ? all(pr, (e) => mapPrinciple(e)) : fallback.principles,
     pages: all(pg, mapPage),
+    programs: prog ? all(prog, (e) => mapProgram(e)) : fallback.programs,
     source: "contentful",
     builtAt: Date.now(),
   }, lang);

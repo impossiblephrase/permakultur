@@ -25,11 +25,12 @@ const empty = (v) => v === undefined || v === null || v === "" || (Array.isArray
 
 /** Kolom yang diterjemahkan per content type. Sisanya (slug, tanggal, kategori, gambar, tautan) sama untuk semua bahasa. */
 export const LOCALIZED = {
-  siteSettings: ["tagline", "heroTitle", "heroSubtitle", "aboutTitle", "aboutBody", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeEventsEyebrow", "homeEventsTitle"],
+  siteSettings: ["tagline", "heroTitle", "heroSubtitle", "aboutTitle", "aboutBody", "indonesiaTitle", "indonesiaBody", "gardenCaption", "profileRole", "profileBody", "videoTitle", "address", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeEventsEyebrow", "homeEventsTitle"],
   article: ["title", "excerpt", "body"],
   event: ["title", "location", "summary"],
   plant: ["name", "functions", "description"],
   principle: ["title", "summary"],
+  program: ["title", "duration", "summary", "body"],
   page: ["title", "intro", "body"],
   blockText: ["heading", "body"],
   blockImage: ["caption"],
@@ -44,6 +45,7 @@ export function demoTranslations() {
   const pick = (type, src) => Object.fromEntries(LOCALIZED[type].filter((k) => !empty(src[k])).map((k) => [k, src[k]]));
   out.push(["siteSettings", "site-settings", pick("siteSettings", en.settings)]);
   id.principles.forEach((p, i) => out.push(["principle", `principle-${p.number}`, pick("principle", en.principles[i])]));
+  (id.programs ?? []).forEach((p, i) => out.push(["program", safeId(`program-${p.slug}`), pick("program", en.programs[i])]));
   id.articles.forEach((a, i) => out.push(["article", safeId(`article-${a.slug}`), pick("article", en.articles[i])]));
   id.events.forEach((e, i) => out.push(["event", safeId(`event-${e.slug}`), pick("event", en.events[i])]));
   id.plants.forEach((p, i) => out.push(["plant", safeId(`plant-${strip(p.name)}`), pick("plant", en.plants[i])]));

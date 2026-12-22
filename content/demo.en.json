@@ -4,12 +4,19 @@
     "tagline": "Caring for the earth, caring for people, sharing fairly.",
     "heroTitle": "Designing life in tune with nature",
     "heroSubtitle": "Permaculture is the art of designing living environments (gardens, homes, water, and community) to work with the laws of nature, or sunnatullah, instead of against them. Here we write our notes, guides, and events.",
-    "aboutTitle": "Learning from the forest, applying it in the yard",
-    "aboutBody": "Permaculture is a way of designing the places we live, from a balcony pot to hectares of land, by imitating natural ecosystems. The result is a garden that gets more fertile every year, saves water, and needs less and less labour.\n\nThis site is a shared learning space. We write from experience working the land in Indonesia's tropical climate: heavy rainy seasons, long dry spells, and soil that is often already tired. Everything we share can be tried, adapted, and passed on.",
+    "aboutTitle": "What is permaculture?",
+    "aboutBody": "Permaculture is a way of designing the places we live, from a balcony pot to hectares of land, by imitating natural ecosystems. The result is a garden that gets more fertile every year, saves water, and gets easier to look after.\n\nThe word comes from *permanent agriculture* and *permanent culture*: farming and culture that can carry on. It rests on three ethics: care for the earth, care for people, and fair share.",
     "email": "halo@permakultur.example",
     "whatsapp": "6281234567890",
     "instagram": "permakultur.example",
-    "address": "Learning Garden, Lembang, West Bandung (demo)"
+    "address": "Learning Garden, Lembang, West Bandung (demo)",
+    "indonesiaTitle": "Permaculture in Indonesia",
+    "indonesiaBody": "Indonesia has strong foundations: a tropical climate, fertile soil, and traditions of home gardens, talun, and agroforestry that already apply many permaculture ideas. Today the practice is growing through learning gardens, trainings, and communities across the country.",
+    "gardenCaption": "The garden in Magelang",
+    "profileName": "Anam Masrur",
+    "profileRole": "Indonesian Permaculture Teacher",
+    "profileBody": "(Sample text) Anam Masrur is an Indonesian Permaculture Teacher. This section is for a short biography, teaching experience, and the gardens he looks after.",
+    "videoTitle": "Garden video"
   },
   "principles": [
     {
@@ -512,6 +519,32 @@
           "buttonUrl": "https://wa.me/6281234567890"
         }
       ]
+    }
+  ],
+  "programs": [
+    {
+      "title": "Permaculture Design Course, PDC (demo)",
+      "slug": "pdc",
+      "order": 10,
+      "duration": "72 teaching hours",
+      "summary": "The internationally recognised foundation course: reading land, designing zones, and managing water, soil, and community. It ends with a real design project.",
+      "registrationUrl": ""
+    },
+    {
+      "title": "One-Day Workshop (demo)",
+      "slug": "lokakarya-sehari",
+      "order": 20,
+      "duration": "1 day",
+      "summary": "An introduction to permaculture with hands-on garden practice, ideal for beginners who want to try it first.",
+      "registrationUrl": ""
+    },
+    {
+      "title": "Garden Visit and Learning (demo)",
+      "slug": "kunjungan-kebun",
+      "order": 30,
+      "duration": "Half a day",
+      "summary": "Walk the garden, see the water systems and food forest already running, then talk it through in person.",
+      "registrationUrl": ""
     }
   ]
 }

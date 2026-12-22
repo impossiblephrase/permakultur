@@ -8,6 +8,19 @@ export type SiteSettings = {
   heroImage?: Image;
   aboutTitle: string;
   aboutBody: string;
+  /** "Permakultur di Indonesia" + foto kebun (beranda) */
+  indonesiaTitle: string;
+  indonesiaBody: string;
+  gardenPhoto?: Image;
+  gardenCaption?: string;
+  /** Profil guru (beranda) */
+  profileName: string;
+  profileRole: string;
+  profileBody: string;
+  profilePhoto?: Image;
+  /** Tautan video YouTube (kebun). Kosong = kotak video tidak tampil. */
+  videoUrl?: string;
+  videoTitle?: string;
   email?: string;
   whatsapp?: string;
   instagram?: string;
@@ -50,7 +63,7 @@ export type Page = {
 };
 
 /** Slug yang sudah dipakai halaman bawaan; halaman bebas tidak boleh memakainya. */
-export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo", "en", "global-not-found"];
+export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "etika", "akademi", "kontak", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo", "en", "global-not-found"];
 
 export const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -65,6 +78,16 @@ export type Article = {
   excerpt: string;
   body: string; // markdown
   coverImage?: Image;
+};
+
+export type Program = {
+  title: string;
+  slug: string;
+  summary: string;
+  duration: string;
+  body?: string; // markdown
+  registrationUrl?: string;
+  order: number;
 };
 
 export type Event = {
@@ -112,6 +135,7 @@ export type SiteContent = {
   events: Event[];
   plants: Plant[];
   principles: Principle[];
+  programs: Program[];
   pages: Page[];
   source: "contentful" | "demo";
   builtAt: number;
