@@ -72,19 +72,9 @@ const CONTENT_TYPES = [
       f("instagram", "Username Instagram", "Symbol", { help: "Tanpa @. Contoh: permakultur.id" }),
       f("address", "Alamat", "Symbol"),
       // Pengaturan bagian beranda. Kosong = memakai judul bawaan.
-      f("homeShowHero", "Beranda · Tampilkan bagian atas (hero)", "Boolean", { default: true, help: "Matikan untuk memulai beranda langsung dari \"Apa itu permakultur?\"." }),
-      f("homeShowEthics", "Beranda · Tampilkan tiga etika", "Boolean", { default: true }),
       f("homeShowFeatured", "Beranda · Tampilkan bacaan pilihan", "Boolean", { default: true }),
       f("homeFeaturedEyebrow", "Beranda · Label kecil bacaan pilihan", "Symbol"),
       f("homeFeaturedTitle", "Beranda · Judul bacaan pilihan", "Symbol"),
-      f("homeShowFoodForest", "Beranda · Tampilkan hutan pangan interaktif", "Boolean", { default: true }),
-      f("homeFoodForestEyebrow", "Beranda · Label kecil hutan pangan", "Symbol"),
-      f("homeFoodForestTitle", "Beranda · Judul hutan pangan", "Symbol"),
-      f("homeShowThisMonth", "Beranda · Tampilkan tanam bulan ini", "Boolean", { default: true }),
-      f("homeShowEvents", "Beranda · Tampilkan kegiatan", "Boolean", { default: true }),
-      f("homeEventsEyebrow", "Beranda · Label kecil kegiatan", "Symbol"),
-      f("homeEventsTitle", "Beranda · Judul kegiatan", "Symbol"),
-      f("homeShowAbout", "Beranda · Tampilkan kotak Tentang", "Boolean", { default: true }),
     ],
   },
   {
@@ -175,14 +165,28 @@ const WIDGETS = {
 
 const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: { spaceId: SPACE, environmentId: ENV } });
 
-// Pengaturan beranda lama yang sudah tidak dipakai situs; disembunyikan, bukan dihapus, agar aman.
+// Field lama yang tidak dipakai lagi: dihapus dari content type (dua langkah, sesuai aturan Contentful).
 const DEAD_FIELDS = new Set(["homeShowHero", "homeShowEthics", "homeShowFoodForest", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeShowThisMonth", "homeShowEvents", "homeEventsEyebrow", "homeEventsTitle", "homeShowAbout"]);
 
+async function removeDeadFields(ct) {
+  let existing;
+  try { existing = await client.contentType.get({ contentTypeId: ct.id }); } catch { return; }
+  const dead = existing.fields.filter((x) => DEAD_FIELDS.has(x.id) && !x.deleted);
+  if (!dead.length) return;
+  const ids = new Set(dead.map((x) => x.id));
+  // Langkah 1: sembunyikan dari API (omitted) dan terbitkan. Langkah 2: tandai dihapus dan terbitkan.
+  let cur = await client.contentType.update({ contentTypeId: ct.id }, { ...existing, fields: existing.fields.map((x) => (ids.has(x.id) ? { ...x, omitted: true } : x)) });
+  cur = await client.contentType.publish({ contentTypeId: ct.id }, cur);
+  cur = await client.contentType.update({ contentTypeId: ct.id }, { ...cur, fields: cur.fields.map((x) => (ids.has(x.id) ? { ...x, deleted: true } : x)) });
+  await client.contentType.publish({ contentTypeId: ct.id }, cur);
+  console.log(`− ${ct.id}: ${dead.length} field lama dihapus (${[...ids].join(", ")})`);
+}
+
 async function upsertContentType(ct, locale) {
+  await removeDeadFields(ct);
   // `default` di definisi field → defaultValue Contentful untuk locale utama
   const fields = ct.fields.map(({ default: def, ...x }) => {
     delete x.help;
-    if (DEAD_FIELDS.has(x.id)) x = { ...x, omitted: true }; // tidak dipakai lagi: disembunyikan dari editor
     return def === undefined ? x : { ...x, defaultValue: { [locale]: def } };
   });
   const helps = Object.fromEntries(ct.fields.filter((x) => x.help).map((x) => [x.id, x.help]));
