@@ -32,6 +32,8 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
   }, []);
   // Tutup menu saat pindah halaman: kita reset di handler klik tautan.
 
+  // Halaman muka (hero saja) memakai header melayang di atas hero, berbeda dari halaman lain.
+  const landing = ["", "/en"].includes(path.replace(/\/+$/, ""));
   const active = (href: string) => path === href || path.startsWith(href + "/");
 
   // Klik tautan ke halaman yang sedang dibuka (mis. logo saat di beranda):
@@ -46,14 +48,14 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
   };
 
   return (
-    <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5">
-        <Link href={home} className="flex items-center gap-2.5" onClick={samePage(home)}>
+    <header style={{ viewTransitionName: "site-header" }} className={landing ? "absolute inset-x-0 top-0 z-50" : `sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
+      <div className={landing ? "flex items-center justify-between gap-3 px-4 py-3 lg:px-10 lg:py-5" : "mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5"}>
+        <Link href={home} className={`flex items-center gap-2.5 ${landing ? "rounded-full bg-cloud/85 py-1.5 pl-2 pr-4 shadow-[0_8px_24px_-12px_#476B5060] ring-1 ring-meadow/10 backdrop-blur-md" : ""}`} onClick={samePage(home)}>
           <LogoMark />
           <span className="font-display text-xl font-semibold text-meadow-dark">{siteName}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav.main}>
+        <nav className={`hidden items-center gap-1 lg:flex ${landing ? "ml-auto rounded-full bg-cloud/85 p-1.5 shadow-[0_8px_24px_-12px_#476B5060] ring-1 ring-meadow/10 backdrop-blur-md" : ""}`} aria-label={t.nav.main}>
           {items.map((n) => (
             <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${n.href === contact.href ? (active(n.href) ? "bg-meadow text-paper" : "bg-goldenrod text-ink hover:bg-goldenrod/80") : active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
@@ -64,14 +66,14 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
 
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} />
-          <button className="rounded-full p-2 text-meadow-dark lg:hidden" onClick={() => setOpen((o) => !o)} aria-label={open ? t.nav.close : t.nav.open} aria-expanded={open}>
+          <button className={`rounded-full p-2 text-meadow-dark lg:hidden ${landing ? "bg-cloud/85 shadow ring-1 ring-meadow/10 backdrop-blur-md" : ""}`} onClick={() => setOpen((o) => !o)} aria-label={open ? t.nav.close : t.nav.open} aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>
 
       {open && (
-        <nav className="border-t border-meadow/15 bg-cloud px-5 pb-5 pt-2 lg:hidden" aria-label={t.nav.mobile}>
+        <nav className={`bg-cloud px-5 pb-5 pt-2 lg:hidden ${landing ? "mx-4 rounded-3xl shadow-xl ring-1 ring-meadow/10" : "border-t border-meadow/15"}`} aria-label={t.nav.mobile}>
           {items.map((n) => (
             <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`block rounded-xl px-4 py-3 text-lg font-medium ${active(n.href) ? "bg-meadow text-paper" : "text-ink"}`}>

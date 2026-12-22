@@ -16,7 +16,12 @@
     "profileName": "Anam Masrur",
     "profileRole": "Guru Permakultur Indonesia",
     "profileBody": "(Teks contoh) Anam Masrur adalah Guru Permakultur Indonesia. Bagian ini diisi riwayat singkat, pengalaman mengajar, dan kebun yang beliau kelola.",
-    "videoTitle": "Video kebun"
+    "videoTitle": "Video kebun",
+    "heroEyebrow": "Merawat bumi, merawat sesama, berbagi secukupnya.",
+    "heroButton1Label": "Pelajari Etika",
+    "heroButton1Url": "/etika",
+    "heroButton2Label": "Lihat Akademi",
+    "heroButton2Url": "/akademi"
   },
   "ethics": [
     {

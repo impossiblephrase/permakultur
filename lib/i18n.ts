@@ -59,8 +59,6 @@ const id = {
   demo: { badge: "Mode demo · konten contoh", title: "Isi CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN untuk memakai konten asli" },
   category: { Desain: "Desain", Tanah: "Tanah", Air: "Air", Tanaman: "Tanaman", Komunitas: "Komunitas" } as Record<Category, string>,
   home: {
-    learnEthics: "Pelajari Etika",
-    seeAcademy: "Lihat Akademi",
     whatEyebrow: "Pengertian",
     indonesiaEyebrow: "Di Indonesia",
     profileEyebrow: "Profil guru",
@@ -194,8 +192,6 @@ const en: Dict = {
   demo: { badge: "Demo mode · sample content", title: "Set CONTENTFUL_SPACE_ID & CONTENTFUL_ACCESS_TOKEN to use real content" },
   category: { Desain: "Design", Tanah: "Soil", Air: "Water", Tanaman: "Plants", Komunitas: "Community" },
   home: {
-    learnEthics: "Learn the Ethics",
-    seeAcademy: "See the Academy",
     whatEyebrow: "The idea",
     indonesiaEyebrow: "In Indonesia",
     profileEyebrow: "Meet the teacher",

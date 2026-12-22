@@ -4,6 +4,11 @@ export type SiteSettings = {
   siteName: string;
   tagline: string;
   heroTitle: string;
+  heroEyebrow: string;
+  heroButton1Label: string;
+  heroButton1Url: string;
+  heroButton2Label: string;
+  heroButton2Url: string;
   heroSubtitle: string;
   heroImage?: Image;
   aboutTitle: string;

@@ -16,7 +16,12 @@
     "profileName": "Anam Masrur",
     "profileRole": "Indonesian Permaculture Teacher",
     "profileBody": "(Sample text) Anam Masrur is an Indonesian Permaculture Teacher. This section is for a short biography, teaching experience, and the gardens he looks after.",
-    "videoTitle": "Garden video"
+    "videoTitle": "Garden video",
+    "heroEyebrow": "Caring for the earth, caring for people, sharing fairly.",
+    "heroButton1Label": "Learn the Ethics",
+    "heroButton1Url": "/etika",
+    "heroButton2Label": "See the Academy",
+    "heroButton2Url": "/akademi"
   },
   "ethics": [
     {
