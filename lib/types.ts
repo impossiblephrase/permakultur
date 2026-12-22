@@ -21,6 +21,7 @@ export type SiteSettings = {
   heroImage?: Image;
   aboutTitle: string;
   aboutBody: string;
+  aboutButton: string;
   /** "Permakultur di Indonesia" + foto kebun (beranda) */
   indonesiaTitle: string;
   indonesiaBody: string;

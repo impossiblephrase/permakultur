@@ -172,6 +172,7 @@ const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
     heroImage: resolveImage(f.heroImage, col),
     aboutTitle: str(f.aboutTitle, d.aboutTitle),
     aboutBody: str(f.aboutBody, d.aboutBody),
+    aboutButton: str(f.aboutButton, d.aboutButton),
     indonesiaTitle: str(f.indonesiaTitle, d.indonesiaTitle),
     indonesiaBody: str(f.indonesiaBody, d.indonesiaBody),
     gardenPhoto: resolveImage(f.gardenPhoto, col),

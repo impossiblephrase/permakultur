@@ -59,6 +59,7 @@ const CONTENT_TYPES = [
       image("heroImage", "Foto halaman muka", { help: "Foto di sisi kanan halaman muka. Kosong = tampil animasi kebun." }),
       f("aboutTitle", "Judul Apa itu Permakultur (halaman Beranda)", "Symbol"),
       f("aboutBody", "Isi Apa itu Permakultur (halaman Beranda)", "Text", { help: "Markdown. Dua paragraf tampil berdampingan di kotak hijau halaman Beranda." }),
+      f("aboutButton", "Teks tombol Apa itu Permakultur (halaman Beranda)", "Symbol", { help: "Tombol kuning di kotak hijau; membuka halaman Adab Bumi. Kosong = teks bawaan." }),
       f("indonesiaTitle", "Judul Permakultur di Indonesia", "Symbol"),
       f("indonesiaBody", "Isi Permakultur di Indonesia", "Text"),
       image("gardenPhoto", "Foto kebun (halaman Beranda)", { help: "Foto kebun di Magelang. Tampil di bagian Permakultur di Indonesia pada halaman Beranda." }),

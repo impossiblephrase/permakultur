@@ -52,7 +52,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
             <div className="relative mt-5 grid max-w-4xl gap-4 text-paper/90 sm:grid-cols-2 sm:gap-8">
               {aboutParas.map((p, i) => <div key={i} className="[&_p]:leading-relaxed"><ReactMarkdown>{p}</ReactMarkdown></div>)}
             </div>
-            <Link href={localePath(lang, "/etika")} className="btn btn-gold relative mt-8">{t.home.ethicsCta} <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={localePath(lang, "/etika")} className="btn btn-gold relative mt-8">{s.aboutButton} <ArrowRight className="h-4 w-4" /></Link>
             <CmsHint lang={lang} what="Judul dan teks Apa itu permakultur" className="relative mt-6 block w-fit" />
           </div>
         </Reveal>
