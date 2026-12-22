@@ -3,8 +3,8 @@ import { getContent } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 
 const TEXT: Record<Lang, string> = {
-  id: "bisa dikelola (edit/hapus) melalui Contentful CMS",
-  en: "can be managed (edit/delete) via Contentful CMS",
+  id: "bisa dikelola (add/edit/unpublish [delete]) melalui Contentful CMS",
+  en: "can be managed (add/edit/unpublish [delete]) via Contentful CMS",
 };
 
 /**
