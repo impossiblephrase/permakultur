@@ -64,9 +64,9 @@ export default async function HomePage({ lang }: { lang: Lang }) {
             <Cover image={s.heroImage} seed="hero" eager width={1600} />
           </div>
         ) : (
-          // Tanpa foto: animasi kebun, dimulai di bawah header agar tombolnya tidak tertutup.
-          <div className="absolute inset-x-0 bottom-0 top-[4.5rem] overflow-hidden">
-            <HeroScene lang={lang} />
+          // Tanpa foto: animasi kebun memenuhi sisi kanan; tombolnya digeser ke bawah header.
+          <div className="absolute inset-0 overflow-hidden">
+            <HeroScene lang={lang} controlsClass="top-20 sm:top-24" />
           </div>
         )}
       </div>

@@ -34,6 +34,8 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
 
   // Halaman muka (hero saja) memakai header melayang di atas hero, berbeda dari halaman lain.
   const landing = ["", "/en"].includes(path.replace(/\/+$/, ""));
+  // Di halaman muka header redup dan transparan (supaya foto dan teks memenuhi layar), jelas saat disorot kursor atau difokus.
+  const dim = "bg-cloud/85 shadow-[0_8px_24px_-12px_#476B5060] ring-1 ring-meadow/10 backdrop-blur-md transition-[opacity,background-color,box-shadow] duration-300 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:bg-cloud/30 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:opacity-60 [@media(hover:hover)]:[&:not(:hover):not(:focus-within)]:shadow-none";
   const active = (href: string) => path === href || path.startsWith(href + "/");
 
   // Klik tautan ke halaman yang sedang dibuka (mis. logo saat di beranda):
@@ -50,12 +52,12 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
   return (
     <header style={{ viewTransitionName: "site-header" }} className={landing ? "absolute inset-x-0 top-0 z-50" : `sticky top-0 z-50 transition-all bg-cloud/90 backdrop-blur-md ${scrolled ? "shadow-[0_6px_20px_-12px_#476B5040] ring-1 ring-meadow/10" : ""}`}>
       <div className={landing ? "flex items-center justify-between gap-3 px-4 py-3 lg:px-10 lg:py-5" : "mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5"}>
-        <Link href={home} className={`flex items-center gap-2.5 ${landing ? "rounded-full bg-cloud/85 py-1.5 pl-2 pr-4 shadow-[0_8px_24px_-12px_#476B5060] ring-1 ring-meadow/10 backdrop-blur-md" : ""}`} onClick={samePage(home)}>
+        <Link href={home} className={`flex items-center gap-2.5 ${landing ? `rounded-full py-1.5 pl-2 pr-4 ${dim}` : ""}`} onClick={samePage(home)}>
           <LogoMark />
           <span className="font-display text-xl font-semibold text-meadow-dark">{siteName}</span>
         </Link>
 
-        <nav className={`hidden items-center gap-1 lg:flex ${landing ? "ml-auto rounded-full bg-cloud/85 p-1.5 shadow-[0_8px_24px_-12px_#476B5060] ring-1 ring-meadow/10 backdrop-blur-md" : ""}`} aria-label={t.nav.main}>
+        <nav className={`hidden items-center gap-1 lg:flex ${landing ? `ml-auto rounded-full p-1.5 ${dim}` : ""}`} aria-label={t.nav.main}>
           {items.map((n) => (
             <Link key={n.href} href={n.href} onClick={samePage(n.href)}
               className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${n.href === contact.href ? (active(n.href) ? "bg-meadow text-paper" : "bg-goldenrod text-ink hover:bg-goldenrod/80") : active(n.href) ? "bg-meadow text-paper" : "text-ink hover:bg-meadow-soft"}`}>
@@ -65,7 +67,7 @@ export default function Header({ siteName, lang, extraNav = [] }: { siteName: st
         </nav>
 
         <div className="flex items-center gap-2">
-          <LangSwitch lang={lang} />
+          <div className={landing ? `rounded-full ${dim}` : ""}><LangSwitch lang={lang} /></div>
           <button className={`rounded-full p-2 text-meadow-dark lg:hidden ${landing ? "bg-cloud/85 shadow ring-1 ring-meadow/10 backdrop-blur-md" : ""}`} onClick={() => setOpen((o) => !o)} aria-label={open ? t.nav.close : t.nav.open} aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </button>

@@ -370,7 +370,7 @@ const Scene = memo(function Scene({ gid, motion, rain, zones, lang }: { gid: str
 
 type Sprout = { id: number; x: number; y: number; c: string; k: number };
 
-export default function HeroScene({ lang, className = "" }: { lang: Lang; className?: string }) {
+export default function HeroScene({ lang, className = "", controlsClass = "top-3 sm:top-4" }: { lang: Lang; className?: string; controlsClass?: string }) {
   const hs = dict(lang).hero;
   const gid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -464,7 +464,7 @@ export default function HeroScene({ lang, className = "" }: { lang: Lang; classN
       </svg>
 
       {/* Tombol kanan atas */}
-      <div className="absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4">
+      <div className={`absolute right-3 flex gap-2 sm:right-4 ${controlsClass}`}>
         <button type="button" aria-pressed={rain} onClick={() => setRain((x) => !x)} className="hs-chip">
           <CloudRain className="h-4 w-4" aria-hidden /> {hs.rain}
         </button>
