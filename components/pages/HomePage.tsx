@@ -37,8 +37,8 @@ export default async function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* ── 1. Hero ──────────────────────────────────────────────────────── */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-12 pt-8 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
+      {/* ── 1. Hero (bisa dimatikan lewat Contentful) ───────────────────── */}
+      {h.showHero && <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-12 pt-8 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
         <div>
           <p className="chip bg-paper text-meadow ring-1 ring-meadow/15">
             <span className="h-2 w-2 rounded-full bg-bloom" /> {s.tagline}
@@ -59,10 +59,10 @@ export default async function HomePage({ lang }: { lang: Lang }) {
             {s.heroImage ? <Cover image={s.heroImage} seed="hero" eager /> : <HeroScene lang={lang} />}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── 2. Apa itu permakultur ───────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-5 py-14">
+      <section className={`mx-auto max-w-7xl px-5 py-14 ${h.showHero ? "" : "pt-10 lg:pt-14"}`}>
         <Reveal>
           <div className="relative overflow-hidden rounded-[2.5rem] bg-meadow px-8 py-12 text-paper sm:px-14 sm:py-14">
             <svg className="absolute -right-10 -top-10 h-64 w-64 opacity-25 sway" viewBox="0 0 100 100" aria-hidden="true">
@@ -71,7 +71,9 @@ export default async function HomePage({ lang }: { lang: Lang }) {
               <path d="M50 68 C 68 68, 80 56, 80 42 C 64 42, 50 50, 50 68 Z" fill="#B86F83" />
             </svg>
             <p className="relative text-sm font-bold uppercase tracking-[0.18em] text-goldenrod">{t.home.whatEyebrow}</p>
-            <h2 className="relative mt-2 max-w-2xl text-4xl font-semibold sm:text-5xl">{s.aboutTitle}</h2>
+            {h.showHero
+              ? <h2 className="relative mt-2 max-w-2xl text-4xl font-semibold sm:text-5xl">{s.aboutTitle}</h2>
+              : <h1 className="relative mt-2 max-w-2xl text-4xl font-semibold sm:text-5xl lg:text-6xl">{s.aboutTitle}</h1>}
             <div className="relative mt-5 grid max-w-4xl gap-4 text-paper/90 sm:grid-cols-2 sm:gap-8">
               {aboutParas.map((p, i) => <div key={i} className="[&_p]:leading-relaxed"><ReactMarkdown>{p}</ReactMarkdown></div>)}
             </div>

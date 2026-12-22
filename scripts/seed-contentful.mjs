@@ -59,6 +59,7 @@ const CONTENT_TYPES = [
       f("instagram", "Username Instagram", "Symbol", { help: "Tanpa @. Contoh: permakultur.id" }),
       f("address", "Alamat", "Symbol"),
       // Pengaturan bagian beranda. Kosong = memakai judul bawaan.
+      f("homeShowHero", "Beranda · Tampilkan bagian atas (hero)", "Boolean", { default: true, help: "Matikan untuk memulai beranda langsung dari \"Apa itu permakultur?\"." }),
       f("homeShowEthics", "Beranda · Tampilkan tiga etika", "Boolean", { default: true }),
       f("homeShowFeatured", "Beranda · Tampilkan bacaan pilihan", "Boolean", { default: true }),
       f("homeFeaturedEyebrow", "Beranda · Label kecil bacaan pilihan", "Symbol"),
@@ -161,10 +162,14 @@ const WIDGETS = {
 
 const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: { spaceId: SPACE, environmentId: ENV } });
 
+// Pengaturan beranda lama yang sudah tidak dipakai situs; disembunyikan, bukan dihapus, agar aman.
+const DEAD_FIELDS = new Set(["homeShowEthics", "homeShowFoodForest", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeShowThisMonth", "homeShowEvents", "homeEventsEyebrow", "homeEventsTitle", "homeShowAbout"]);
+
 async function upsertContentType(ct, locale) {
   // `default` di definisi field → defaultValue Contentful untuk locale utama
   const fields = ct.fields.map(({ default: def, ...x }) => {
     delete x.help;
+    if (DEAD_FIELDS.has(x.id)) x = { ...x, omitted: true }; // tidak dipakai lagi: disembunyikan dari editor
     return def === undefined ? x : { ...x, defaultValue: { [locale]: def } };
   });
   const helps = Object.fromEntries(ct.fields.filter((x) => x.help).map((x) => [x.id, x.help]));

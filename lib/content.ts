@@ -122,6 +122,7 @@ const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb
 function mapHome(f: Record<string, any>, lang: Lang): HomeSettings {
   const d = homeDefaults(lang);
   return {
+    showHero: f.homeShowHero !== false, // kosong = tampil
     showFeatured: f.homeShowFeatured !== false, // kosong = tampil
     featuredEyebrow: str(f.homeFeaturedEyebrow, d.featuredEyebrow),
     featuredTitle: str(f.homeFeaturedTitle, d.featuredTitle),

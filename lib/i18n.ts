@@ -314,5 +314,5 @@ export const dict = (lang: Lang): Dict => DICTS[lang];
 
 export function homeDefaults(lang: Lang): HomeSettings {
   const d = DICTS[lang].home.defaults;
-  return { showFeatured: true, featuredEyebrow: d.featuredEyebrow, featuredTitle: d.featuredTitle };
+  return { showHero: true, showFeatured: true, featuredEyebrow: d.featuredEyebrow, featuredTitle: d.featuredTitle };
 }

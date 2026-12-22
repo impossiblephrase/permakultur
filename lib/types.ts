@@ -30,6 +30,7 @@ export type SiteSettings = {
 };
 
 export type HomeSettings = {
+  showHero: boolean;
   showFeatured: boolean;
   featuredEyebrow: string;
   featuredTitle: string;
