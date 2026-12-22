@@ -26,6 +26,13 @@ export type SiteSettings = {
   instagram?: string;
   address?: string;
   /** Pengaturan bagian beranda. Kosong = pakai bawaan (tampil, judul bawaan). */
+  home?: HomeSettings;
+};
+
+export type HomeSettings = {
+  showFeatured: boolean;
+  featuredEyebrow: string;
+  featuredTitle: string;
 };
 
 /** Blok penyusun halaman bebas (page builder). */

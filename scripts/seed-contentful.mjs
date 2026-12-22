@@ -43,16 +43,16 @@ const CONTENT_TYPES = [
       f("heroSubtitle", "Teks pembuka halaman muka", "Text", { help: "Tampil di halaman muka dan menjadi deskripsi untuk Google dan pratinjau tautan." }),
       image("heroImage", "Foto halaman muka", { help: "Foto di sisi kanan halaman muka. Kosong = tampil animasi kebun." }),
       f("aboutTitle", "Judul Apa itu Permakultur (halaman Beranda)", "Symbol"),
-      f("aboutBody", "Isi Apa itu Permakultur (halaman Beranda)", "Text", { help: "Markdown. Singkat saja: 1-2 paragraf pendek supaya beranda muat satu layar." }),
+      f("aboutBody", "Isi Apa itu Permakultur (halaman Beranda)", "Text", { help: "Markdown. Dua paragraf tampil berdampingan di kotak hijau halaman Beranda." }),
       f("indonesiaTitle", "Judul Permakultur di Indonesia", "Symbol"),
       f("indonesiaBody", "Isi Permakultur di Indonesia", "Text"),
-      image("gardenPhoto", "Foto kebun (halaman Beranda)", { help: "Foto kebun di Magelang. Tampil besar di sisi kanan halaman Beranda; kosong = tampil animasi kebun." }),
+      image("gardenPhoto", "Foto kebun (halaman Beranda)", { help: "Foto kebun di Magelang. Tampil di bagian Permakultur di Indonesia pada halaman Beranda." }),
       f("gardenCaption", "Keterangan foto kebun", "Symbol"),
       f("profileName", "Nama guru (profil)", "Symbol"),
       f("profileRole", "Jabatan guru (profil)", "Symbol"),
       f("profileBody", "Profil singkat guru", "Text"),
       image("profilePhoto", "Foto guru (profil)"),
-      f("videoUrl", "Tautan video YouTube", "Symbol", { help: "Tempel tautan YouTube. Tampil sebagai tombol di atas foto kebun dan dibuka di tab baru. Kosong = tombol disembunyikan." }),
+      f("videoUrl", "Tautan video YouTube", "Symbol", { help: "Tempel tautan YouTube biasa (youtu.be atau youtube.com/watch). Kosong = kotak video disembunyikan." }),
       f("videoTitle", "Judul video", "Symbol"),
       f("email", "Email", "Symbol"),
       f("whatsapp", "Nomor WhatsApp", "Symbol", { help: "Tulis dengan kode negara, tanpa + atau spasi. Contoh: 6281234567890." }),
@@ -163,7 +163,7 @@ const WIDGETS = {
 const client = createClient({ accessToken: TOKEN }, { type: "plain", defaults: { spaceId: SPACE, environmentId: ENV } });
 
 // Pengaturan beranda lama yang sudah tidak dipakai situs; disembunyikan, bukan dihapus, agar aman.
-const DEAD_FIELDS = new Set(["homeShowHero", "homeShowFeatured", "homeFeaturedEyebrow", "homeFeaturedTitle", "homeShowEthics", "homeShowFoodForest", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeShowThisMonth", "homeShowEvents", "homeEventsEyebrow", "homeEventsTitle", "homeShowAbout"]);
+const DEAD_FIELDS = new Set(["homeShowHero", "homeShowEthics", "homeShowFoodForest", "homeFoodForestEyebrow", "homeFoodForestTitle", "homeShowThisMonth", "homeShowEvents", "homeEventsEyebrow", "homeEventsTitle", "homeShowAbout"]);
 
 async function upsertContentType(ct, locale) {
   // `default` di definisi field → defaultValue Contentful untuk locale utama
