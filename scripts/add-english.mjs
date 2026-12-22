@@ -15,6 +15,10 @@
  *  4. Webhook dinonaktifkan sementara lalu build dipicu SEKALI di akhir.
  * ─────────────────────────────────────────────────────────────────────────────
  */
+import { readFileSync as _rf } from "node:fs";
+// Baca .env.local (tidak ikut Git) bila variabel belum diisi lewat command.
+try { for (const l of _rf(new URL("../.env.local", import.meta.url), "utf8").split("\n")) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); } } catch {}
+
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import contentfulManagement from "contentful-management";
