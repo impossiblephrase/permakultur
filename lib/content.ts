@@ -117,7 +117,7 @@ const mapPrinciple = (e: Entry): Principle => ({
   summary: e.fields.summary ?? "",
 });
 
-const HEAD_KEYS: Record<string, HeadKey> = { "Etika": "etika", "12 Prinsip": "prinsip", "Artikel": "artikel", "Akademi": "akademi", "Jadwal Kegiatan": "jadwal", "Kontak Kami": "kontak" };
+const HEAD_KEYS: Record<string, HeadKey> = { "Adab Bumi": "etika", "Etika": "etika", "12 Prinsip": "prinsip", "Artikel": "artikel", "Akademi": "akademi", "Jadwal Kegiatan": "jadwal", "Kontak Kami": "kontak" };
 
 const demoHeads = (lang: Lang) =>
   Object.fromEntries((demoFor(lang).heads as { key: string; eyebrow: string; title: string; lead: string }[]).map((h) => [h.key, { eyebrow: h.eyebrow, title: h.title, lead: h.lead }])) as Record<HeadKey, PageHead>;

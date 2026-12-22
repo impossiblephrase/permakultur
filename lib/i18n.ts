@@ -46,7 +46,7 @@ const id = {
   ogLocale: "id_ID",
   dateLocale: "id-ID",
   skip: "Langsung ke isi",
-  nav: { home: "Beranda", ethics: "Etika", academy: "Akademi", contact: "Kontak Kami", articles: "Artikel", events: "Kegiatan", about: "Tentang Kami", main: "Navigasi utama", mobile: "Navigasi seluler", open: "Buka menu", close: "Tutup menu", menu: "Menu" },
+  nav: { home: "Beranda", ethics: "Adab Bumi", academy: "Akademi", contact: "Kontak Kami", articles: "Artikel", events: "Kegiatan", about: "Tentang Kami", main: "Navigasi utama", mobile: "Navigasi seluler", open: "Buka menu", close: "Tutup menu", menu: "Menu" },
   langSwitch: { label: "Bahasa", to: "Ganti bahasa ke English" },
   footer: {
     explore: "Jelajahi",
@@ -105,7 +105,7 @@ const id = {
     tz: "WIB",
   },
   ethics: {
-    eyebrow: "Etika",
+    eyebrow: "Adab Bumi",
     title: "Tiga etika sebagai dasar semua keputusan",
     lead: "Setiap rancangan permakultur berangkat dari tiga etika ini. Dua belas prinsip di bawah membantu menerjemahkannya ke tindakan sehari-hari.",
   },
@@ -179,7 +179,7 @@ const en: Dict = {
   ogLocale: "en_US",
   dateLocale: "en-GB",
   skip: "Skip to content",
-  nav: { home: "Home", ethics: "Ethics", academy: "Academy", contact: "Contact Us", articles: "Articles", events: "Events", about: "About Us", main: "Main navigation", mobile: "Mobile navigation", open: "Open menu", close: "Close menu", menu: "Menu" },
+  nav: { home: "Home", ethics: "Earth Ethics", academy: "Academy", contact: "Contact Us", articles: "Articles", events: "Events", about: "About Us", main: "Main navigation", mobile: "Mobile navigation", open: "Open menu", close: "Close menu", menu: "Menu" },
   langSwitch: { label: "Language", to: "Ganti bahasa ke Indonesia" },
   footer: {
     explore: "Explore",
@@ -238,7 +238,7 @@ const en: Dict = {
     tz: "WIB (UTC+7)",
   },
   ethics: {
-    eyebrow: "Ethics",
+    eyebrow: "Earth Ethics",
     title: "Three ethics behind every decision",
     lead: "Every permaculture design starts from these three ethics. The twelve principles below help turn them into everyday action.",
   },

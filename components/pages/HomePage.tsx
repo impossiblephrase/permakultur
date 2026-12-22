@@ -13,7 +13,7 @@ function splitTitle(title: string): [string, string, string] {
   return [w.slice(0, -2).join(" "), w.slice(-2).join(" "), ""];
 }
 
-const PAGE_PATH: Record<string, string> = { Beranda: "/beranda", Etika: "/etika", Artikel: "/artikel", Akademi: "/akademi", "Kontak Kami": "/kontak" };
+const PAGE_PATH: Record<string, string> = { Beranda: "/beranda", Etika: "/etika", "Adab Bumi": "/etika", Artikel: "/artikel", Akademi: "/akademi", "Kontak Kami": "/kontak" };
 
 /**
  * Tujuan tombol. Urutan: tautan lain (bila diisi dan valid) → halaman pilihan → bawaan.

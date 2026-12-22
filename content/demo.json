@@ -18,8 +18,8 @@
     "profileBody": "(Teks contoh) Anam Masrur adalah Guru Permakultur Indonesia. Bagian ini diisi riwayat singkat, pengalaman mengajar, dan kebun yang beliau kelola.",
     "videoTitle": "Video kebun",
     "heroEyebrow": "Merawat bumi, merawat sesama, berbagi secukupnya.",
-    "heroButton1Label": "Pelajari Etika",
-    "heroButton1Url": "Etika",
+    "heroButton1Label": "Pelajari Adab Bumi",
+    "heroButton1Url": "Adab Bumi",
     "heroButton2Label": "Lihat Akademi",
     "heroButton2Url": "Akademi",
     "heroShowEyebrow": true,
@@ -312,8 +312,8 @@
   "heads": [
     {
       "key": "etika",
-      "pageKey": "Etika",
-      "eyebrow": "Etika",
+      "pageKey": "Adab Bumi",
+      "eyebrow": "Adab Bumi",
       "title": "Tiga etika sebagai dasar semua keputusan",
       "lead": "Setiap rancangan permakultur berangkat dari tiga etika ini. Dua belas prinsip di bawah membantu menerjemahkannya ke tindakan sehari-hari."
     },

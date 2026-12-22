@@ -30,8 +30,8 @@ const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"];
 const f = (id, name, type, extra = {}) => ({ id, name, type, localized: false, required: false, ...extra });
 const req = { required: true };
 const image = (id, name, extra = {}) => f(id, name, "Link", { linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }], ...extra });
-const HEAD_NAMES = ["Etika", "12 Prinsip", "Artikel", "Akademi", "Jadwal Kegiatan", "Kontak Kami"];
-const HERO_PAGES = ["Beranda", "Etika", "Artikel", "Akademi", "Kontak Kami"];
+const HEAD_NAMES = ["Adab Bumi", "12 Prinsip", "Artikel", "Akademi", "Jadwal Kegiatan", "Kontak Kami"];
+const HERO_PAGES = ["Beranda", "Adab Bumi", "Artikel", "Akademi", "Kontak Kami"];
 const oneOf = (values) => ({ validations: [{ in: values }] });
 
 const CONTENT_TYPES = [
@@ -81,7 +81,7 @@ const CONTENT_TYPES = [
   },
   {
     id: "pageHead", name: "Pengaturan Halaman", displayField: "pageKey",
-    description: "Label kecil, judul besar, dan teks pengantar di kepala halaman Etika, Artikel, Akademi, Kontak Kami, dan judul bagian 12 Prinsip dan Jadwal Kegiatan. Satu entri per bagian; jangan menambah atau mengganti nama.",
+    description: "Label kecil, judul besar, dan teks pengantar di kepala halaman Adab Bumi, Artikel, Akademi, Kontak Kami, dan judul bagian 12 Prinsip dan Jadwal Kegiatan. Satu entri per bagian; jangan menambah atau mengganti nama.",
     fields: [
       f("pageKey", "Bagian", "Symbol", { ...req, ...oneOf(HEAD_NAMES), help: "Bagian website yang diatur entri ini. Tidak perlu diubah." }),
       f("eyebrow", "Label kecil", "Symbol", { help: "Tulisan kecil berhuruf kapital di atas judul. Kosong = teks bawaan." }),
@@ -294,12 +294,35 @@ async function createPage(page, locale) {
   await createEntry("page", safeId(`page-${page.slug}`), fields, locale);
 }
 
+/** Halaman "Etika" berganti nama menjadi "Adab Bumi": perbarui nilai lama di entri yang sudah ada (hanya bila belum diubah operator). */
+async function renameValues() {
+  const MAP = {
+    "Etika": "Adab Bumi", "Ethics": "Earth Ethics", "Pelajari Etika": "Pelajari Adab Bumi", "Learn the Ethics": "Learn Earth Ethics",
+  };
+  const TARGETS = [["head-etika", ["pageKey", "eyebrow"]], ["site-settings", ["heroButton1Url", "heroButton2Url", "heroButton1Label", "heroButton2Label"]]];
+  for (const [entryId, keys] of TARGETS) {
+    let entry;
+    try { entry = await client.entry.get({ entryId }); } catch { continue; }
+    let changed = false;
+    for (const k of keys) for (const [loc, v] of Object.entries(entry.fields[k] ?? {})) {
+      if (MAP[v] !== undefined) { entry.fields[k][loc] = MAP[v]; changed = true; }
+    }
+    if (!changed) continue;
+    const wasPublished = Boolean(entry.sys.publishedVersion);
+    const saved = await client.entry.update({ entryId }, entry);
+    if (wasPublished) await client.entry.publish({ entryId }, saved);
+    console.log(`↻ ${entryId}: nama halaman Etika → Adab Bumi`);
+  }
+}
+
 async function main() {
   const locales = await client.locale.getMany({});
   const locale = locales.items.find((l) => l.default)?.code ?? "en-US";
   console.log(`Space ${SPACE} · environment ${ENV} · locale ${locale}\n`);
 
   for (const ct of CONTENT_TYPES) await upsertContentType(ct, locale);
+  console.log("");
+  await renameValues();
   console.log("");
 
   await createEntry("siteSettings", "site-settings", Object.fromEntries(Object.entries(demo.settings).filter(([k]) => !DEAD_FIELDS.has(k))), locale);

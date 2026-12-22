@@ -11,7 +11,7 @@ Edit di Contentful ──(publish)──► webhook ──► Cloudflare Pages b
 
 | Bagian | Keterangan |
 |---|---|
-| `app/` | Halaman: Halaman muka (hero), Beranda, Etika, Artikel (+ detail), Akademi, Kontak Kami, 404, `feed.xml` (RSS), `sitemap.xml` |
+| `app/` | Halaman: Halaman muka (hero), Beranda, Adab Bumi (dulu Etika), Artikel (+ detail), Akademi, Kontak Kami, 404, `feed.xml` (RSS), `sitemap.xml` |
 | `components/` | Komponen tampilan dan ilustrasi hero interaktif |
 | `lib/content.ts` | Satu-satunya tempat pengambilan data dari Contentful (saat build) |
 | `content/demo.json` | Konten demo: dipakai kalau Contentful belum disambungkan, sekaligus bahan `npm run seed` |
@@ -96,7 +96,7 @@ Foto bersifat opsional. Artikel dan kegiatan tanpa foto otomatis mendapat ilustr
 ## Struktur situs (permintaan Pak Anam)
 
 - **Beranda satu halaman:** Hero, Apa itu Permakultur, Permakultur di Indonesia (foto kebun Magelang), Profil guru (foto + video YouTube), artikel terbaru, ajakan Akademi.
-- **Sub-halaman:** Etika (`/etika`), Artikel, Akademi (`/akademi`: program + jadwal), Kontak Kami (`/kontak`). 
+- **Sub-halaman:** Adab Bumi (`/etika`), Artikel, Akademi (`/akademi`: program + jadwal), Kontak Kami (`/kontak`). 
 - **Mengisi foto dan video:** Contentful → Pengaturan Situs → isi *Foto guru*, *Foto kebun*, dan *Tautan video YouTube*. Selama kosong, beranda menampilkan kotak penanda. Kotak video hanya tampil bila tautan diisi.
 - **Program Akademi:** Contentful → jenis konten *Program Akademi* (dibuat oleh `npm run seed`). Jadwal diambil dari jenis konten *Kegiatan*.
 - Formulir Kontak tidak memakai server: pesan dikirim lewat WhatsApp atau aplikasi email pengunjung.
