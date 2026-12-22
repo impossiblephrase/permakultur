@@ -81,7 +81,10 @@ export async function addEnglish(client, { log = console.log } = {}) {
   } else log(`· locale English sudah ada (${en.code})`);
   if (def.name !== "Bahasa Indonesia") {
     try {
-      await client.locale.update({ localeId: def.sys.id }, { ...def, name: "Bahasa Indonesia" });
+      // Kirim hanya properti yang boleh diubah; fallbackCode null pada locale utama ditolak API (422).
+      const body = { sys: def.sys, name: "Bahasa Indonesia", code: def.code, optional: def.optional, contentManagementApi: def.contentManagementApi, contentDeliveryApi: def.contentDeliveryApi };
+      if (def.fallbackCode) body.fallbackCode = def.fallbackCode;
+      await client.locale.update({ localeId: def.sys.id }, body);
       log(`↻ locale utama (${def.code}) diberi nama "Bahasa Indonesia"`);
     } catch (e) { log(`  ⚠ nama locale utama tidak bisa diubah otomatis (${String(e?.message ?? e).slice(0, 160)}). Ubah manual: Settings → Locales → ${def.name} → Name.`); }
   }
