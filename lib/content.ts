@@ -14,7 +14,7 @@ import demoId from "@/content/demo.json";
 import demoEn from "@/content/demo.en.json";
 import { type Lang, homeDefaults } from "./i18n";
 import type {
-  Article, Block, Category, Event, HomeSettings, Image, Page, Principle, Program, SiteContent, SiteSettings,
+  Article, Block, Category, Event, HeadKey, HomeSettings, Image, Page, PageHead, Principle, Program, SiteContent, SiteSettings,
 } from "./types";
 import { RESERVED_SLUGS } from "./types";
 
@@ -116,6 +116,24 @@ const mapPrinciple = (e: Entry): Principle => ({
   title: e.fields.title ?? "",
   summary: e.fields.summary ?? "",
 });
+
+const HEAD_KEYS: Record<string, HeadKey> = { "Etika": "etika", "12 Prinsip": "prinsip", "Artikel": "artikel", "Akademi": "akademi", "Jadwal Kegiatan": "jadwal", "Kontak Kami": "kontak" };
+
+const demoHeads = (lang: Lang) =>
+  Object.fromEntries((demoFor(lang).heads as { key: string; eyebrow: string; title: string; lead: string }[]).map((h) => [h.key, { eyebrow: h.eyebrow, title: h.title, lead: h.lead }])) as Record<HeadKey, PageHead>;
+
+/** Label, judul, dan pengantar tiap halaman. Kolom yang dikosongkan memakai teks bawaan; jenis konten ini baru ada setelah `npm run seed`. */
+function mapHeads(col: Collection | null, lang: Lang): Record<HeadKey, PageHead> {
+  const base = demoHeads(lang);
+  if (!col) return base;
+  const out = { ...base };
+  for (const e of col.items) {
+    const key = HEAD_KEYS[String(e.fields.pageKey ?? "")];
+    if (!key) continue;
+    out[key] = { eyebrow: str(e.fields.eyebrow, base[key].eyebrow), title: str(e.fields.title, base[key].title), lead: str(e.fields.lead, base[key].lead) };
+  }
+  return out;
+}
 
 const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb);
 
@@ -227,6 +245,7 @@ async function load(lang: Lang): Promise<SiteContent> {
     ethics: demo.ethics as Principle[],
     programs: demo.programs as Program[],
     pages: demo.pages as Page[],
+    heads: demoHeads(lang),
     source: "demo",
     builtAt: Date.now(),
   };
@@ -234,7 +253,7 @@ async function load(lang: Lang): Promise<SiteContent> {
 
   // Inggris: ambil locale Inggris; kolom yang belum diterjemahkan otomatis memakai teks Indonesia (fallback Contentful).
   const locale = await contentfulLocale(lang);
-  const [s, a, ev, pr, pg, prog, et] = await Promise.all([
+  const [s, a, ev, pr, pg, prog, et, hd] = await Promise.all([
     fetchType("siteSettings", "&limit=1", locale),
     fetchType("article", "&order=-fields.publishDate", locale),
     fetchType("event", "&order=fields.date", locale),
@@ -244,6 +263,8 @@ async function load(lang: Lang): Promise<SiteContent> {
     fetchType("program", "&order=fields.order", locale).catch(() => null),
     // Jenis konten "Etika" juga baru ada setelah `npm run seed`.
     fetchType("ethic", "&order=fields.number", locale).catch(() => null),
+    // Jenis konten "Pengaturan Halaman" juga baru ada setelah `npm run seed`.
+    fetchType("pageHead", "", locale).catch(() => null),
   ]);
 
   const all = <T,>(col: Collection | null, map: (e: Entry, c: Collection) => T) =>
@@ -259,6 +280,7 @@ async function load(lang: Lang): Promise<SiteContent> {
     ethics: et?.items.length ? all(et, (e) => mapPrinciple(e)) : fallback.ethics,
     pages: all(pg, mapPage),
     programs: prog ? all(prog, (e) => mapProgram(e)) : fallback.programs,
+    heads: mapHeads(hd, lang),
     source: "contentful",
     builtAt: Date.now(),
   }, lang);

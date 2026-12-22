@@ -31,6 +31,7 @@ export const LOCALIZED = {
   event: ["title", "location", "summary"],
   principle: ["title", "summary"],
   ethic: ["title", "summary"],
+  pageHead: ["eyebrow", "title", "lead"],
   program: ["title", "duration", "summary", "body"],
   page: ["title", "intro", "body"],
   blockText: ["heading", "body"],
@@ -47,6 +48,7 @@ export function demoTranslations() {
   // Teks Indonesia aslinya (demo): dipakai untuk memastikan terjemahan hanya dipasang bila teks Indonesia belum diubah operator.
   const O = (type, idSrc, enSrc) => [pick(type, enSrc), pick(type, idSrc)];
   out.push(["siteSettings", "site-settings", ...O("siteSettings", id.settings, en.settings)]);
+  (id.heads ?? []).forEach((h, i) => out.push(["pageHead", `head-${h.key}`, ...O("pageHead", h, en.heads[i])]));
   (id.ethics ?? []).forEach((p, i) => out.push(["ethic", `ethic-${p.number}`, ...O("ethic", p, en.ethics[i])]));
   id.principles.forEach((p, i) => out.push(["principle", `principle-${p.number}`, ...O("principle", p, en.principles[i])]));
   (id.programs ?? []).forEach((p, i) => out.push(["program", safeId(`program-${p.slug}`), ...O("program", p, en.programs[i])]));

@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 
 export default async function ContactPage({ lang }: { lang: Lang }) {
   const t = dict(lang).contact;
-  const { settings: s } = await getContent(lang);
+  const { settings: s, heads } = await getContent(lang);
   const items = [
     s.whatsapp && { icon: MessageCircle, label: t.whatsapp, value: `+${s.whatsapp.replace(/\D/g, "")}`, href: `https://wa.me/${s.whatsapp.replace(/\D/g, "")}` },
     s.email && { icon: Mail, label: t.email, value: s.email, href: `mailto:${s.email}` },
@@ -17,7 +17,9 @@ export default async function ContactPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+      <PageHead eyebrow={heads.kontak.eyebrow} title={heads.kontak.title} lead={heads.kontak.lead}>
+        <CmsHint lang={lang} what="Label, judul, dan pengantar halaman" className="mt-6" />
+      </PageHead>
       <section className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1fr_1.1fr]">
         <ul className="grid content-start gap-4">
           <li><CmsHint lang={lang} what="WhatsApp, email, Instagram, alamat" /></li>

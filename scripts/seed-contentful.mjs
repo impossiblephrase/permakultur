@@ -30,6 +30,7 @@ const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"];
 const f = (id, name, type, extra = {}) => ({ id, name, type, localized: false, required: false, ...extra });
 const req = { required: true };
 const image = (id, name, extra = {}) => f(id, name, "Link", { linkType: "Asset", validations: [{ linkMimetypeGroup: ["image"] }], ...extra });
+const HEAD_NAMES = ["Etika", "12 Prinsip", "Artikel", "Akademi", "Jadwal Kegiatan", "Kontak Kami"];
 const HERO_PAGES = ["Beranda", "Etika", "Artikel", "Akademi", "Kontak Kami"];
 const oneOf = (values) => ({ validations: [{ in: values }] });
 
@@ -76,6 +77,16 @@ const CONTENT_TYPES = [
       f("homeShowFeatured", "Beranda · Tampilkan bacaan pilihan", "Boolean", { default: true }),
       f("homeFeaturedEyebrow", "Beranda · Label kecil bacaan pilihan", "Symbol"),
       f("homeFeaturedTitle", "Beranda · Judul bacaan pilihan", "Symbol"),
+    ],
+  },
+  {
+    id: "pageHead", name: "Pengaturan Halaman", displayField: "pageKey",
+    description: "Label kecil, judul besar, dan teks pengantar di kepala halaman Etika, Artikel, Akademi, Kontak Kami, dan judul bagian 12 Prinsip dan Jadwal Kegiatan. Satu entri per bagian; jangan menambah atau mengganti nama.",
+    fields: [
+      f("pageKey", "Bagian", "Symbol", { ...req, ...oneOf(HEAD_NAMES), help: "Bagian website yang diatur entri ini. Tidak perlu diubah." }),
+      f("eyebrow", "Label kecil", "Symbol", { help: "Tulisan kecil berhuruf kapital di atas judul. Kosong = teks bawaan." }),
+      f("title", "Judul besar", "Symbol", { help: "Kosong = teks bawaan." }),
+      f("lead", "Teks pengantar", "Text", { help: "Satu-dua kalimat di bawah judul. Kosong = teks bawaan." }),
     ],
   },
   {
@@ -292,6 +303,7 @@ async function main() {
   console.log("");
 
   await createEntry("siteSettings", "site-settings", Object.fromEntries(Object.entries(demo.settings).filter(([k]) => !DEAD_FIELDS.has(k))), locale);
+  for (const h of demo.heads ?? []) { const { key, ...data } = h; await createEntry("pageHead", `head-${key}`, data, locale); }
   for (const p of demo.ethics ?? []) await createEntry("ethic", `ethic-${p.number}`, p, locale);
   for (const p of demo.principles) await createEntry("principle", `principle-${p.number}`, p, locale);
   for (const a of demo.articles) await createEntry("article", safeId(`article-${a.slug}`), a, locale);

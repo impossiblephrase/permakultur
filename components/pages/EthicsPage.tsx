@@ -1,6 +1,6 @@
 import { HandHeart, Scale, Sprout } from "lucide-react";
 import { getContent } from "@/lib/content";
-import { dict, type Lang } from "@/lib/i18n";
+import { type Lang } from "@/lib/i18n";
 import PageHead from "@/components/PageHead";
 import Reveal from "@/components/Reveal";
 import CmsHint from "@/components/CmsHint";
@@ -13,13 +13,13 @@ const ETHIC_STYLE = [
 ];
 
 export default async function EthicsPage({ lang }: { lang: Lang }) {
-  const d = dict(lang);
-  const t = d.ethics, ta = d.about;
-  const { principles, ethics } = await getContent(lang);
+  const { principles, ethics, heads } = await getContent(lang);
   const ETHICS = ethics.map((e, i) => ({ ...e, ...ETHIC_STYLE[i % ETHIC_STYLE.length] }));
   return (
     <>
-      <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+      <PageHead eyebrow={heads.etika.eyebrow} title={heads.etika.title} lead={heads.etika.lead}>
+        <CmsHint lang={lang} what="Label, judul, dan pengantar halaman" className="mt-6" />
+      </PageHead>
       <section className="mx-auto max-w-7xl px-5">
         <CmsHint lang={lang} what="Tiga etika" className="mb-5" />
         <div className="grid gap-5 md:grid-cols-3">
@@ -36,10 +36,10 @@ export default async function EthicsPage({ lang }: { lang: Lang }) {
       </section>
 
       <section className="mx-auto mt-24 max-w-7xl px-5">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{ta.principlesEyebrow}</p>
-        <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{ta.principlesTitle}</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">{ta.principlesLead}</p>
-        <CmsHint lang={lang} what="12 prinsip" className="mt-4" />
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{heads.prinsip.eyebrow}</p>
+        <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{heads.prinsip.title}</h2>
+        <p className="mt-3 max-w-2xl text-ink-soft">{heads.prinsip.lead}</p>
+        <CmsHint lang={lang} what="Label, judul, pengantar, dan 12 prinsip" className="mt-4" />
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((p, i) => (
             <Reveal key={p.number} delay={(i % 3) * 100}>

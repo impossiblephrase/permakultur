@@ -12,12 +12,14 @@ const TONES = ["bg-meadow text-paper [--edge:#2a4232]", "bg-goldenrod-soft text-
 
 export default async function AcademyPage({ lang }: { lang: Lang }) {
   const t = dict(lang).academy;
-  const { settings: s, programs, events, builtAt } = await getContent(lang);
+  const { settings: s, programs, events, builtAt, heads } = await getContent(lang);
   const wa = (p: string) => (s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(t.registerMsg(p))}` : "");
 
   return (
     <>
-      <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+      <PageHead eyebrow={heads.akademi.eyebrow} title={heads.akademi.title} lead={heads.akademi.lead}>
+        <CmsHint lang={lang} what="Label, judul, dan pengantar halaman" className="mt-6" />
+      </PageHead>
 
       <section className="mx-auto max-w-7xl px-5">
         <h2 className="sr-only">{t.programsTitle}</h2>
@@ -49,9 +51,9 @@ export default async function AcademyPage({ lang }: { lang: Lang }) {
       </section>
 
       <section className="mx-auto mt-20 max-w-7xl px-5">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{t.scheduleEyebrow}</p>
-        <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t.scheduleTitle}</h2>
-        <CmsHint lang={lang} what="Jadwal kegiatan" className="mt-4" />
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-bloom-dark">{heads.jadwal.eyebrow}</p>
+        <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{heads.jadwal.title}</h2>
+        <CmsHint lang={lang} what="Label, judul, dan jadwal kegiatan" className="mt-4" />
         <div className="mt-8"><EventList events={events} lang={lang} showPast buildTime={builtAt} /></div>
       </section>
 

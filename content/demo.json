@@ -308,5 +308,49 @@
       "summary": "Berkeliling kebun, melihat sistem air dan hutan pangan yang sudah berjalan, lalu berdiskusi langsung.",
       "registrationUrl": ""
     }
+  ],
+  "heads": [
+    {
+      "key": "etika",
+      "pageKey": "Etika",
+      "eyebrow": "Etika",
+      "title": "Tiga etika sebagai dasar semua keputusan",
+      "lead": "Setiap rancangan permakultur berangkat dari tiga etika ini. Dua belas prinsip di bawah membantu menerjemahkannya ke tindakan sehari-hari."
+    },
+    {
+      "key": "prinsip",
+      "pageKey": "12 Prinsip",
+      "eyebrow": "Prinsip desain",
+      "title": "12 prinsip permakultur",
+      "lead": "Dirumuskan oleh David Holmgren, salah satu pencetus permakultur. Anggap ini sebagai kompas, bukan aturan baku."
+    },
+    {
+      "key": "artikel",
+      "pageKey": "Artikel",
+      "eyebrow": "Artikel",
+      "title": "Catatan dari kebun",
+      "lead": "Panduan praktis tentang tanah, air, tanaman, desain lahan, dan cara membangun komunitas yang saling menumbuhkan."
+    },
+    {
+      "key": "akademi",
+      "pageKey": "Akademi",
+      "eyebrow": "Akademi",
+      "title": "Belajar permakultur langsung di kebun",
+      "lead": "Program pelatihan dari dasar sampai kursus desain lengkap. Semua dipandu langsung oleh guru dan diisi banyak praktik."
+    },
+    {
+      "key": "jadwal",
+      "pageKey": "Jadwal Kegiatan",
+      "eyebrow": "Jadwal",
+      "title": "Kegiatan yang akan datang",
+      "lead": ""
+    },
+    {
+      "key": "kontak",
+      "pageKey": "Kontak Kami",
+      "eyebrow": "Kontak Kami",
+      "title": "Mari berbincang",
+      "lead": "Pertanyaan tentang program, kunjungan kebun, atau kerja sama? Tulis saja, kami balas secepatnya."
+    }
   ]
 }

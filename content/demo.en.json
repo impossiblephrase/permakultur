@@ -308,5 +308,49 @@
       "summary": "Walk the garden, see the water systems and food forest already running, then talk it through in person.",
       "registrationUrl": ""
     }
+  ],
+  "heads": [
+    {
+      "key": "etika",
+      "pageKey": "Etika",
+      "eyebrow": "Ethics",
+      "title": "Three ethics behind every decision",
+      "lead": "Every permaculture design starts from these three ethics. The twelve principles below help turn them into everyday action."
+    },
+    {
+      "key": "prinsip",
+      "pageKey": "12 Prinsip",
+      "eyebrow": "Design principles",
+      "title": "12 permaculture principles",
+      "lead": "Formulated by David Holmgren, one of the co-originators of permaculture. Think of them as a compass, not a rulebook."
+    },
+    {
+      "key": "artikel",
+      "pageKey": "Artikel",
+      "eyebrow": "Articles",
+      "title": "Notes from the garden",
+      "lead": "Practical guides on soil, water, plants, land design, and building communities that help each other grow."
+    },
+    {
+      "key": "akademi",
+      "pageKey": "Akademi",
+      "eyebrow": "Academy",
+      "title": "Learn permaculture in the garden itself",
+      "lead": "Training programs from the basics to a full design course. All taught in person by the teacher, with plenty of hands-on practice."
+    },
+    {
+      "key": "jadwal",
+      "pageKey": "Jadwal Kegiatan",
+      "eyebrow": "Schedule",
+      "title": "Upcoming events",
+      "lead": ""
+    },
+    {
+      "key": "kontak",
+      "pageKey": "Kontak Kami",
+      "eyebrow": "Contact Us",
+      "title": "Let's talk",
+      "lead": "Questions about a program, a garden visit, or working together? Just write, and we'll reply as soon as we can."
+    }
   ]
 }

@@ -106,6 +106,9 @@ export type Event = {
 
 export type Principle = { number: number; title: string; summary: string };
 
+export type HeadKey = "etika" | "prinsip" | "artikel" | "akademi" | "jadwal" | "kontak";
+export type PageHead = { eyebrow: string; title: string; lead: string };
+
 export type SiteContent = {
   settings: SiteSettings;
   articles: Article[];
@@ -114,6 +117,7 @@ export type SiteContent = {
   ethics: Principle[];
   programs: Program[];
   pages: Page[];
+  heads: Record<HeadKey, PageHead>;
   source: "contentful" | "demo";
   builtAt: number;
 };
