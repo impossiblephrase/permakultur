@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const [id, en] = await Promise.all([getContent("id"), getContent("en")]);
-  const fixed = ["/", "/etika", "/artikel", "/akademi", "/kontak"].flatMap((p) => entry(p));
+  const fixed = ["/", "/beranda", "/etika", "/artikel", "/akademi", "/kontak"].flatMap((p) => entry(p));
   const pages = id.pages.flatMap((p) => entry(`/${p.slug}`));
   const dates = new Map(en.articles.map((a) => [a.slug, a.publishDate]));
   const articles = id.articles.flatMap((a) => entry(`/artikel/${a.slug}`, dates.get(a.slug) ?? a.publishDate));

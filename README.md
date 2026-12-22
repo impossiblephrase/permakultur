@@ -11,7 +11,7 @@ Edit di Contentful ──(publish)──► webhook ──► Cloudflare Pages b
 
 | Bagian | Keterangan |
 |---|---|
-| `app/` | Halaman: Beranda, Etika, Artikel (+ detail), Akademi, Kontak Kami, 404, `feed.xml` (RSS), `sitemap.xml` |
+| `app/` | Halaman: Halaman muka (hero), Beranda, Etika, Artikel (+ detail), Akademi, Kontak Kami, 404, `feed.xml` (RSS), `sitemap.xml` |
 | `components/` | Komponen tampilan dan ilustrasi hero interaktif |
 | `lib/content.ts` | Satu-satunya tempat pengambilan data dari Contentful (saat build) |
 | `content/demo.json` | Konten demo: dipakai kalau Contentful belum disambungkan, sekaligus bahan `npm run seed` |
@@ -60,8 +60,8 @@ Skrip ini menonaktifkan webhook sementara (supaya tidak memicu puluhan build), m
 
 | Content type | Untuk apa |
 |---|---|
-| **Pengaturan Situs** (`siteSettings`) | Nama situs, slogan, teks beranda, halaman Tentang, kontak. Juga field *Beranda · …* untuk menyembunyikan bagian beranda atau mengganti judulnya. Cukup satu entri. |
-| **Artikel** (`article`) | Isi dalam Markdown. Kategori: Desain, Tanah, Air, Tanaman, Komunitas. Centang *Tampilkan di beranda* untuk menampilkannya di bagian bacaan pilihan. |
+| **Pengaturan Situs** (`siteSettings`) | Nama situs, slogan, teks dan foto halaman muka (hero), isi halaman Beranda (Apa itu permakultur, Permakultur di Indonesia, profil guru, foto kebun, video), kontak. Cukup satu entri. |
+| **Artikel** (`article`) | Isi dalam Markdown. Kategori: Desain, Tanah, Air, Tanaman, Komunitas. |
 | **Kegiatan** (`event`) | Otomatis berpindah ke "sudah lewat" setelah tanggalnya lewat, tanpa perlu build ulang. |
 | **Prinsip Permakultur** (`principle`) | 12 prinsip di halaman Tentang. |
 | **Halaman Tambahan** (`page`) | Halaman bebas buatan operator, misalnya Galeri, Donasi, atau Kontak. Alamatnya `/slug/`. Bisa diisi Markdown, blok, atau keduanya, dan bisa dimunculkan di menu header serta footer. |

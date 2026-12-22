@@ -27,6 +27,7 @@ export default function Footer({ s, lang, pages = [] }: { s: SiteSettings; lang:
         <div>
           <h2 className="font-display text-lg text-goldenrod">{t.footer.explore}</h2>
           <ul className="mt-3 space-y-2 text-cloud/85">
+            <li><Link className="hover:text-goldenrod" href={localePath(lang, "/beranda")}>{t.nav.home}</Link></li>
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/etika")}>{t.nav.ethics}</Link></li>
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/artikel")}>{t.nav.articles}</Link></li>
             <li><Link className="hover:text-goldenrod" href={localePath(lang, "/akademi")}>{t.nav.academy}</Link></li>

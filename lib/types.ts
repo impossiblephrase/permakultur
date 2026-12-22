@@ -3,7 +3,9 @@ export type Image = { url: string; alt: string; width?: number; height?: number 
 export type SiteSettings = {
   siteName: string;
   tagline: string;
+  heroTitle: string;
   heroSubtitle: string;
+  heroImage?: Image;
   aboutTitle: string;
   aboutBody: string;
   /** "Permakultur di Indonesia" + foto kebun (beranda) */
@@ -45,7 +47,7 @@ export type Page = {
 };
 
 /** Slug yang sudah dipakai halaman bawaan; halaman bebas tidak boleh memakainya. */
-export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "etika", "akademi", "kontak", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo", "en", "global-not-found"];
+export const RESERVED_SLUGS = ["artikel", "tanaman", "kegiatan", "tentang", "beranda", "etika", "akademi", "kontak", "feed.xml", "sitemap.xml", "icon.svg", "_next", "_not-found", "404", "demo", "en", "global-not-found"];
 
 export const CATEGORIES = ["Desain", "Tanah", "Air", "Tanaman", "Komunitas"] as const;
 export type Category = (typeof CATEGORIES)[number];

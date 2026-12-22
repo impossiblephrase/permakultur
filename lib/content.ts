@@ -126,7 +126,9 @@ const mapSettings = (e: Entry, col: Collection, lang: Lang): SiteSettings => {
   return {
     siteName: str(f.siteName, d.siteName),
     tagline: str(f.tagline, d.tagline),
+    heroTitle: str(f.heroTitle, d.heroTitle),
     heroSubtitle: str(f.heroSubtitle, d.heroSubtitle),
+    heroImage: resolveImage(f.heroImage, col),
     aboutTitle: str(f.aboutTitle, d.aboutTitle),
     aboutBody: str(f.aboutBody, d.aboutBody),
     indonesiaTitle: str(f.indonesiaTitle, d.indonesiaTitle),

@@ -12,6 +12,7 @@ export type NavItem = { href: string; label: string };
 export default function Header({ siteName, lang, extraNav = [] }: { siteName: string; lang: Lang; extraNav?: NavItem[] }) {
   const t = dict(lang);
   const nav: NavItem[] = [
+    { href: localePath(lang, "/beranda"), label: t.nav.home },
     { href: localePath(lang, "/etika"), label: t.nav.ethics },
     { href: localePath(lang, "/artikel"), label: t.nav.articles },
     { href: localePath(lang, "/akademi"), label: t.nav.academy },

@@ -3,11 +3,11 @@ import { getContent } from "./content";
 import { alternates, dict, type Lang } from "./i18n";
 import { imgSrc } from "./utils";
 
-type Section = "articles" | "ethics" | "academy" | "contact";
-const PATH: Record<Section, string> = { articles: "/artikel", ethics: "/etika", academy: "/akademi", contact: "/kontak" };
+type Section = "home" | "articles" | "ethics" | "academy" | "contact";
+const PATH: Record<Section, string> = { home: "/beranda", articles: "/artikel", ethics: "/etika", academy: "/akademi", contact: "/kontak" };
 const TITLE = (lang: Lang, k: Section) => {
   const n = dict(lang).nav;
-  return { articles: n.articles, ethics: n.ethics, academy: n.academy, contact: n.contact }[k];
+  return { home: n.home, articles: n.articles, ethics: n.ethics, academy: n.academy, contact: n.contact }[k];
 };
 
 export const homeMeta = (lang: Lang): Metadata => ({ alternates: alternates(lang, "/") });
