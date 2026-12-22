@@ -9,7 +9,9 @@
  *     dan mengganti nama locale utama menjadi "Bahasa Indonesia".
  *  2. Menandai kolom teks sebagai "dapat diterjemahkan" di content type (isi lama tidak berubah).
  *  3. Mengisi terjemahan Inggris untuk entri demo buatan `npm run seed`, HANYA di kolom
- *     Inggris yang masih kosong. Terjemahan yang sudah kamu tulis tidak ditimpa.
+ *     Inggris yang masih kosong DAN hanya bila teks Indonesianya masih sama dengan demo.
+ *     Terjemahan yang sudah kamu tulis tidak ditimpa. Terjemahan demo yang tidak cocok lagi
+ *     (karena teks Indonesia diubah) dihapus supaya halaman Inggris kembali memakai teks Indonesia.
  *  4. Webhook dinonaktifkan sementara lalu build dipicu SEKALI di akhir.
  * ─────────────────────────────────────────────────────────────────────────────
  */
@@ -42,17 +44,19 @@ export function demoTranslations() {
   const id = read("demo.json"), en = read("demo.en.json");
   const out = [];
   const pick = (type, src) => Object.fromEntries(LOCALIZED[type].filter((k) => !empty(src[k])).map((k) => [k, src[k]]));
-  out.push(["siteSettings", "site-settings", pick("siteSettings", en.settings)]);
-  (id.ethics ?? []).forEach((p, i) => out.push(["ethic", `ethic-${p.number}`, pick("ethic", en.ethics[i])]));
-  id.principles.forEach((p, i) => out.push(["principle", `principle-${p.number}`, pick("principle", en.principles[i])]));
-  (id.programs ?? []).forEach((p, i) => out.push(["program", safeId(`program-${p.slug}`), pick("program", en.programs[i])]));
-  id.articles.forEach((a, i) => out.push(["article", safeId(`article-${a.slug}`), pick("article", en.articles[i])]));
-  id.events.forEach((e, i) => out.push(["event", safeId(`event-${e.slug}`), pick("event", en.events[i])]));
+  // Teks Indonesia aslinya (demo): dipakai untuk memastikan terjemahan hanya dipasang bila teks Indonesia belum diubah operator.
+  const O = (type, idSrc, enSrc) => [pick(type, enSrc), pick(type, idSrc)];
+  out.push(["siteSettings", "site-settings", ...O("siteSettings", id.settings, en.settings)]);
+  (id.ethics ?? []).forEach((p, i) => out.push(["ethic", `ethic-${p.number}`, ...O("ethic", p, en.ethics[i])]));
+  id.principles.forEach((p, i) => out.push(["principle", `principle-${p.number}`, ...O("principle", p, en.principles[i])]));
+  (id.programs ?? []).forEach((p, i) => out.push(["program", safeId(`program-${p.slug}`), ...O("program", p, en.programs[i])]));
+  id.articles.forEach((a, i) => out.push(["article", safeId(`article-${a.slug}`), ...O("article", a, en.articles[i])]));
+  id.events.forEach((e, i) => out.push(["event", safeId(`event-${e.slug}`), ...O("event", e, en.events[i])]));
   const blockType = { text: "blockText", image: "blockImage", gallery: "blockGallery", callout: "blockCallout" };
   id.pages.forEach((pg, i) => {
     const epg = en.pages[i];
-    out.push(["page", safeId(`page-${pg.slug}`), pick("page", epg)]);
-    pg.blocks.forEach((b, j) => out.push([blockType[b.type], safeId(`block-${pg.slug}-${j + 1}`), pick(blockType[b.type], epg.blocks[j])]));
+    out.push(["page", safeId(`page-${pg.slug}`), ...O("page", pg, epg)]);
+    pg.blocks.forEach((b, j) => out.push([blockType[b.type], safeId(`block-${pg.slug}-${j + 1}`), ...O(blockType[b.type], b, epg.blocks[j])]));
   });
   const assets = [];
   id.pages.forEach((pg, i) => pg.blocks.forEach((b, j) => {
@@ -75,11 +79,11 @@ export async function addEnglish(client, { log = console.log } = {}) {
     en = await client.locale.create({}, { name: "English", code: "en", fallbackCode: def.code, optional: true, contentManagementApi: true, contentDeliveryApi: true });
     log(`+ locale English (${en.code}), fallback ke ${def.code}`);
   } else log(`· locale English sudah ada (${en.code})`);
-  if (/english/i.test(def.name)) {
+  if (def.name !== "Bahasa Indonesia") {
     try {
       await client.locale.update({ localeId: def.sys.id }, { ...def, name: "Bahasa Indonesia" });
       log(`↻ locale utama (${def.code}) diberi nama "Bahasa Indonesia"`);
-    } catch (e) { log(`  (nama locale utama tidak diubah: ${String(e.message).slice(0, 80)})`); }
+    } catch (e) { log(`  ⚠ nama locale utama tidak bisa diubah otomatis (${String(e?.message ?? e).slice(0, 160)}). Ubah manual: Settings → Locales → ${def.name} → Name.`); }
   }
   const D = def.code, E = en.code;
 
@@ -98,14 +102,22 @@ export async function addEnglish(client, { log = console.log } = {}) {
   // 3) Terjemahan demo
   const { entries, assets } = demoTranslations();
   let changed = 0;
-  for (const [, entryId, values] of entries) {
+  const same = (a, b) => String(a ?? "").trim() === String(b ?? "").trim();
+  for (const [, entryId, values, idValues] of entries) {
     let entry;
     try { entry = await client.entry.get({ entryId }); } catch { continue; } // entri demo sudah dihapus operator
     let touched = false;
     for (const [k, v] of Object.entries(values)) {
-      if (empty(entry.fields?.[k]?.[D])) continue; // kolom Indonesia kosong → tidak perlu diterjemahkan
-      if (!empty(entry.fields[k][E])) continue;     // sudah diterjemahkan → jangan ditimpa
-      entry.fields[k][E] = v;
+      const cur = entry.fields?.[k];
+      if (empty(cur?.[D])) continue; // kolom Indonesia kosong → tidak perlu diterjemahkan
+      if (!same(cur[D], idValues[k])) {
+        // Teks Indonesia sudah diubah operator, jadi terjemahan demo tidak cocok lagi.
+        // Bila yang tersimpan persis terjemahan demo (buatan skrip ini), hapus agar kembali memakai teks Indonesia.
+        if (same(cur[E], v)) { delete cur[E]; touched = true; log(`  ↩ ${entryId}.${k}: terjemahan demo dihapus (teks Indonesia sudah berbeda)`); }
+        continue;
+      }
+      if (!empty(cur[E])) continue; // sudah diterjemahkan → jangan ditimpa
+      cur[E] = v;
       touched = true;
     }
     if (!touched) continue;
