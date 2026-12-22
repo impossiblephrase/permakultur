@@ -22,6 +22,9 @@ export type SiteSettings = {
   aboutTitle: string;
   aboutBody: string;
   aboutButton: string;
+  whatEyebrow: string;
+  indonesiaEyebrow: string;
+  profileEyebrow: string;
   /** "Permakultur di Indonesia" + foto kebun (beranda) */
   indonesiaTitle: string;
   indonesiaBody: string;

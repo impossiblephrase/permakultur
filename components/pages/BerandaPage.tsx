@@ -47,7 +47,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
               <path d="M50 55 C 30 55, 18 40, 20 22 C 38 22, 50 34, 50 55 Z" fill="#D6A83F" />
               <path d="M50 68 C 68 68, 80 56, 80 42 C 64 42, 50 50, 50 68 Z" fill="#B86F83" />
             </svg>
-            <p className="relative text-sm font-bold uppercase tracking-[0.18em] text-goldenrod">{t.home.whatEyebrow}</p>
+            <p className="relative text-sm font-bold uppercase tracking-[0.18em] text-goldenrod">{s.whatEyebrow}</p>
             <h1 className="relative mt-2 max-w-2xl text-4xl font-semibold sm:text-5xl">{s.aboutTitle}</h1>
             <div className="relative mt-5 grid max-w-4xl gap-4 text-paper/90 sm:grid-cols-2 sm:gap-8">
               {aboutParas.map((p, i) => <div key={i} className="[&_p]:leading-relaxed"><ReactMarkdown>{p}</ReactMarkdown></div>)}
@@ -61,7 +61,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
       {/* ── 3. Permakultur di Indonesia (foto kebun Magelang) ────────────── */}
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 lg:grid-cols-2">
         <Reveal>
-          <Eyebrow>{t.home.indonesiaEyebrow}</Eyebrow>
+          <Eyebrow>{s.indonesiaEyebrow}</Eyebrow>
           <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{s.indonesiaTitle}</h2>
           <p className="mt-5 max-w-xl text-lg text-ink-soft">{s.indonesiaBody}</p>
           <CmsHint lang={lang} what="Judul dan teks" className="mt-5" />
@@ -80,7 +80,7 @@ export default async function BerandaPage({ lang }: { lang: Lang }) {
         <div className="raised grid items-center gap-8 rounded-[2.5rem] bg-paper p-6 ring-1 ring-meadow/10 sm:p-10 lg:grid-cols-[minmax(0,320px)_1fr]">
           <Photo image={s.profilePhoto} label={s.profileName} className="mx-auto aspect-[4/5] w-full max-w-xs rounded-[2rem] rounded-tr-[5rem] lg:max-w-none" />
           <div>
-            <Eyebrow>{t.home.profileEyebrow}</Eyebrow>
+            <Eyebrow>{s.profileEyebrow}</Eyebrow>
             <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">{s.profileName}</h2>
             <p className="mt-2 inline-block rounded-full bg-goldenrod-soft px-4 py-1.5 text-sm font-bold text-ink">{s.profileRole}</p>
             <p className="mt-5 max-w-2xl text-lg text-ink-soft">{s.profileBody}</p>
